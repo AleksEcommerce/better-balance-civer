@@ -139,3 +139,11 @@ UPDATE LocalizedText SET Text = Text || '[NEWLINE][NEWLINE]Rebalanced Combat Str
 UPDATE LocalizedText SET Text = Text || '[NEWLINE][NEWLINE]Боевая мощь после ребаланса — 86. Базовая стоимость — 570 производства. Уникальные способности сохранены.' WHERE Language='ru_RU' AND Tag='LOC_UNIT_A129_MANGUSTA_DESCRIPTION' AND instr(Text,'Боевая мощь после ребаланса — 86. Базовая стоимость — 570 производства. Уникальные способности сохранены.')=0;
 
 UPDATE LocalizedText SET Text = Text || '[NEWLINE][NEWLINE]Rebalanced Combat Strength: 86. Base Production cost: 570. Unique abilities are preserved.' WHERE Language='en_US' AND Tag='LOC_UNIT_A129_MANGUSTA_DESCRIPTION' AND instr(Text,'Rebalanced Combat Strength: 86. Base Production cost: 570. Unique abilities are preserved.')=0;
+
+UPDATE LocalizedText SET Text = Text || '[NEWLINE][NEWLINE]Прикреплённые юниты используют скорость этой механизированной пехоты, пока находятся с ней в построении.'
+WHERE Language = 'ru_RU' AND Tag = 'LOC_UNIT_MECHANIZED_INFANTRY_DESCRIPTION'
+AND instr(Text, 'Прикреплённые юниты используют скорость этой механизированной пехоты, пока находятся с ней в построении.') = 0;
+
+UPDATE LocalizedText SET Text = Text || '[NEWLINE][NEWLINE]Linked units move at this Mechanized Infantry unit’s speed while in formation.'
+WHERE Language = 'en_US' AND Tag = 'LOC_UNIT_MECHANIZED_INFANTRY_DESCRIPTION'
+AND instr(Text, 'Linked units move at this Mechanized Infantry unit’s speed while in formation.') = 0;

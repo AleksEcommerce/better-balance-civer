@@ -28,7 +28,7 @@ local function Grant()
             if not p:IsHuman() then
                 local cities = {}
                 for _, city in p:GetCities():Members() do cities[#cities+1] = city end
-                local quota = math.floor(#cities / 3)
+                local quota = math.floor(#cities / 2)
                 local granted = p:GetProperty(GRANTED) or 0
                 local capital = p:GetCities():GetCapitalCity()
                 local capitalID = capital and capital:GetID()
