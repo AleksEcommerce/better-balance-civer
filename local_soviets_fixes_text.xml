@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Language="ru_RU" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_INSURGENCY_0_DESCRIPTION">
+      <Text>Иностранные города в радиусе 9 клеток получают 9 очков влияния на лояльность в пользу вашей цивилизации. Можно назначать в иностранные [ICON_Capital] столицы. Назначение занимает 4 хода.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_INSURGENCY_0_DESCRIPTION">
+      <Text>Foreign cities within 9 tiles gain 9 Loyalty towards your civilization. Can be placed in foreign [ICON_Capital] Capitals. Establishes in 4 turns.</Text>
+    </Replace>
+    <Replace Language="ru_RU" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_AGITATE_PEASANTS_1A_DESCRIPTION">
+      <Text>Ваши юниты получают +4 [ICON_Strength] к боевой мощи на территории этого города.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_AGITATE_PEASANTS_1A_DESCRIPTION">
+      <Text>Your units gain +4 [ICON_Strength] Combat Strength when within the borders of the city.</Text>
+    </Replace>
+    <Replace Language="ru_RU" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A_DESCRIPTION">
+      <Text>+10% к росту населения города. +1 [ICON_Housing] жилья за каждый район в городе.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A_DESCRIPTION">
+      <Text>+10% Growth in the city. +1 [ICON_Housing] Housing per district in the city.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

@@ -101,6 +101,28 @@
   </FrontEndActions>
 
   <InGameActions>
+<UpdateDatabase id="BetterBalanceWaterMillFarms">
+      <Properties><LoadOrder>100230</LoadOrder></Properties>
+      <File>water_mill_farms.sql</File>
+    </UpdateDatabase>
+    
+<UpdateText id="BetterBalanceWaterMillFarmsText">
+      <Properties><LoadOrder>100240</LoadOrder></Properties>
+      <File>water_mill_farms_text.sql</File>
+    </UpdateText>
+    
+    <UpdateDatabase id="BetterBalanceLocalSovietsFixes">
+      <Properties><LoadOrder>100210</LoadOrder></Properties>
+      <File>local_soviets_fixes.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BetterBalanceLocalSovietsFixesText">
+      <Properties><LoadOrder>100220</LoadOrder></Properties>
+      <File>local_soviets_fixes_text.xml</File>
+    </UpdateText>
+    <UpdateDatabase id="BetterBalanceGovernorEstablishment">
+      <Properties><LoadOrder>100200</LoadOrder></Properties>
+      <File>governor_establishment.sql</File>
+    </UpdateDatabase>
     <UpdateDatabase id="BetterBalanceRegionalRanges">
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>regional_ranges.sql</File>
@@ -488,6 +510,11 @@
   </InGameActions>
 
   <Files>
+    <File>water_mill_farms.sql</File>
+    <File>water_mill_farms_text.sql</File>
+    <File>local_soviets_fixes.sql</File>
+    <File>local_soviets_fixes_text.xml</File>
+    <File>governor_establishment.sql</File>
     <File>regional_ranges.sql</File>
     <File>regional_ranges_text.sql</File>
     <File>ai_air_defense.sql</File>

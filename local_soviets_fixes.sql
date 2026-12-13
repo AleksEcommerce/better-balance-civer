@@ -1,0 +1,11 @@
+-- Use Ibrahim's native friendly-unit combat effect, scoped to the governor city.
+UPDATE Modifiers
+SET ModifierType = 'MODIFIER_CITY_ADJUST_CITY_FRIENDLY_COMBAT_BONUS'
+WHERE ModifierId = 'GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_AGITATE_PEASANTS_1A_1';
+
+-- The source mod defines this housing modifier but omits its promotion link.
+INSERT OR IGNORE INTO GovernorPromotionModifiers (GovernorPromotionType, ModifierId)
+SELECT 'GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A',
+       'GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A_2'
+WHERE EXISTS (SELECT 1 FROM GovernorPromotions WHERE GovernorPromotionType = 'GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A')
+  AND EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'GOVERNOR_PROMOTION_STR_UKRAINE_NESTOR_MAKHNO_ANARCHISM_3A_2');

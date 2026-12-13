@@ -18,3 +18,10 @@ INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) SELECT TraitType, '
 INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES ('BBC_ERDOGAN_CAPITAL_FAITH', 'MODIFIER_PLAYER_CAPITAL_CITY_ADJUST_CITY_YIELD_MODIFIER');
 INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES ('BBC_ERDOGAN_CAPITAL_FAITH', 'YieldType', 'YIELD_FAITH'), ('BBC_ERDOGAN_CAPITAL_FAITH', 'Amount', 15);
 INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) SELECT TraitType, 'BBC_ERDOGAN_CAPITAL_FAITH' FROM Traits WHERE TraitType='TRAIT_LEADER_ERDOGAN';
+
+-- Unlock the standard Ibrahim governor for Earth 2020 Erdogan.
+-- This trait also grants the standard governor title at Gunpowder.
+INSERT OR IGNORE INTO LeaderTraits (LeaderType, TraitType)
+SELECT 'LEADER_ERDOGAN', 'TRAIT_LEADER_SULEIMAN_GOVERNOR'
+WHERE EXISTS (SELECT 1 FROM Leaders WHERE LeaderType = 'LEADER_ERDOGAN')
+  AND EXISTS (SELECT 1 FROM Traits WHERE TraitType = 'TRAIT_LEADER_SULEIMAN_GOVERNOR');

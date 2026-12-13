@@ -18,7 +18,8 @@ end
 
 local function Stop(unit)
     local moves = unit:GetMovesRemaining()
-    if moves > 0 then UnitManager.ChangeMovesRemaining(unit, -moves) end
+    -- The engine takes a whole-point delta and clamps remaining movement to zero.
+    if moves > 0 then UnitManager.ChangeMovesRemaining(unit, -math.ceil(moves)) end
 end
 
 local function Pause(unit, reason)
