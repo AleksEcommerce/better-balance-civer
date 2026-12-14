@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_UNIT_RB_PORTYZENEN_DESCRIPTION" Language="en_US">
+      <Text>Unique Belarusian unit that replaces Infantry. Gains +5 [ICON_Strength] Combat Strength in its own territory. Invisible to units more than 1 tile away and reveals hidden units within sight. Training requires at least 2 population and consumes 1 population in any city, including captured cities. No upkeep.</Text>
+    </Replace>
+    <Replace Tag="LOC_UNIT_RB_PORTYZENEN_DESCRIPTION" Language="ru_RU">
+      <Text>Уникальный юнит Беларуси, заменяющий пехоту. Получает +5 [ICON_Strength] к боевой мощи на своей территории. Невидим для юнитов дальше одной клетки и обнаруживает скрытые отряды в пределах обзора. Подготовка требует не менее 2 жителей и расходует 1 жителя в любом городе, включая захваченные. Содержание бесплатное.</Text>
+    </Replace>
+    <Replace Tag="LOC_ABILITY_PORTYZENEN_DESCRIPTION" Language="en_US">
+      <Text>+5 [ICON_Strength] Combat Strength in its own territory.</Text>
+    </Replace>
+    <Replace Tag="LOC_ABILITY_PORTYZENEN_COMBAT_MODIFIER_DESCRIPTION" Language="en_US">
+      <Text>+5 [ICON_Strength] Combat Strength in its own territory.</Text>
+    </Replace>
+    <Replace Tag="LOC_ABILITY_PORTYZENEN_DESCRIPTION" Language="ru_RU">
+      <Text>+5 [ICON_Strength] к боевой мощи на своей территории.</Text>
+    </Replace>
+    <Replace Tag="LOC_ABILITY_PORTYZENEN_COMBAT_MODIFIER_DESCRIPTION" Language="ru_RU">
+      <Text>+5 [ICON_Strength] к боевой мощи на своей территории.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

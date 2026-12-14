@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_ROUHANI_DESCRIPTION"><Text>+3% [ICON_Faith] Faith per city-state you are Suzerain of. Each envoy sent to a city-state of Iran's majority religion counts as two envoys.</Text></Replace>
+    <Replace Language="ru_RU" Tag="LOC_TRAIT_LEADER_ROUHANI_DESCRIPTION"><Text>+3% [ICON_Faith] веры за каждый город-государство под вашим сюзеренитетом. Каждый посланник в городе-государстве, исповедующем религию большинства Ирана, считается за двух.</Text></Replace>
+  </LocalizedText>
+</GameData>

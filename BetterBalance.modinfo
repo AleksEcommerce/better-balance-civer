@@ -59,6 +59,10 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>fernandez_balance_text.xml</File>
     </UpdateText>
+  <UpdateText id="BetterBalanceRouhaniTextConfig">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>rouhani_balance_text.xml</File>
+    </UpdateText>
   <UpdateText id="BetterBalanceMerkelTextConfig">
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>merkel_technologies_text.xml</File>
@@ -98,6 +102,10 @@
     <UpdateText id="BBC_pedia_descriptions_xml_FrontEndActions"><Properties><LoadOrder>100600</LoadOrder></Properties><File>pedia_descriptions.xml</File></UpdateText>
     <UpdateText id="BBC_modern_buildings_ru_xml_FrontEndActions"><Properties><LoadOrder>100600</LoadOrder></Properties><File>modern_buildings_ru.xml</File></UpdateText>
     <UpdateText id="BBC_pedia_additions_sql_FrontEndActions"><Properties><LoadOrder>100610</LoadOrder></Properties><File>pedia_additions.sql</File></UpdateText>
+  <UpdateText id="BetterBalanceBelarusTextConfig">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>belarus_balance_text.xml</File>
+    </UpdateText>
   </FrontEndActions>
 
   <InGameActions>
@@ -417,9 +425,21 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>fernandez_balance_text.xml</File>
     </UpdateText>
+  <UpdateText id="BetterBalanceRouhaniTextGame">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>rouhani_balance_text.xml</File>
+    </UpdateText>
     <UpdateDatabase id="BetterBalanceFernandezBalance">
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>fernandez_balance.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="BetterBalanceRouhaniBalance">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>rouhani_balance.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="BetterBalanceBelarusBalance">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>belarus_balance.sql</File>
     </UpdateDatabase>
   <UpdateText id="BetterBalanceMerkelTextGame">
       <Properties><LoadOrder>100120</LoadOrder></Properties>
@@ -507,6 +527,10 @@
     <UpdateText id="BBC_pedia_descriptions_xml_InGameActions"><Properties><LoadOrder>100600</LoadOrder></Properties><File>pedia_descriptions.xml</File></UpdateText>
     <UpdateText id="BBC_modern_buildings_ru_xml_InGameActions"><Properties><LoadOrder>100600</LoadOrder></Properties><File>modern_buildings_ru.xml</File></UpdateText>
     <UpdateText id="BBC_pedia_additions_sql_InGameActions"><Properties><LoadOrder>100610</LoadOrder></Properties><File>pedia_additions.sql</File></UpdateText>
+  <UpdateText id="BetterBalanceBelarusTextGame">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>belarus_balance_text.xml</File>
+    </UpdateText>
   </InGameActions>
 
   <Files>
@@ -591,7 +615,11 @@
   <File>johnson_spy_promotion.sql</File>
     <File>johnson_spy_promotion_text.xml</File>
     <File>fernandez_balance.sql</File>
+    <File>rouhani_balance.sql</File>
+    <File>belarus_balance.sql</File>
+    <File>belarus_balance_text.xml</File>
     <File>fernandez_balance_text.xml</File>
+    <File>rouhani_balance_text.xml</File>
     <File>merkel_technologies.sql</File>
     <File>merkel_technologies_text.xml</File>
     <File>sisi_floodplain_farms.sql</File>
