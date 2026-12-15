@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<GameData><LocalizedText>
-<Replace Language="ru_RU" Tag="LOC_BBC_SAM_SUPPORT_NAME" Text="Взаимная поддержка ЗРК"/>
-<Replace Language="ru_RU" Tag="LOC_BBC_SAM_SUPPORT_DESCRIPTION" Text="Каждый соседний собственный мобильный ЗРК даёт дополнительно +5 силы ПВО сверх стандартной поддержки ПВО."/>
-<Replace Language="en_US" Tag="LOC_BBC_SAM_SUPPORT_NAME" Text="SAM mutual support"/>
-<Replace Language="en_US" Tag="LOC_BBC_SAM_SUPPORT_DESCRIPTION" Text="Each adjacent owned Mobile SAM grants +5 additional anti-air strength on top of standard anti-air support."/>
-</LocalizedText></GameData>
+<GameData>
+  <LocalizedText>
+    <Replace Language="ru_RU" Tag="LOC_BBC_GROUND_AA_SUPPORT_NAME" Text="Поддержка наземного ПВО"/>
+    <Replace Language="ru_RU" Tag="LOC_BBC_GROUND_AA_SUPPORT_DESCRIPTION" Text="+5 силы ПВО за каждую соседнюю собственную зенитную пушку или мобильный ЗРК."/>
+    <Replace Language="en_US" Tag="LOC_BBC_GROUND_AA_SUPPORT_NAME" Text="Ground anti-air support"/>
+    <Replace Language="en_US" Tag="LOC_BBC_GROUND_AA_SUPPORT_DESCRIPTION" Text="+5 anti-air strength for each adjacent owned Anti-Air Gun or Mobile SAM."/>
+    <Replace Language="ru_RU" Tag="LOC_BBC_SAM_SUPPORT_NAME" Text="Взаимная поддержка ЗРК"/>
+    <Replace Language="ru_RU" Tag="LOC_BBC_SAM_SUPPORT_DESCRIPTION" Text="Каждый соседний собственный мобильный ЗРК даёт ещё +5 силы ПВО сверх бонуса наземной поддержки."/>
+    <Replace Language="en_US" Tag="LOC_BBC_SAM_SUPPORT_NAME" Text="SAM mutual support"/>
+    <Replace Language="en_US" Tag="LOC_BBC_SAM_SUPPORT_DESCRIPTION" Text="Each adjacent owned Mobile SAM grants an additional +5 anti-air strength on top of ground anti-air support."/>
+  </LocalizedText>
+</GameData>

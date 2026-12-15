@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_BBC_DIPLO_FRIENDLY_TIES" Language="en_US"><Text>Friendly ties between leaders</Text></Replace>
+    <Replace Tag="LOC_BBC_DIPLO_RIVALRY" Language="en_US"><Text>Rivalry between leaders</Text></Replace>
+    <Replace Tag="LOC_BBC_DIPLO_FRIENDLY_TIES" Language="ru_RU"><Text>Дружественные связи между лидерами</Text></Replace>
+    <Replace Tag="LOC_BBC_DIPLO_RIVALRY" Language="ru_RU"><Text>Соперничество между лидерами</Text></Replace>
+  </LocalizedText>
+</GameData>
