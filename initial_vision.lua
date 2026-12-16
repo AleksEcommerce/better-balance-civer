@@ -1,6 +1,6 @@
 -- Expanded Initial Vision by TC (Workshop 970242434), adapted for multiplayer.
 -- Reveal each human's starting area once, with no local-player state.
-local RADIUS = 200
+local RADIUS = 10
 local REVEALED = "BBC_INITIAL_VISION_REVEALED"
 
 local function RevealStartingAreas()
