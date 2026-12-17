@@ -539,6 +539,10 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>belarus_balance_text.xml</File>
     </UpdateText>
+    <UpdateDatabase id="BBC_LeaderGovernmentPreferences">
+      <Properties><LoadOrder>100700</LoadOrder></Properties>
+      <File>leader_government_preferences.sql</File>
+    </UpdateDatabase>
   </InGameActions>
 
   <Files>
@@ -655,5 +659,6 @@
     <File>pedia_descriptions.xml</File>
     <File>modern_buildings_ru.xml</File>
     <File>pedia_additions.sql</File>
+    <File>leader_government_preferences.sql</File>
   </Files>
 </Mod>
