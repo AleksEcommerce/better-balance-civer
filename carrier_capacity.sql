@@ -32,6 +32,9 @@ WHERE UnitType = 'UNIT_AIRCRAFT_CARRIER'
 -- Ford-class carrier combat strength.
 UPDATE Units SET Combat = 75 WHERE UnitType = 'UNIT_FORD_CARRIER';
 
+-- Final base movement for Queen Elizabeth.
+UPDATE Units SET BaseMoves = 6 WHERE UnitType = 'UNIT_ELIZABETH_CARRIER';
+
 -- Guidance Systems improves all existing and future standard/unique carriers.
 INSERT INTO Types (Type, Kind) VALUES ('BBC_CARRIER_GUIDANCE_AA', 'KIND_MODIFIER');
 INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType) VALUES
