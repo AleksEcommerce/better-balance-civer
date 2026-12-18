@@ -3,9 +3,9 @@ UPDATE Units_XP2
 SET ResourceMaintenanceType = 'RESOURCE_OIL'
 WHERE UnitType = 'UNIT_ADV_HELI';
 
--- Транспортный вертолёт: 6 очков движения и 1 нефть за ход.
+-- Транспортный вертолёт: 7 очков движения и 1 нефть за ход.
 UPDATE Units
-SET BaseMoves = 6
+SET BaseMoves = 7
 WHERE UnitType = 'UNIT_AIRB_HELI';
 
 INSERT INTO Units_XP2 (UnitType, ResourceMaintenanceType, ResourceMaintenanceAmount)
