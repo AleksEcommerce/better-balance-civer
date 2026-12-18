@@ -110,6 +110,10 @@
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>england_haida_config.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="BetterBalanceEnglandSpitfireConfig">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>england_spitfire_config.sql</File>
+    </UpdateDatabase>
   </FrontEndActions>
 
   <InGameActions>
@@ -547,6 +551,10 @@
       <Properties><LoadOrder>100700</LoadOrder></Properties>
       <File>leader_government_preferences.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="BetterBalanceEnglandSpitfire">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>england_spitfire.sql</File>
+    </UpdateDatabase>
   </InGameActions>
 
   <Files>
@@ -665,5 +673,7 @@
     <File>pedia_additions.sql</File>
     <File>leader_government_preferences.sql</File>
     <File>england_haida_config.sql</File>
+    <File>england_spitfire_config.sql</File>
+    <File>england_spitfire.sql</File>
   </Files>
 </Mod>
