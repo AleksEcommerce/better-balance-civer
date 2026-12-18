@@ -106,6 +106,10 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>belarus_balance_text.xml</File>
     </UpdateText>
+    <UpdateDatabase id="BetterBalanceEnglandHaidaConfig">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>england_haida_config.sql</File>
+    </UpdateDatabase>
   </FrontEndActions>
 
   <InGameActions>
@@ -660,5 +664,6 @@
     <File>modern_buildings_ru.xml</File>
     <File>pedia_additions.sql</File>
     <File>leader_government_preferences.sql</File>
+    <File>england_haida_config.sql</File>
   </Files>
 </Mod>
