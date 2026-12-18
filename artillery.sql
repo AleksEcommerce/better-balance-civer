@@ -19,6 +19,10 @@ WHERE UnitType IN (SELECT CivUniqueUnitType FROM UnitReplaces
                    WHERE ReplacesUnitType = 'UNIT_MISSILE_CRUISER')
   AND Range < 4;
 
+-- Match the standard missile cruiser's combat strength for these Earth 2020 replacements.
+UPDATE Units SET Combat = 75
+WHERE UnitType IN ('UNIT_DARING_CLASS', 'UNIT_ATAGO_CLASS', 'UNIT_HORIZON_CLASS', 'UNIT_KOLKATA_CLASS');
+
 -- Steel and Thunder: Unit Expansion self-propelled artillery: +1 movement.
 -- Base 3, global land +1, siege -1, this exception +1 => 4 total.
 UPDATE Units SET BaseMoves = BaseMoves + 1
