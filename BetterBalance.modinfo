@@ -129,6 +129,10 @@
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateDatabase id="BetterBalanceDruzhina">
+      <Properties><LoadOrder>100710</LoadOrder></Properties>
+      <File>druzhina_balance.sql</File>
+    </UpdateDatabase>
 <UpdateDatabase id="BetterBalanceWaterMillFarms">
       <Properties><LoadOrder>100230</LoadOrder></Properties>
       <File>water_mill_farms.sql</File>
@@ -582,6 +586,7 @@
   </InGameActions>
 
   <Files>
+    <File>druzhina_balance.sql</File>
     <File>water_mill_farms.sql</File>
     <File>water_mill_farms_text.sql</File>
     <File>local_soviets_fixes.sql</File>
