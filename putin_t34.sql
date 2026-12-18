@@ -1,0 +1,5 @@
+INSERT OR IGNORE INTO LeaderTraits (LeaderType, TraitType)
+SELECT 'LEADER_PUTIN', TraitType
+FROM Units
+WHERE UnitType = 'UNIT_JFD_T34' AND TraitType IS NOT NULL
+  AND EXISTS (SELECT 1 FROM Leaders WHERE LeaderType = 'LEADER_PUTIN');

@@ -114,6 +114,14 @@
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>england_spitfire_config.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="BetterBalancePutinT34Config">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>putin_t34_config.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BetterBalancePutinT34TextConfig">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>putin_t34_text.xml</File>
+    </UpdateText>
   </FrontEndActions>
 
   <InGameActions>
@@ -555,6 +563,14 @@
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>england_spitfire.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="BetterBalancePutinT34Game">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>putin_t34.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BetterBalancePutinT34TextGame">
+      <Properties><LoadOrder>100120</LoadOrder></Properties>
+      <File>putin_t34_text.xml</File>
+    </UpdateText>
   </InGameActions>
 
   <Files>
@@ -675,5 +691,8 @@
     <File>england_haida_config.sql</File>
     <File>england_spitfire_config.sql</File>
     <File>england_spitfire.sql</File>
+    <File>putin_t34.sql</File>
+    <File>putin_t34_config.sql</File>
+    <File>putin_t34_text.xml</File>
   </Files>
 </Mod>
