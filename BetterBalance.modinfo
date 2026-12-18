@@ -122,6 +122,10 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>putin_t34_text.xml</File>
     </UpdateText>
+    <UpdateDatabase id="BetterBalancePutinRedArmyConfig">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>putin_red_army_config.sql</File>
+    </UpdateDatabase>
   </FrontEndActions>
 
   <InGameActions>
@@ -571,6 +575,10 @@
       <Properties><LoadOrder>100120</LoadOrder></Properties>
       <File>putin_t34_text.xml</File>
     </UpdateText>
+    <UpdateDatabase id="BetterBalancePutinRedArmyGame">
+      <Properties><LoadOrder>100100</LoadOrder></Properties>
+      <File>putin_red_army.sql</File>
+    </UpdateDatabase>
   </InGameActions>
 
   <Files>
@@ -694,5 +702,7 @@
     <File>putin_t34.sql</File>
     <File>putin_t34_config.sql</File>
     <File>putin_t34_text.xml</File>
+    <File>putin_red_army.sql</File>
+    <File>putin_red_army_config.sql</File>
   </Files>
 </Mod>
