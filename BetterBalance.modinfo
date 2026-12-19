@@ -131,6 +131,10 @@
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateDatabase id="BetterBalanceJohnsonAlliance">
+      <Properties><LoadOrder>100730</LoadOrder></Properties>
+      <File>johnson_alliance_balance.sql</File>
+    </UpdateDatabase>
     <UpdateDatabase id="BetterBalanceDruzhina">
       <Properties><LoadOrder>100710</LoadOrder></Properties>
       <File>druzhina_balance.sql</File>
@@ -588,6 +592,7 @@
   </InGameActions>
 
   <Files>
+    <File>johnson_alliance_balance.sql</File>
     <File>druzhina_balance.sql</File>
     <File>water_mill_farms.sql</File>
     <File>water_mill_farms_text.sql</File>
