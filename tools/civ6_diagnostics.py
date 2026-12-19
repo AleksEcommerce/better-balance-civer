@@ -5,6 +5,7 @@ import datetime as dt
 import fcntl
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -151,12 +152,47 @@ class Tuner:
         states = {}
         for _ in range(16):
             tag, data = self.frame()
-            parts = [p for p in data.split(b'\0') if p]
-            if tag == 4 and parts and parts[0].isdigit():
-                states = {parts[i + 1].decode(errors='replace'): int(parts[i]) for i in range(0, len(parts) - 1, 2)}
-                if states:
-                    return states
+            states = decode_states(tag, data)
+            if states:
+                return states
         return states
+
+
+def decode_states(tag, data):
+    parts = [p for p in data.split(b'\0') if p]
+    if tag != 4 or not parts or len(parts) % 2 or not all(p.isdigit() for p in parts[::2]):
+        return {}
+    return {parts[i + 1].decode(errors='replace'): int(parts[i]) for i in range(0, len(parts), 2)}
+
+
+def record_mode(root, text):
+    match = re.search(r'OnChangeMPLobbyMode:\s*([A-Z_]+)', text)
+    if match:
+        mode = {'time': now(), 'mode': match.group(1), 'pids': processes(), 'source': text}
+        (root / 'session-mode.json').write_text(json.dumps(mode))
+        append(root, 'watcher.jsonl', {'event': 'session_mode', **mode})
+
+
+def tuner_status(root, connected, states=None, error=None):
+    active = processes()
+    mode_path = root / 'session-mode.json'
+    try:
+        mode = json.loads(mode_path.read_text()) if mode_path.exists() else {}
+    except (OSError, ValueError):
+        mode = {}
+    if not set(mode.get('pids', [])) & set(active):
+        mode = {}
+    gameplay = bool(states and any(k in states for k in ['GameCore_Tuner', 'InGame']))
+    reason = ('gameplay_available' if gameplay else 'menu_only') if connected else 'connection_unavailable'
+    if not active:
+        reason = 'game_not_running'
+    elif not connected and mode.get('mode') in ['HOTSEAT', 'STANDARD_INTERNET', 'STANDARD_LAN', 'PLAY_BY_CLOUD']:
+        reason = 'multiplayer_tuner_disabled_by_game'
+    status = {'time': now(), 'connected': connected, 'gameplay_context_available': gameplay,
+              'reason': reason, 'game_pids': active, 'session_mode': mode.get('mode'),
+              'states': states or {}, 'error': error}
+    (root / 'tuner-status.json').write_text(json.dumps(status))
+    return status
 
 
 def tuner_watch(root):
@@ -169,23 +205,38 @@ def tuner_watch(root):
             if not states:
                 raise ConnectionError('No Lua contexts yet')
             append(root, 'firetuner.jsonl', {'event': 'connected', 'states': states})
-            (root / 'tuner-status.json').write_text(json.dumps({'time': now(), 'connected': True, 'states': states}))
+            tuner_status(root, True, states)
             previous = 'connected'
+            last_refresh = time.monotonic()
             while True:
                 try:
+                    # The engine recreates Lua contexts during loading. Refresh
+                    # their IDs, and never label a menu-only connection as gameplay.
+                    if time.monotonic() - last_refresh > 15:
+                        t.send(4, 'LSQ:')
+                        last_refresh = time.monotonic()
                     tag, data = t.frame()
+                    refreshed = decode_states(tag, data)
+                    if refreshed:
+                        if refreshed != states:
+                            append(root, 'firetuner.jsonl', {'event': 'contexts_changed', 'states': refreshed})
+                        states = refreshed
+                        tuner_status(root, True, states)
                     if tag == 0xffffffff:
                         parts = data.split(b'\0')
+                        text = (parts[1] if len(parts) > 1 else data).decode(errors='replace')
+                        record_mode(root, text)
                         append(root, 'firetuner.jsonl', {'event': 'lua_output', 'channel': parts[0].decode(errors='replace'),
-                               'text': (parts[1] if len(parts) > 1 else data).decode(errors='replace')})
+                               'text': text})
                 except socket.timeout:
                     continue
         except Exception as e:
             error = str(e)
-            (root / 'tuner-status.json').write_text(json.dumps({'time': now(), 'connected': False, 'error': error}))
-            if previous != error:
-                append(root, 'firetuner.jsonl', {'event': 'unavailable', 'error': error})
-                previous = error
+            status = tuner_status(root, False, error=error)
+            key = (status['reason'], error)
+            if previous != key:
+                append(root, 'firetuner.jsonl', {'event': 'unavailable', 'error': error, 'reason': status['reason'], 'session_mode': status['session_mode']})
+                previous = key
         finally:
             if t:
                 t.sock.close()
@@ -208,16 +259,18 @@ def main():
         try:
             states = t.handshake()
             print(json.dumps(states, ensure_ascii=False, indent=2))
-            state = next((states[k] for k in ['GameCore_Tuner', 'InGame', 'Main State'] if k in states), None)
+            state = next((states[k] for k in ['GameCore_Tuner', 'InGame'] if k in states), None)
             if state is None:
                 raise RuntimeError('No gameplay context; load a game first')
-            t.send(3, 'CMD:' + str(state) + ':print("BBC_DIAG_READ_ONLY_OK", Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn())')
+            t.send(3, 'CMD:' + str(state) + ':if Game and Game.GetCurrentGameTurn then print("BBC_DIAG_READ_ONLY_OK", Game.GetCurrentGameTurn()) else print("BBC_DIAG_NO_GAMEPLAY") end')
             for _ in range(64):
                 tag, data = t.frame()
                 if tag == 0xffffffff:
                     print(data.decode(errors='replace').replace('\0', ' '))
-                    if b'BBC_DIAG_READ_ONLY_OK' in data:
+                    if re.search(rb'BBC_DIAG_READ_ONLY_OK\s+\d+', data):
                         return
+                    if b'BBC_DIAG_NO_GAMEPLAY' in data:
+                        raise RuntimeError('Lua context exists but no game turn is available')
             raise RuntimeError('No read-only probe response')
         finally:
             t.sock.close()
