@@ -6,7 +6,7 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT UnitType, 'CLASS_FORWARD_OBSERVER' FROM Units WHERE UnitType = 'UNIT_DLV_MORTAR';
 
 -- A separately built rocket artillery unit, using the existing model.
-UPDATE Units SET Range = 7, Maintenance = 12, Combat = 50 WHERE UnitType = 'UNIT_ROCKET_ARTILLERY';
+UPDATE Units SET Range = 8, Maintenance = 12, Combat = 50 WHERE UnitType = 'UNIT_ROCKET_ARTILLERY';
 UPDATE Units SET Description = 'LOC_BBC_ROCKET_ARTILLERY_DESCRIPTION' WHERE UnitType = 'UNIT_ROCKET_ARTILLERY';
 UPDATE Units SET Description = 'LOC_BBC_MORTAR_DESCRIPTION' WHERE UnitType = 'UNIT_DLV_MORTAR';
 
@@ -104,3 +104,11 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('BBC_ROCKET_CITY_CANNOT_ATTACK', 'Disable', 1);
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('BBC_ABILITY_ROCKET_CITY_ATTACK_LOCK', 'BBC_ROCKET_CITY_CANNOT_ATTACK');
+
+-- Native siege deployment rule, without changing the launcher's promotion class.
+-- Uses the same ability as artillery; standard movement-bonus exceptions apply.
+INSERT OR IGNORE INTO Tags (Tag, Vocabulary)
+VALUES ('BBC_CLASS_ROCKET_SETUP', 'ABILITY_CLASS');
+INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
+('UNIT_ROCKET_ARTILLERY', 'BBC_CLASS_ROCKET_SETUP'),
+('ABILITY_NO_MOVE_AND_SHOOT', 'BBC_CLASS_ROCKET_SETUP');
