@@ -37,6 +37,20 @@
   </ActionCriteria>
 
   <FrontEndActions>
+    <ImportFiles id="BBC_TrioLobbyFrontEnd">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>Integrated/TrioLobby/netconnectioniconlogic.lua</File>
+      <File>Integrated/TrioLobby/BBC_TrioLobby.lua</File>
+    </ImportFiles>
+    <UpdateDatabase id="BBC_TrioLobbyConfig">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>Integrated/TrioLobby/trio_lobby_config.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BBC_TrioLobbyText">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>Integrated/TrioLobby/trio_lobby_text.xml</File>
+    </UpdateText>
+
     <UpdateText id="BetterBalanceTankRolesTextFrontEndActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
       <File>earth2020_tank_balance_text.xml</File>
@@ -725,5 +739,9 @@
     <File>putin_t34_text.xml</File>
     <File>putin_red_army.sql</File>
     <File>putin_red_army_config.sql</File>
+    <File>Integrated/TrioLobby/BBC_TrioLobby.lua</File>
+    <File>Integrated/TrioLobby/netconnectioniconlogic.lua</File>
+    <File>Integrated/TrioLobby/trio_lobby_config.sql</File>
+    <File>Integrated/TrioLobby/trio_lobby_text.xml</File>
   </Files>
 </Mod>
