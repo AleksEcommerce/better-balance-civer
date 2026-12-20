@@ -37,6 +37,10 @@
   </ActionCriteria>
 
   <FrontEndActions>
+    <UpdateText id="BetterBalanceTankRolesTextFrontEndActions">
+      <Properties><LoadOrder>100740</LoadOrder></Properties>
+      <File>earth2020_tank_balance_text.xml</File>
+    </UpdateText>
     <UpdateText id="BetterBalanceEarth2020EnglishConfig">
       <Properties><LoadOrder>100001</LoadOrder></Properties>
       <File>earth2020_english_config.xml</File>
@@ -131,6 +135,10 @@
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateText id="BetterBalanceTankRolesTextInGameActions">
+      <Properties><LoadOrder>100740</LoadOrder></Properties>
+      <File>earth2020_tank_balance_text.xml</File>
+    </UpdateText>
     <UpdateDatabase id="BetterBalanceJohnsonAlliance">
       <Properties><LoadOrder>100730</LoadOrder></Properties>
       <File>johnson_alliance_balance.sql</File>
@@ -592,6 +600,7 @@
   </InGameActions>
 
   <Files>
+    <File>earth2020_tank_balance_text.xml</File>
     <File>johnson_alliance_balance.sql</File>
     <File>druzhina_balance.sql</File>
     <File>water_mill_farms.sql</File>
