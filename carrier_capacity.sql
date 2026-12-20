@@ -15,7 +15,7 @@ WHERE UnitType IN ('UNIT_FORD_CARRIER', 'UNIT_SHANDONG_CARRIER',
 
 -- Explicit base-capacity exceptions run after the general minimum of four.
 UPDATE Units SET AirSlots = 5 WHERE UnitType = 'UNIT_FORD_CARRIER';
-UPDATE Units SET AirSlots = 3 WHERE UnitType = 'UNIT_KUZNETSOV_CARRIER';
+UPDATE Units SET AirSlots = 4 WHERE UnitType = 'UNIT_KUZNETSOV_CARRIER';
 
 -- Base anti-air strength for the standard carrier and all unique replacements.
 UPDATE Units SET AntiAirCombat = 80

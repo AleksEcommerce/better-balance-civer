@@ -38,10 +38,10 @@
       <Text>Unique naval unit replacing the Aircraft Carrier.[NEWLINE][NEWLINE]Base aircraft capacity: 4. Base Sight: 3. Anti-Air Strength: 80, increasing to 90 after Guidance Systems. Additional capacity and anti-air bonuses from promotions and other effects still apply.</Text>
     </Replace>
     <Replace Language="ru_RU" Tag="LOC_UNIT_KUZNETSOV_CARRIER_DESCRIPTION">
-      <Text>Уникальный авианосец, заменяющий стандартный авианосец.[NEWLINE][NEWLINE]Базовая вместимость — 3 самолёта. Базовый обзор — 3 клетки. Сила ПВО — 80; после изучения «Систем наведения» — 90. Бонусы вместимости и ПВО от повышений и других эффектов применяются дополнительно.</Text>
+      <Text>Уникальный авианосец, заменяющий стандартный авианосец.[NEWLINE][NEWLINE]Базовая вместимость — 4 самолёта. Базовый обзор — 3 клетки. Сила ПВО — 80; после изучения «Систем наведения» — 90. Бонусы вместимости и ПВО от повышений и других эффектов применяются дополнительно.</Text>
     </Replace>
     <Replace Language="en_US" Tag="LOC_UNIT_KUZNETSOV_CARRIER_DESCRIPTION">
-      <Text>Unique naval unit replacing the Aircraft Carrier.[NEWLINE][NEWLINE]Base aircraft capacity: 3. Base Sight: 3. Anti-Air Strength: 80, increasing to 90 after Guidance Systems. Additional capacity and anti-air bonuses from promotions and other effects still apply.</Text>
+      <Text>Unique naval unit replacing the Aircraft Carrier.[NEWLINE][NEWLINE]Base aircraft capacity: 4. Base Sight: 3. Anti-Air Strength: 80, increasing to 90 after Guidance Systems. Additional capacity and anti-air bonuses from promotions and other effects still apply.</Text>
     </Replace>
     <Replace Language="ru_RU" Tag="LOC_UNIT_ELIZABETH_CARRIER_DESCRIPTION">
       <Text>Уникальный авианосец, заменяющий стандартный авианосец.[NEWLINE][NEWLINE]Базовая вместимость — 4 самолёта. Базовый обзор — 3 клетки. Сила ПВО — 80; после изучения «Систем наведения» — 90. Бонусы вместимости и ПВО от повышений и других эффектов применяются дополнительно.</Text>
