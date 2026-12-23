@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_ACTIVE" Language="ru_RU">
+      <Text>BBC: привязка стран</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_ACTIVE" Language="en_US">
+      <Text>BBC: country lock</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_BLOCKED" Language="ru_RU">
+      <Text>Нельзя начать игру</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_BLOCKED" Language="en_US">
+      <Text>Cannot start game</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_WRONG_COUNTRY" Language="ru_RU">
+      <Text>Для аккаунта {1_Name} в этой партии разрешена только {2_Country}. Вернитесь в свой слот цивилизации.</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_WRONG_COUNTRY" Language="en_US">
+      <Text>Account {1_Name} may only play {2_Country} in this campaign. Return to your civilization slot.</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_RESERVED_COUNTRY" Language="ru_RU">
+      <Text>Цивилизация {1_Country} в этой партии закреплена за аккаунтом {2_Name}. Выберите другой слот.</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_RESERVED_COUNTRY" Language="en_US">
+      <Text>Civilization {1_Country} belongs to {2_Name} in this campaign. Choose another slot.</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_IDENTITY_UNAVAILABLE" Language="ru_RU">
+      <Text>Не удалось подтвердить Steam ID участника {1_Name}. Дождитесь окончания подключения и попробуйте снова.</Text>
+    </Replace>
+    <Replace Tag="LOC_BBC_COUNTRY_LOCK_IDENTITY_UNAVAILABLE" Language="en_US">
+      <Text>Could not verify the Steam ID of {1_Name}. Wait for the connection to finish and try again.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

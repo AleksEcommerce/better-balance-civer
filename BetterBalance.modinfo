@@ -37,6 +37,9 @@
     <Criteria id="BBC_CompatibilityUkraineIcons">
       <ModInUse>2e163c90-06c1-4858-9758-e96d68cdbe3a</ModInUse>
     </Criteria>
+    <Criteria id="BBC_CountryLockMPH">
+      <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
+    </Criteria>
   </ActionCriteria>
 
   <FrontEndActions>
@@ -147,7 +150,17 @@
       <Properties><LoadOrder>100900</LoadOrder></Properties>
       <File>Compatibility/ukraine_icons_cleanup.sql</File>
     </UpdateIcons>
-</FrontEndActions>
+    <UpdateText id="BBC_CountryLockText" criteria="BBC_CountryLockMPH">
+      <Properties><LoadOrder>100950</LoadOrder></Properties>
+      <File>country_lock_text.xml</File>
+    </UpdateText>
+    <ImportFiles id="BBC_CountryLockLobby" criteria="BBC_CountryLockMPH">
+      <Properties><LoadOrder>100950</LoadOrder></Properties>
+      <File>UI/CountryLock/BBC_CountryLock.lua</File>
+      <File>UI/CountryLock/BBC_StagingRoom_MPH_13X.lua</File>
+      <File>UI/CountryLock/stagingroom.lua</File>
+    </ImportFiles>
+  </FrontEndActions>
 
   <InGameActions>
     <UpdateText id="BetterBalanceTankRolesTextInGameActions">
@@ -764,5 +777,9 @@
       <File>iran_holy_site_builder.lua</File>
       <File>Compatibility/ukraine_icons_prepare.sql</File>
     <File>Compatibility/ukraine_icons_cleanup.sql</File>
+      <File>country_lock_text.xml</File>
+    <File>UI/CountryLock/BBC_CountryLock.lua</File>
+    <File>UI/CountryLock/BBC_StagingRoom_MPH_13X.lua</File>
+    <File>UI/CountryLock/stagingroom.lua</File>
   </Files>
 </Mod>
