@@ -14,7 +14,9 @@ function Fire(event, ...)
     for _, fn in ipairs(event.handlers) do fn(...) end
 end
 function City(id, complete)
-    local city = {id=id, complete=complete, props={}, blocked=false}
+    local city = {id=id, complete=complete, props={}, blocked=false, originalOwner=1, religion=-1}
+    function city:GetOriginalOwner() return self.originalOwner end
+    function city:GetReligion() return {GetMajorityReligion = function() return self.religion end} end
     function city:GetID() return self.id end
     function city:GetX() return self.id end
     function city:GetY() return 0 end
@@ -34,9 +36,11 @@ function City(id, complete)
     end
     return city
 end
+iranReligion = -1
 function Player(id, cities)
     return {
         GetID = function() return id end,
+        GetReligion = function() return {GetReligionInMajorityOfCities = function() return iranReligion end} end,
         GetCities = function()
             return {Members = function() local i=0; return function() i=i+1; if cities[i] then return i, cities[i] end end end}
         end
@@ -82,5 +86,45 @@ assert(#grants == 3 and grants[3] == 2, "Retry a blocked spawn")
 dofile(script)
 Fire(Events.TurnBegin)
 assert(#grants == 3, "Saved city properties prevent repeat grants after reload")
+-- A captured city waits for a real matching majority religion.
+local captured = City(5, true)
+captured.originalOwner = 2
+cities[#cities + 1] = captured
+Fire(Events.TurnBegin)
+assert(#grants == 3, "No religion is not a shared religion")
+iranReligion = 0
+captured.religion = 0
+Fire(Events.TurnBegin)
+assert(#grants == 3, "Pantheon is not a shared religion")
+iranReligion = 1
+captured.religion = 2
+Fire(Events.TurnBegin)
+assert(#grants == 3, "Different religion must block a captured city")
+captured.religion = -1
+Fire(Events.TurnBegin)
+assert(#grants == 3, "Unconverted city must wait")
+captured.religion = 1
+captured.blocked = true
+Fire(Events.TurnBegin)
+assert(#grants == 3, "Matching religion still requires a free tile")
+captured.blocked = false
+Fire(Events.TurnBegin)
+assert(#grants == 4 and grants[4] == 5, "Converted captured city receives its Builder")
+captured.religion = 2
+Fire(Events.TurnBegin)
+captured.religion = 1
+dofile(script)
+Fire(Events.TurnBegin)
+assert(#grants == 4, "Reconversions and reloads must not grant again")
+local unfinished = City(6, false)
+unfinished.originalOwner = 2
+unfinished.religion = 1
+cities[#cities + 1] = unfinished
+Fire(Events.TurnBegin)
+assert(#grants == 4, "Captured city still needs a completed Holy Site")
+unfinished.complete = true
+Fire(Events.TurnBegin)
+assert(#grants == 5 and grants[5] == 6)
 print = originalPrint
+print("PASS: captured city religion, conversion, pantheon exclusion, blocked retry and repeat protection")
 print("PASS: gameplay district APIs, completion, other civ excluded, retry, duplicate events and reload")

@@ -20,9 +20,15 @@ local function HasCompletedHolySite(city)
     return false
 end
 
-local function TryGrant(playerID, city)
+local function TryGrant(playerID, city, majorityReligion)
     if city:GetProperty(GRANTED) then return end
     if not HasCompletedHolySite(city) then return end
+    if city:GetOriginalOwner() ~= playerID then
+        -- A captured city's dominant religion must match Iran's current majority religion.
+        -- No religion (-1) and pantheon (0) do not qualify as a shared religion.
+        if majorityReligion == nil or majorityReligion <= 0 then return end
+        if city:GetReligion():GetMajorityReligion() ~= majorityReligion then return end
+    end
 
     local builder = UnitManager.InitUnitValidAdjacentHex(
         playerID, "UNIT_BUILDER", city:GetX(), city:GetY(), 1)
@@ -48,7 +54,8 @@ local function CheckCities()
                 cities[#cities + 1] = city
             end
             table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
-            for _, city in ipairs(cities) do TryGrant(playerID, city) end
+            local majorityReligion = player:GetReligion():GetReligionInMajorityOfCities()
+            for _, city in ipairs(cities) do TryGrant(playerID, city, majorityReligion) end
         end
     end
     running = false
