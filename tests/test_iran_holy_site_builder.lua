@@ -36,11 +36,11 @@ function City(id, complete)
     end
     return city
 end
-iranReligion = -1
+iranFoundedReligion = -1
 function Player(id, cities)
     return {
         GetID = function() return id end,
-        GetReligion = function() return {GetReligionInMajorityOfCities = function() return iranReligion end} end,
+        GetReligion = function() return {GetReligionTypeCreated = function() return iranFoundedReligion end, GetReligionInMajorityOfCities = function() error("Civilization majority must not be used") end} end,
         GetCities = function()
             return {Members = function() local i=0; return function() i=i+1; if cities[i] then return i, cities[i] end end end}
         end
@@ -86,17 +86,22 @@ assert(#grants == 3 and grants[3] == 2, "Retry a blocked spawn")
 dofile(script)
 Fire(Events.TurnBegin)
 assert(#grants == 3, "Saved city properties prevent repeat grants after reload")
--- A captured city waits for a real matching majority religion.
+-- A captured city waits for a matching religion founded by Iran.
 local captured = City(5, true)
 captured.originalOwner = 2
 cities[#cities + 1] = captured
 Fire(Events.TurnBegin)
 assert(#grants == 3, "No religion is not a shared religion")
-iranReligion = 0
+iranFoundedReligion = 0
 captured.religion = 0
 Fire(Events.TurnBegin)
 assert(#grants == 3, "Pantheon is not a shared religion")
-iranReligion = 1
+-- A religion present in Iran's cities is insufficient before Iran founds its own.
+captured.religion = 2
+iranFoundedReligion = -1
+Fire(Events.TurnBegin)
+assert(#grants == 3, "No founder religion means no captured-city gift")
+iranFoundedReligion = 1
 captured.religion = 2
 Fire(Events.TurnBegin)
 assert(#grants == 3, "Different religion must block a captured city")

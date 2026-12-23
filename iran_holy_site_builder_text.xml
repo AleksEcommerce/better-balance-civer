@@ -2,10 +2,10 @@
 <GameData>
   <LocalizedText>
     <Replace Language="ru_RU" Tag="LOC_TRAIT_CIVILIZATION_IRAN_DESCRIPTION">
-      <Text>Священные места дают +4 [ICON_Faith] веры. Здания священного места и кампуса можно покупать за [ICON_Faith] веру. Город получает бесплатного строителя после завершения священного места, однократно для каждого города. При добавлении бонуса в сохранённую партию он также действует на уже построенные священные места. В захваченных городах строитель выдаётся только при совпадении преобладающей религии города с религией большинства городов Ирана. Если город позднее обратится в нужную религию, выдача станет доступна при следующей проверке.</Text>
+      <Text>Священные места дают +4 [ICON_Faith] веры. Здания священного места и кампуса можно покупать за [ICON_Faith] веру. Город получает бесплатного строителя после завершения священного места, однократно для каждого города. При добавлении бонуса в сохранённую партию он также действует на уже построенные священные места. В захваченных городах строитель выдаётся только после основания Ираном своей религии и при совпадении преобладающей религии города с этой религией. Если город позднее обратится в нужную религию, выдача станет доступна при следующей проверке.</Text>
     </Replace>
     <Replace Language="en_US" Tag="LOC_TRAIT_CIVILIZATION_IRAN_DESCRIPTION">
-      <Text>Holy Sites provide +4 [ICON_Faith] Faith. Holy Site and Campus buildings can be purchased with [ICON_Faith] Faith. Each city receives a free Builder once it completes a Holy Site. When this bonus is added to an existing game, cities with completed Holy Sites also qualify. Captured cities qualify only when their dominant religion matches the majority religion of Iran’s cities. A city converted later becomes eligible at the next check.</Text>
+      <Text>Holy Sites provide +4 [ICON_Faith] Faith. Holy Site and Campus buildings can be purchased with [ICON_Faith] Faith. Each city receives a free Builder once it completes a Holy Site. When this bonus is added to an existing game, cities with completed Holy Sites also qualify. Captured cities qualify only after Iran founds a religion and their dominant religion matches that founded religion. A city converted later becomes eligible at the next check.</Text>
     </Replace>
   </LocalizedText>
 </GameData>
