@@ -8,9 +8,21 @@ local function IsIran(playerID)
     return configuration and configuration:GetCivilizationTypeName() == "CIVILIZATION_IRAN"
 end
 
+local function HasCompletedHolySite(city)
+    local districts = city:GetDistricts()
+    -- CityDistricts:IsComplete is UI-only. Inspect District objects in gameplay.
+    for index = 0, districts:GetNumDistricts() - 1 do
+        local district = districts:GetDistrictByIndex(index)
+        if district and district:GetType() == HOLY_SITE.Index and district:IsComplete() then
+            return true
+        end
+    end
+    return false
+end
+
 local function TryGrant(playerID, city)
     if city:GetProperty(GRANTED) then return end
-    if not city:GetDistricts():IsComplete(HOLY_SITE.Index) then return end
+    if not HasCompletedHolySite(city) then return end
 
     local builder = UnitManager.InitUnitValidAdjacentHex(
         playerID, "UNIT_BUILDER", city:GetX(), city:GetY(), 1)
