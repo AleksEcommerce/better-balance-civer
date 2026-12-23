@@ -34,6 +34,9 @@
       <ModInUse>a1fe0ce2-ca98-4998-a0c9-2aa1639eb6d0</ModInUse>
       <ModInUse inverse="1">95a19601-3019-43c6-95a9-ee008d52c10f</ModInUse>
     </Criteria>
+    <Criteria id="BBC_CompatibilityUkraineIcons">
+      <ModInUse>2e163c90-06c1-4858-9758-e96d68cdbe3a</ModInUse>
+    </Criteria>
   </ActionCriteria>
 
   <FrontEndActions>
@@ -136,6 +139,14 @@
       <Properties><LoadOrder>100800</LoadOrder></Properties>
       <File>iran_holy_site_builder_text.xml</File>
     </UpdateText>
+    <UpdateIcons id="BBC_UkraineIcons_prepare_FrontEndActions" criteria="BBC_CompatibilityUkraineIcons">
+      <Properties><LoadOrder>400</LoadOrder></Properties>
+      <File>Compatibility/ukraine_icons_prepare.sql</File>
+    </UpdateIcons>
+    <UpdateIcons id="BBC_UkraineIcons_cleanup_FrontEndActions" criteria="BBC_CompatibilityUkraineIcons">
+      <Properties><LoadOrder>100900</LoadOrder></Properties>
+      <File>Compatibility/ukraine_icons_cleanup.sql</File>
+    </UpdateIcons>
 </FrontEndActions>
 
   <InGameActions>
@@ -612,7 +623,15 @@
     <AddGameplayScripts id="BBC_IranHolySiteBuilderGameplay">
       <File>iran_holy_site_builder.lua</File>
     </AddGameplayScripts>
-  </InGameActions>
+      <UpdateIcons id="BBC_UkraineIcons_prepare_InGameActions" criteria="BBC_CompatibilityUkraineIcons">
+      <Properties><LoadOrder>400</LoadOrder></Properties>
+      <File>Compatibility/ukraine_icons_prepare.sql</File>
+    </UpdateIcons>
+    <UpdateIcons id="BBC_UkraineIcons_cleanup_InGameActions" criteria="BBC_CompatibilityUkraineIcons">
+      <Properties><LoadOrder>100900</LoadOrder></Properties>
+      <File>Compatibility/ukraine_icons_cleanup.sql</File>
+    </UpdateIcons>
+</InGameActions>
 
   <Files>
     <File>earth2020_tank_balance_text.xml</File>
@@ -743,5 +762,7 @@
       <File>iran_holy_site_builder.sql</File>
     <File>iran_holy_site_builder_text.xml</File>
       <File>iran_holy_site_builder.lua</File>
+      <File>Compatibility/ukraine_icons_prepare.sql</File>
+    <File>Compatibility/ukraine_icons_cleanup.sql</File>
   </Files>
 </Mod>
