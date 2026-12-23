@@ -609,7 +609,10 @@
       <Properties><LoadOrder>100800</LoadOrder></Properties>
       <File>iran_holy_site_builder.sql</File>
     </UpdateDatabase>
-</InGameActions>
+    <AddGameplayScripts id="BBC_IranHolySiteBuilderGameplay">
+      <File>iran_holy_site_builder.lua</File>
+    </AddGameplayScripts>
+  </InGameActions>
 
   <Files>
     <File>earth2020_tank_balance_text.xml</File>
@@ -739,5 +742,6 @@
     <File>putin_red_army_config.sql</File>
       <File>iran_holy_site_builder.sql</File>
     <File>iran_holy_site_builder_text.xml</File>
+      <File>iran_holy_site_builder.lua</File>
   </Files>
 </Mod>
