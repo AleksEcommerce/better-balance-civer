@@ -132,7 +132,11 @@
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>putin_red_army_config.sql</File>
     </UpdateDatabase>
-  </FrontEndActions>
+      <UpdateText id="BBC_IranHolySiteBuilderText_FrontEndActions">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>iran_holy_site_builder_text.xml</File>
+    </UpdateText>
+</FrontEndActions>
 
   <InGameActions>
     <UpdateText id="BetterBalanceTankRolesTextInGameActions">
@@ -597,7 +601,15 @@
       <Properties><LoadOrder>100100</LoadOrder></Properties>
       <File>putin_red_army.sql</File>
     </UpdateDatabase>
-  </InGameActions>
+      <UpdateText id="BBC_IranHolySiteBuilderText_InGameActions">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>iran_holy_site_builder_text.xml</File>
+    </UpdateText>
+    <UpdateDatabase id="BBC_IranHolySiteBuilder">
+      <Properties><LoadOrder>100800</LoadOrder></Properties>
+      <File>iran_holy_site_builder.sql</File>
+    </UpdateDatabase>
+</InGameActions>
 
   <Files>
     <File>earth2020_tank_balance_text.xml</File>
@@ -725,5 +737,7 @@
     <File>putin_t34_text.xml</File>
     <File>putin_red_army.sql</File>
     <File>putin_red_army_config.sql</File>
+      <File>iran_holy_site_builder.sql</File>
+    <File>iran_holy_site_builder_text.xml</File>
   </Files>
 </Mod>
