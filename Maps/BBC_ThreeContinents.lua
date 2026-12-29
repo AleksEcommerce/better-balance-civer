@@ -741,10 +741,77 @@ local function verifyIran()
     end
 end
 
+-- BBC London 1542964993.Civ6Cfg. Apply after start placement, without
+-- consuming random numbers or changing other seeds or existing saves.
+local function londonTemplate()
+    if tonumber(MapConfiguration.GetValue("RANDOM_SEED"))~=1542964993 then return end
+    local w,h=Map.GetGridSize()
+    if w~=140 or h~=74 then return end
+    local function at(x,y) return Map.GetPlotByIndex(y*w+x) end
+    local capital=at(65,52)
+    local matched=false
+    for _,id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+        local cfg=PlayerConfigurations[id]
+        if cfg and cfg:GetCivilizationTypeName()=="CIVILIZATION_ENGLAND" then
+            local start=Players[id]:GetStartingPlot()
+            if start and start:GetIndex()==capital:GetIndex() then matched=true end
+        end
+    end
+    -- A different mod set can produce another layout even with the same seed.
+    if not matched or not at(65,53):IsWater() or capital:IsWater() then
+        print("BBC London: unexpected start or coastline, skipping template")
+        return
+    end
+    local passes={
+        {74,53},{75,52},{76,52},{77,52},{78,52},{75,51},{76,51},{78,51},
+        {74,50},{74,49},{75,49},{76,49},{76,48},{77,48},{78,48},{79,48},{80,48}
+    }
+    -- Validate the complete footprint before modifying a single plot.
+    for _,xy in ipairs(passes) do
+        local p=at(xy[1],xy[2])
+        if p:GetTerrainType()~=g_TERRAIN_TYPE_DESERT_MOUNTAIN or not bare(p) or p:IsNaturalWonder() then
+            print("BBC London: changed mountain ridge, skipping template")
+            return
+        end
+    end
+    -- River edges belong to the tile west, northeast or northwest of them.
+    -- From the mountain foot, follow the valley west and turn north to sea.
+    local flow=FlowDirectionTypes
+    local nw={TerrainBuilder.SetNEOfRiver,flow.FLOWDIRECTION_NORTHWEST}
+    local sw={TerrainBuilder.SetNWOfRiver,flow.FLOWDIRECTION_SOUTHWEST}
+    local north={TerrainBuilder.SetWOfRiver,flow.FLOWDIRECTION_NORTH}
+    local course={
+        {70,51,sw},{70,51,nw},{69,51,north},
+        {70,52,nw},{69,52,sw},{69,52,nw},{68,52,sw},{68,52,nw},
+        {67,52,sw},{67,52,nw},{66,52,sw},{66,52,nw},{65,52,north}
+    }
+    for _,edge in ipairs(course) do
+        local p=at(edge[1],edge[2])
+        if p:IsWater() or p:IsRiver() then
+            print("BBC London: changed river valley, skipping template")
+            return
+        end
+    end
+    local riverID=nextRiverID
+    nextRiverID=riverID+1
+    for _,edge in ipairs(course) do
+        local p=at(edge[1],edge[2])
+        _rivers[p]=riverID
+        edge[3][1](p,true,edge[3][2],riverID)
+    end
+    for _,xy in ipairs(passes) do
+        TerrainBuilder.SetTerrainType(at(xy[1],xy[2]),g_TERRAIN_TYPE_DESERT_HILLS)
+    end
+    AreaBuilder.Recalculate()
+    TerrainBuilder.AnalyzeChokepoints()
+    print("BBC London: river at 65,52 and two eastern passes",#passes)
+end
+
 local createStarts=AssignStartingPlots.Create
 function AssignStartingPlots.Create(args)
     local result=createStarts(args)
     balance()
     verifyIran()
+    londonTemplate()
     return result
 end
