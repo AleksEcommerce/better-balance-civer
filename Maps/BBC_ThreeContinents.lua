@@ -621,6 +621,7 @@ local function balance()
         end
         print("BBC continent",i,"land",a.size,"majors",actual,"target",a.goal)
     end
+    return top
 end
 
 -- Check the final positions after any swaps, including early exits.
@@ -650,10 +651,101 @@ local function verifyIran()
     end
 end
 
+-- Build after all regional start checks. Multi-source BFS finds a shortest
+-- one-hex path across the water, including across the cylindrical seam.
+local function connectContinents(top)
+    local w,h=Map.GetGridSize()
+    local first=Map.GetPlotByIndex(top[1].first):GetArea()
+    local second=Map.GetPlotByIndex(top[2].first):GetArea()
+    local third=Map.GetPlotByIndex(top[3].first):GetArea()
+    local blocked,queue,prev,ends,starts={},{},{},{},{}
+    for _,list in ipairs({PlayerManager.GetAliveMajorIDs(),PlayerManager.GetAliveMinorIDs()}) do
+        for _,id in ipairs(list) do
+            local p=Players[id]:GetStartingPlot()
+            if p then blocked[p:GetIndex()]=true end
+        end
+    end
+    -- Require passable endpoints and keep the third landmass isolated.
+    local open={}
+    for i=w,w*(h-1)-1 do
+        local p=Map.GetPlotByIndex(i)
+        if p:IsWater() and not p:IsLake() and not blocked[i] and bare(p)
+            and not p:IsImpassable() and not p:IsNaturalWonder() then
+            local start,finish,unsafe
+            neighbors(i,w,h,function(j)
+                local q=Map.GetPlotByIndex(j)
+                if not q:IsWater() then
+                    local a=q:GetArea()
+                    if a==third or q:IsNaturalWonder() then unsafe=true
+                    elseif not q:IsImpassable() then
+                        if a==first then start=q elseif a==second then finish=q end
+                    end
+                end
+            end)
+            if not unsafe then
+                open[i]=true
+                ends[i]=finish
+                if start then
+                    starts[i]=start
+                    prev[i]=-1
+                    queue[#queue+1]=i
+                end
+            end
+        end
+    end
+    local head,last=1,nil
+    while head<=#queue do
+        local i=queue[head]
+        head=head+1
+        if ends[i] then last=i; break end
+        neighbors(i,w,h,function(j)
+            if open[j] and not prev[j] then
+                prev[j]=i
+                queue[#queue+1]=j
+            end
+        end)
+    end
+    if not last then
+        print("BBC: no unobstructed route for the isthmus")
+        return
+    end
+    local path={}
+    while last~=-1 do
+        path[#path+1]=last
+        last=prev[last]
+    end
+    local from=ends[path[1]]:GetContinentType()
+    local to=starts[path[#path]]:GetContinentType()
+    for n,i in ipairs(path) do
+        local p=Map.GetPlotByIndex(i)
+        -- Inverse of SetCliff in MountainsCliffs.lua, viewed from the
+        -- former water tile. Leave the other five edges of each shore alone.
+        local x,y=i%w,math.floor(i/w)
+        for dir=0,DirectionTypes.NUM_DIRECTION_TYPES-1 do
+            local q=Map.GetAdjacentPlot(x,y,dir)
+            if q and not q:IsWater() and q:IsHills() then
+                if dir==DirectionTypes.DIRECTION_NORTHEAST then TerrainBuilder.SetNEOfCliff(q,false)
+                elseif dir==DirectionTypes.DIRECTION_EAST then TerrainBuilder.SetWOfCliff(p,false)
+                elseif dir==DirectionTypes.DIRECTION_SOUTHEAST then TerrainBuilder.SetNWOfCliff(q,false)
+                elseif dir==DirectionTypes.DIRECTION_SOUTHWEST then TerrainBuilder.SetNEOfCliff(p,false)
+                elseif dir==DirectionTypes.DIRECTION_WEST then TerrainBuilder.SetWOfCliff(q,false)
+                elseif dir==DirectionTypes.DIRECTION_NORTHWEST then TerrainBuilder.SetNWOfCliff(p,false) end
+            end
+        end
+        TerrainBuilder.SetTerrainType(p,g_TERRAIN_TYPE_PLAINS)
+        local continent=n*2<=#path+1 and from or to
+        if continent and continent>=0 then TerrainBuilder.SetContinentType(p,continent) end
+    end
+    AreaBuilder.Recalculate()
+    TerrainBuilder.AnalyzeChokepoints()
+    print("BBC isthmus length",#path,"endpoints",path[1],path[#path])
+end
+
 local createStarts=AssignStartingPlots.Create
 function AssignStartingPlots.Create(args)
     local result=createStarts(args)
-    balance()
+    local top=balance()
     verifyIran()
+    if top then connectContinents(top) end
     return result
 end
