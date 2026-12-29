@@ -79,7 +79,7 @@ Reset(); Add(0, "dok", "CIVILIZATION_IRAN"); gameSeed = 123; Check(true)
 Reset(); Add(0, "dok", "CIVILIZATION_IRAN"); mapSeed = 123; Check(true)
 Reset(); Add(0, "dok"); gameSeed = -998711040; mapSeed = -998711039; Check(true)
 
--- Exercise the adapter around the unchanged MPH launch entry points.
+-- Exercise the adapter around the MPH launch entry points.
 Reset(); person = Add(0, "dok", "CIVILIZATION_IRAN")
 local launches, ready, stops, popupCount = 0, 0, 0, 0
 local engine = Network
@@ -88,15 +88,24 @@ local engineLaunch = engine.LaunchGame
 local function Event()
     local event = {handlers = {}}
     event.Add = function(fn) event.handlers[#event.handlers + 1] = fn end
+    event.Remove = function(fn)
+        for i, handler in ipairs(event.handlers) do
+            if handler == fn then table.remove(event.handlers,i); return end
+        end
+        error("Unknown handler")
+    end
     return event
 end
-Events = {PlayerInfoChanged = Event(), GameConfigChanged = Event(), MultiplayerPlayerConnected = Event()}
+Events = {LeaveGameComplete = Event(), PlayerInfoChanged = Event(), GameConfigChanged = Event(), MultiplayerPlayerConnected = Event()}
 local function Control()
     return {SetText = function() end, RegisterCallback = function(self, event, fn) self.callback = fn end}
 end
 Controls = {TitleLabel = Control(), ReadyButton = Control(), ReadyCheck = Control()}
 Mouse = {eLClick = 1}
-ContextPtr = {SetShowHandler = function() end}
+local shutdown, closed
+ContextPtr = {SetShowHandler = function() end, IsHidden = function() return false end,
+    SetShutdown = function(_,fn) shutdown=fn end}
+OnShutdown = function() closed=true end
 PopupDialog = {
     Close = function() end, AddTitle = function() end, AddText = function() end,
     AddButton = function() end, Open = function() popupCount = popupCount + 1 end
@@ -111,15 +120,53 @@ include = function(name)
     else error("Unexpected include " .. name) end
 end
 dofile(wrapper)
-assert(Network ~= engine and engine.LaunchGame == engineLaunch, "Engine table must remain intact")
-for i = 1, 5 do Network.LaunchGame() end
+assert(Network == engine and engine.LaunchGame == engineLaunch, "Engine table must remain intact")
+local mph = assert(io.open("UI/CountryLock/BBC_StagingRoom_MPH_13X.lua"))
+local source = mph:read("*a")
+mph:close()
+local _,paths = source:gsub("BBC_LaunchGame%(%)","")
+assert(paths==5 and not source:find("Network.LaunchGame",1,true))
+for i = 1, paths do BBC_LaunchGame() end
 assert(launches == 0 and popupCount == 1 and stops > 0)
 Controls.ReadyButton.callback()
 assert(ready == 0)
 person.country = "CIVILIZATION_ENGLAND"
 for _, handler in ipairs(Events.PlayerInfoChanged.handlers) do handler() end
-assert(Network.LaunchGame() == "launched" and launches == 1)
+assert(BBC_LaunchGame() == "launched" and launches == 1)
 Controls.ReadyButton.callback()
 assert(ready == 1)
 assert(CheckGameAutoStart() == "auto")
-print("PASS: " .. cases .. " roster cases; guarded launch, readiness, popup and recovery; context-local proxy")
+print("PASS: " .. cases .. " roster cases; guarded launch, readiness, popup and recovery; native Network intact")
+
+-- Reopen in place, then recreate the UI in the same Lua environment.
+Events.LeaveGameComplete.handlers[1]()
+state = 0
+OnShow()
+assert(BBC_LaunchGame()=="launched" and launches==2)
+local oldLaunch = BBC_LaunchGame
+local oldContext = ContextPtr
+-- Simulate returning to the lobby after the frontend globals were cleared.
+BBC_CountryLock = nil
+local queued = Events.MultiplayerPlayerConnected.handlers[1]
+queued()
+for _,event in pairs(Events) do event.handlers[1]() end
+shutdown()
+assert(closed)
+for _,event in pairs(Events) do assert(#event.handlers==0) end
+ContextPtr=nil
+queued()
+assert(BBC_LaunchGame()==false)
+print("PASS: stale lobby callbacks, guard lifetime and MPH shutdown")
+
+ContextPtr = oldContext
+dofile(wrapper)
+assert(Network==engine and Network.LaunchGame==engineLaunch)
+for _,event in pairs(Events) do assert(#event.handlers==1) end
+queued()
+assert(oldLaunch()==false)
+OnShow()
+assert(BBC_LaunchGame()=="launched" and launches==3)
+Reset(); person=Add(0,"dok","CIVILIZATION_IRAN")
+assert(BBC_LaunchGame()==false and launches==3)
+shutdown()
+print("PASS: new session, frontend reload, then protected save")

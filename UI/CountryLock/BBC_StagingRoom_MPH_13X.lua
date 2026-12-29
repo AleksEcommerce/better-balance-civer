@@ -2493,7 +2493,7 @@ function HostSkip()
 		end
 	elseif g_phase == PHASE_READY then
 		if(Network.IsNetSessionHost()) then
-			Network.LaunchGame()
+			BBC_LaunchGame()
 		end
 	end
 
@@ -2657,7 +2657,7 @@ function HostForceStart()
 	local localPlayerButton = playerEntry.ReadyImage;
 	localPlayerButton:SetHide(true)
 	if(Network.IsNetSessionHost()) then
-		Network.LaunchGame();
+		BBC_LaunchGame();
 	end
 end
 
@@ -4164,7 +4164,7 @@ function OnMultiplayerChat( fromPlayer, toPlayer, text, eTargetType )
 	
 	if b_ishost == true and text == ".spec" then
 		PlayerConfigurations[hostID]:SetLeaderTypeName("LEADER_SPECTATOR")
-		Network.LaunchGame()
+		BBC_LaunchGame()
 	end
 	
 	if string.sub(text,1,6) == ".pulse" then
@@ -4619,6 +4619,7 @@ end
 -------------------------------------------------
 
 function OnLeaveGameComplete()
+	m_sessionID = FireWireTypes.FIREWIRE_INVALID_ID; -- BBC: next host may reuse the session ID
 	-- We just left the game, we shouldn't be open anymore.
 	UIManager:DequeuePopup( ContextPtr );
 	g_player_status = {}
@@ -4858,7 +4859,7 @@ function OnReadyButton()
 		-- NOTE: We can only do this if GAMESTATE_LAUNCHED is set. This indicates that the game host has committed the first turn and
 		--		GAMESTATE_LAUNCHED is baked into the save state.
 		or (IsCloudInProgressAndNotTurn() and GameConfiguration.GetGameState() == GameStateTypes.GAMESTATE_LAUNCHED)) then 
-		Network.LaunchGame();
+		BBC_LaunchGame();
 	end
 end
 
@@ -6440,7 +6441,7 @@ function OnUpdateTimers( uiControl:table, fProgress:number )
 			if( IsLaunchCountdownActive() ) then
 				-- Timer elapsed, launch the game if we're the netsession host.
 				if(Network.IsNetSessionHost()) then
-					Network.LaunchGame();
+					BBC_LaunchGame();
 				end
 			elseif( IsDraftCountdownActive() ) then	
 				if(Network.IsNetSessionHost()) then
@@ -7277,6 +7278,7 @@ end
 --	Show the screen
 -- ===========================================================================
 function OnRaise(resetChat:boolean)
+	print("BBC lobby: raise");
 	-- Make sure HostGame screen is on the stack
 	LuaEvents.StagingRoom_EnsureHostGame();
 

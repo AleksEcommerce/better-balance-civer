@@ -43,6 +43,13 @@
   </ActionCriteria>
 
   <FrontEndActions>
+    <UpdateDatabase id="BBC_ThreeMapConfig">
+      <Properties><LoadOrder>100900</LoadOrder></Properties>
+      <File>Maps/BBC_ThreeContinents.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BBC_ThreeMapText">
+      <File>Maps/BBC_ThreeContinents.xml</File>
+    </UpdateText>
     <UpdateText id="BetterBalanceTankRolesTextFrontEndActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
       <File>earth2020_tank_balance_text.xml</File>
@@ -154,15 +161,20 @@
       <Properties><LoadOrder>100950</LoadOrder></Properties>
       <File>country_lock_text.xml</File>
     </UpdateText>
+    <!-- Temporary lobby test: use the original MPH screen without BBC CountryLock.
     <ImportFiles id="BBC_CountryLockLobby" criteria="BBC_CountryLockMPH">
       <Properties><LoadOrder>100950</LoadOrder></Properties>
       <File>UI/CountryLock/BBC_CountryLock.lua</File>
       <File>UI/CountryLock/BBC_StagingRoom_MPH_13X.lua</File>
       <File>UI/CountryLock/stagingroom.lua</File>
     </ImportFiles>
+    -->
   </FrontEndActions>
 
   <InGameActions>
+    <ImportFiles id="BBC_ThreeMap">
+      <File>Maps/BBC_ThreeContinents.lua</File>
+    </ImportFiles>
     <UpdateText id="BetterBalanceTankRolesTextInGameActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
       <File>earth2020_tank_balance_text.xml</File>
@@ -647,6 +659,9 @@
 </InGameActions>
 
   <Files>
+    <File>Maps/BBC_ThreeContinents.lua</File>
+    <File>Maps/BBC_ThreeContinents.sql</File>
+    <File>Maps/BBC_ThreeContinents.xml</File>
     <File>earth2020_tank_balance_text.xml</File>
     <File>johnson_alliance_balance.sql</File>
     <File>druzhina_balance.sql</File>
