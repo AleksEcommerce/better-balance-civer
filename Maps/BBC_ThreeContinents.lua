@@ -19,6 +19,10 @@ local function neighbors(i, w, h, visit)
     end
 end
 
+-- Remember the original region of each mainland tile. Area IDs are assigned
+-- later by the engine and can change when rivers and lakes are generated.
+local mainland={}
+
 -- Grow connected land from three seeds. A shared, wandering ocean boundary
 -- keeps adjacent regions apart, including the seam of the cylindrical map.
 function GeneratePlotTypes(age)
@@ -31,19 +35,52 @@ function GeneratePlotTypes(age)
     local bend = Fractal.Create(w,h,2,flags,6,5)
     local shift = random(w)
     local plots,region,score = {},{},{}
+    mainland={}
+    -- Two opposing capes. X wraps, Y increases northward. Keep two open
+    -- columns at the neck and widen the bay more rapidly to the south.
+    local neck=math.floor(h*(59+random(7))/100)
+    local axis=math.floor(w/3)
+    local extent=math.max(4,math.floor(w/9))
+    local function shore(y,side)
+        local dy=neck-y
+        local reach=math.floor(math.abs(dy)*(dy>0 and 63 or 39)/100)
+        local rough=math.floor((noise:GetHeight((shift+axis+side*7)%w,y)-128)/48)
+        if dy==0 then return 1 end
+        local width=1+math.min(math.floor(extent*0.68),math.max(0,reach+rough))
+        if dy>=4 then width=math.max(width,4) end
+        return width
+    end
+    local offset={}
+    for y=0,h-1 do
+        offset[y]=shift+math.floor((bend:GetHeight(0,y)-128)*w/1800)
+        if y>0 then offset[y]=math.max(offset[y-1]-1,math.min(offset[y-1]+1,offset[y])) end
+    end
     for r=0,2 do
         local cy = math.floor(h*(44+random(13))/100)
         local seed, best = nil, math.huge
         for y=2,h-3 do
-            local offset = shift + math.floor((bend:GetHeight(0,y)-128)*w/1800)
+            local coast=r<2 and shore(y,r) or 0
             for x=0,w-1 do
-                local u = (x-offset)%w
+                local u = (x-offset[y])%w
                 local dx = 6*u-(2*r+1)*w
-                if math.abs(dx) <= w-9 then
+                local inland=r==0 and axis-1-u or u-axis
+                local facing=r<2 and math.abs(u-axis)<=extent+2
+                local edge=facing and coast or 0
+                if (facing and inland>=edge) or (not facing and math.abs(dx)<=w-9) then
                     local i = y*w+x
                     region[i] = r
                     local radius = math.floor(180*dx*dx/(w*w)+850*(y-cy)^2/(h*h))
                     score[i] = radius + 255-noise:GetHeight(x,y)
+                    if r<2 and inland>=1 and inland<=extent then
+                        -- Give each cape a broad, curved base rather than a straight spit.
+                        local dy=math.abs(y-neck)
+                        local breadth=1+math.floor(inland*0.52)
+                        if dy<=breadth then
+                            score[i]=math.floor(score[i]/6)
+                        elseif dy<=breadth+3 then
+                            score[i]=math.floor(score[i]*(dy-breadth+1)/5)
+                        end
+                    end
                     if radius < best then seed,best = i,radius end
                 end
             end
@@ -63,12 +100,18 @@ function GeneratePlotTypes(age)
             table.insert(buckets[s],i)
             low = math.min(low,s)
         end
+        -- Grow out from each tip so even a low land budget retains both capes.
+        if r<2 then
+            local x=axis+(r==0 and -2 or 1)
+            seed=neck*w+(x+offset[neck])%w
+        end
         offer(seed)
         for count=1,target do
             while low<=1000 and (not buckets[low] or #buckets[low]==0) do low=low+1 end
             assert(low<=1000,"BBC: insufficient space for continent")
             local i = table.remove(buckets[low])
             plots[i] = g_PLOT_TYPE_LAND
+            mainland[i]=r
             neighbors(i,w,h,offer)
         end
     end
@@ -80,8 +123,53 @@ function GeneratePlotTypes(age)
         if plots[i] then neighbors(i,w,h,reserve) end
     end
     local remaining = math.floor(w*h*0.06)
+    -- Scatter a small chain in the wider southern mouth. Keep a navigable
+    -- central channel and prevent the ordinary island pass filling the strait.
+    local bay={}
+    for y=2,h-3 do
+        for dx=-extent,extent-1 do
+            local i=y*w+(axis+offset[y]+dx)%w
+            if math.abs(y-neck)<=math.floor(h*0.29) then
+                bay[i]=true
+                if dx==-1 or dx==0 then reserved[i]=true end
+            end
+        end
+    end
+    local side=random(2)
+    local step=math.max(2,math.floor(h/20))
+    for dy=math.max(5,math.floor(h*0.09)),math.floor(h*0.29),step do
+        local y=neck-dy
+        local candidates={}
+        for pass=0,1 do
+            for distance=1,math.min(5,extent-1) do
+                local dx=(side+pass)%2==0 and -1-distance or distance
+                local j=y*w+(axis+offset[y]+dx)%w
+                if not plots[j] and not reserved[j] then candidates[#candidates+1]=j end
+            end
+            if #candidates>0 then break end
+        end
+        if #candidates>0 then
+            local i=candidates[1+random(#candidates)]
+            local group={i}
+            plots[i]=g_PLOT_TYPE_LAND
+            for n=1,random(4) do
+                local options={}
+                neighbors(group[#group],w,h,function(j)
+                    if bay[j] and not reserved[j] and not plots[j] then options[#options+1]=j end
+                end)
+                if #options==0 then break end
+                local j=options[1+random(#options)]
+                group[#group+1]=j
+                plots[j]=g_PLOT_TYPE_LAND
+            end
+            for _,j in ipairs(group) do neighbors(j,w,h,reserve) end
+            remaining=remaining-#group
+            side=1-side
+        end
+    end
+    for i=0,w*h-1 do if bay[i] then reserved[i]=true end end
     for attempt=1,w*h do
-        if remaining==0 then break end
+        if remaining<=0 then break end
         local seed = w+random(w*(h-2))
         if not reserved[seed] and not plots[seed] then
             local group = {seed}
@@ -89,7 +177,7 @@ function GeneratePlotTypes(age)
             remaining=remaining-1
             local size = 1+random(math.min(20,math.floor(target/8)))
             for n=2,size do
-                if remaining==0 then break end
+                if remaining<=0 then break end
                 local options={}
                 neighbors(group[1+random(#group)],w,h,function(j)
                     if not reserved[j] and not plots[j] and j>=w and j<w*(h-1) then
@@ -478,6 +566,7 @@ local function balance()
             end
             local a=byId[id]
             a.size=a.size+1
+            if mainland[i]~=nil then a.region=mainland[i] end
             if not p:IsImpassable() and not p:IsNaturalWonder()
                 and p:GetTerrainType()~=g_TERRAIN_TYPE_SNOW
                 and p:GetTerrainType()~=g_TERRAIN_TYPE_SNOW_HILLS then
@@ -523,6 +612,8 @@ local function balance()
     -- Award remainder slots to already populated continents first.
     local top={areas[1],areas[2],areas[3]}
     table.sort(top,function(a,b)
+        -- For the 17-player roster reserve both six-slot regions at the strait.
+        if #ids==17 and (a.region==2)~=(b.region==2) then return b.region==2 end
         if a.count~=b.count then return a.count>b.count end
         if a.size~=b.size then return a.size>b.size end
         return a.first<b.first
@@ -621,7 +712,6 @@ local function balance()
         end
         print("BBC continent",i,"land",a.size,"majors",actual,"target",a.goal)
     end
-    return top
 end
 
 -- Check the final positions after any swaps, including early exits.
@@ -651,101 +741,10 @@ local function verifyIran()
     end
 end
 
--- Build after all regional start checks. Multi-source BFS finds a shortest
--- one-hex path across the water, including across the cylindrical seam.
-local function connectContinents(top)
-    local w,h=Map.GetGridSize()
-    local first=Map.GetPlotByIndex(top[1].first):GetArea()
-    local second=Map.GetPlotByIndex(top[2].first):GetArea()
-    local third=Map.GetPlotByIndex(top[3].first):GetArea()
-    local blocked,queue,prev,ends,starts={},{},{},{},{}
-    for _,list in ipairs({PlayerManager.GetAliveMajorIDs(),PlayerManager.GetAliveMinorIDs()}) do
-        for _,id in ipairs(list) do
-            local p=Players[id]:GetStartingPlot()
-            if p then blocked[p:GetIndex()]=true end
-        end
-    end
-    -- Require passable endpoints and keep the third landmass isolated.
-    local open={}
-    for i=w,w*(h-1)-1 do
-        local p=Map.GetPlotByIndex(i)
-        if p:IsWater() and not p:IsLake() and not blocked[i] and bare(p)
-            and not p:IsImpassable() and not p:IsNaturalWonder() then
-            local start,finish,unsafe
-            neighbors(i,w,h,function(j)
-                local q=Map.GetPlotByIndex(j)
-                if not q:IsWater() then
-                    local a=q:GetArea()
-                    if a==third or q:IsNaturalWonder() then unsafe=true
-                    elseif not q:IsImpassable() then
-                        if a==first then start=q elseif a==second then finish=q end
-                    end
-                end
-            end)
-            if not unsafe then
-                open[i]=true
-                ends[i]=finish
-                if start then
-                    starts[i]=start
-                    prev[i]=-1
-                    queue[#queue+1]=i
-                end
-            end
-        end
-    end
-    local head,last=1,nil
-    while head<=#queue do
-        local i=queue[head]
-        head=head+1
-        if ends[i] then last=i; break end
-        neighbors(i,w,h,function(j)
-            if open[j] and not prev[j] then
-                prev[j]=i
-                queue[#queue+1]=j
-            end
-        end)
-    end
-    if not last then
-        print("BBC: no unobstructed route for the isthmus")
-        return
-    end
-    local path={}
-    while last~=-1 do
-        path[#path+1]=last
-        last=prev[last]
-    end
-    local from=ends[path[1]]:GetContinentType()
-    local to=starts[path[#path]]:GetContinentType()
-    for n,i in ipairs(path) do
-        local p=Map.GetPlotByIndex(i)
-        -- Inverse of SetCliff in MountainsCliffs.lua, viewed from the
-        -- former water tile. Leave the other five edges of each shore alone.
-        local x,y=i%w,math.floor(i/w)
-        for dir=0,DirectionTypes.NUM_DIRECTION_TYPES-1 do
-            local q=Map.GetAdjacentPlot(x,y,dir)
-            if q and not q:IsWater() and q:IsHills() then
-                if dir==DirectionTypes.DIRECTION_NORTHEAST then TerrainBuilder.SetNEOfCliff(q,false)
-                elseif dir==DirectionTypes.DIRECTION_EAST then TerrainBuilder.SetWOfCliff(p,false)
-                elseif dir==DirectionTypes.DIRECTION_SOUTHEAST then TerrainBuilder.SetNWOfCliff(q,false)
-                elseif dir==DirectionTypes.DIRECTION_SOUTHWEST then TerrainBuilder.SetNEOfCliff(p,false)
-                elseif dir==DirectionTypes.DIRECTION_WEST then TerrainBuilder.SetWOfCliff(q,false)
-                elseif dir==DirectionTypes.DIRECTION_NORTHWEST then TerrainBuilder.SetNWOfCliff(p,false) end
-            end
-        end
-        TerrainBuilder.SetTerrainType(p,g_TERRAIN_TYPE_PLAINS)
-        local continent=n*2<=#path+1 and from or to
-        if continent and continent>=0 then TerrainBuilder.SetContinentType(p,continent) end
-    end
-    AreaBuilder.Recalculate()
-    TerrainBuilder.AnalyzeChokepoints()
-    print("BBC isthmus length",#path,"endpoints",path[1],path[#path])
-end
-
 local createStarts=AssignStartingPlots.Create
 function AssignStartingPlots.Create(args)
     local result=createStarts(args)
-    local top=balance()
+    balance()
     verifyIran()
-    if top then connectContinents(top) end
     return result
 end

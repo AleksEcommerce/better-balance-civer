@@ -1,8 +1,8 @@
 <GameData>
   <LocalizedText>
     <Row Tag="LOC_BBC_THREE_NAME" Language="ru_RU"><Text>Континенты и острова — 3 материка (BBC)</Text></Row>
-    <Row Tag="LOC_BBC_THREE_DESC" Language="ru_RU"><Text>Два из трёх материков соединены узким перешейком. В составе BBC это материки России и Англии. Для полного состава BBC из 17 держав действуют группы России, Англии и Ирана (6/6/5). Для других составов действует равномерное распределение.</Text></Row>
+    <Row Tag="LOC_BBC_THREE_DESC" Language="ru_RU"><Text>Два материка разделяет узкий пролив с островами к югу от мысов. В составе BBC это материки России и Англии. Для полного состава BBC из 17 держав действуют группы России, Англии и Ирана (6/6/5). Для других составов действует равномерное распределение.</Text></Row>
     <Row Tag="LOC_BBC_THREE_NAME" Language="en_US"><Text>Continents and Islands — Three Landmasses (BBC)</Text></Row>
-    <Row Tag="LOC_BBC_THREE_DESC" Language="en_US"><Text>A narrow isthmus connects two landmasses (Russia and England in the BBC roster). The full BBC roster of 17 uses the Russia, England and Iran groups (6/6/5). Other rosters use balanced starts.</Text></Row>
+    <Row Tag="LOC_BBC_THREE_DESC" Language="en_US"><Text>A narrow strait with islands to the south separates two landmasses (Russia and England in the BBC roster). The full BBC roster of 17 uses the Russia, England and Iran groups (6/6/5). Other rosters use balanced starts.</Text></Row>
   </LocalizedText>
 </GameData>

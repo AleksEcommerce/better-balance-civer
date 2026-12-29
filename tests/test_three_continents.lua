@@ -35,21 +35,6 @@ function plot:IsNaturalWonder() return false end
 function plot:IsLake() return self.i%5==0 end
 g_FEATURE_FLOODPLAINS=9
 g_TERRAIN_TYPE_PLAINS=7
-DirectionTypes={NUM_DIRECTION_TYPES=6,DIRECTION_NORTHEAST=0,DIRECTION_EAST=1,
-    DIRECTION_SOUTHEAST=2,DIRECTION_SOUTHWEST=3,DIRECTION_WEST=4,DIRECTION_NORTHWEST=5}
-Map.GetAdjacentPlot=function(x,y,d)
-    local dx=({y%2,1,y%2,y%2-1,-1,y%2-1})[d+1]
-    local dy=({1,0,-1,-1,0,1})[d+1]
-    return grid[(y+dy)*w+(x+dx)%w]
-end
-local function clearCliff(p,value) assert(p and value==false) end
-TerrainBuilder.SetNEOfCliff=clearCliff
-TerrainBuilder.SetNWOfCliff=clearCliff
-TerrainBuilder.SetWOfCliff=clearCliff
-function plot:IsHills() return self.terrain==2 or self.terrain==4 or self.terrain==6 end
-function plot:GetContinentType() return self.area end
-TerrainBuilder.SetContinentType=function(p,c) assert(c>0) end
-TerrainBuilder.AnalyzeChokepoints=function() end
 function plot:IsRiver() return not self:IsWater() and self.i%7==0 end
 function plot:GetFeatureType() return self.feature or -1 end
 function plot:GetResourceType() return self.resource or -1 end
@@ -93,13 +78,8 @@ local function run(width,height,level,count,seed,expectedBonus)
             if level==1 and i%11==0 and i%7~=0 then grid[i].terrain=4 end
         end
     end
-    local bridge={}
     TerrainBuilder.SetTerrainType=function(p,t)
-        if p:IsWater() then
-            assert(t==g_TERRAIN_TYPE_PLAINS and not p:IsLake() and not p.resource and not p.feature)
-            bridge[#bridge+1]=p.i
-            return
-        end
+        assert(not p:IsWater(),"late water conversion")
         assert((p.terrain==1 and t==3) or (p.terrain==2 and t==4))
         edits=edits+1
         p.terrain=t
@@ -147,8 +127,6 @@ local function run(width,height,level,count,seed,expectedBonus)
     end
     assert(AssignStartingPlots.Create({}))
     if count==17 then
-        local firstBridge=bridge
-        bridge={}
         local iran=Players[(13*7+seed)%17].p
         local nearest,desert,bonus,river,coast=99,0,0,false,false
         for i=0,w*h-1 do
@@ -233,26 +211,27 @@ local function run(width,height,level,count,seed,expectedBonus)
             assert(assigned[group]==p.area,name.." on wrong continent")
         end
         assert(assigned[1]~=assigned[2] and assigned[2]~=assigned[3] and assigned[1]~=assigned[3])
-        -- Capture the water edits separately so repeat-start tests below
-        -- can continue using the original three regional area IDs.
-        if not plot.allLakes then
-            assert(#firstBridge>0,"missing isthmus")
-            local touched={}
-            for n,i in ipairs(firstBridge) do
-                if n>1 then assert(Map.GetPlotDistance(i,firstBridge[n-1])==1) end
-                for j=1,n-2 do assert(Map.GetPlotDistance(i,firstBridge[j])>1,"wide isthmus") end
-                local x,y=i%w,math.floor(i/w)
-                for dy=-1,1 do
-                    for dx=-1,1 do
-                        if (dy==0 and dx~=0) or (dy~=0 and dx~=1-2*(y%2)) then
-                            local q=grid[(x+dx)%w+(y+dy)*w]
-                            if q.area then touched[q.area]=true end
-                        end
+        -- The two six-player groups face each other across two sea cells.
+        local strait=false
+        for i=0,w*h-1 do
+            local x,y=i%w,math.floor(i/w)
+            local function at(dx,dy) return grid[(y+dy)*w+(x+dx)%w] end
+            if y>=h*0.56 and y<=h*0.67 and at(1,0):IsWater() and at(2,0):IsWater()
+                and ((grid[i].area==assigned[1] and at(3,0).area==assigned[2]) or
+                    (grid[i].area==assigned[2] and at(3,0).area==assigned[1])) then
+                local islands={}
+                for dy=5,math.floor(h*0.30) do
+                    for dx=-7,10 do
+                        local a=at(dx,-dy).area
+                        if a and a~=assigned[1] and a~=assigned[2] and a~=assigned[3] then islands[a]=true end
                     end
                 end
+                local n=0
+                for _ in pairs(islands) do n=n+1 end
+                if n>=2 then strait=true end
             end
-            assert(touched[assigned[1]] and touched[assigned[2]] and not touched[assigned[3]])
-        else assert(#firstBridge==0) end
+        end
+        assert(strait,"expected facing capes and islands to the south")
         -- Enumerate every trio containing the fixed anchor and score both groups.
         local function checkNeighbors(indices)
             local sites={}
