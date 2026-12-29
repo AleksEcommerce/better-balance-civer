@@ -22,6 +22,7 @@ local function RevealStartingAreas()
 
     local script = tostring(MapConfiguration.GetValue("MAP_SCRIPT") or "")
     local threeContinents = script:lower():match("bbc_threecontinents%.lua$") ~= nil
+        or script:lower():match("bbc_template1%.lua$") ~= nil
     local players = PlayerManager.GetAliveMajors()
     table.sort(players, function(a, b) return a:GetID() < b:GetID() end)
     for _, player in ipairs(players) do

@@ -169,11 +169,22 @@
       <File>UI/CountryLock/stagingroom.lua</File>
     </ImportFiles>
     -->
+    <ImportFiles id="BBC_Template1Host" criteria="BBC_CountryLockMPH">
+      <Properties><LoadOrder>101000</LoadOrder></Properties>
+      <File>UI/Template1/BBC_TemplateRoster.lua</File>
+      <File>UI/Template1/hostgame.lua</File>
+    </ImportFiles>
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateDatabase id="BBC_VolcanoNames">
+      <Properties><LoadOrder>101000</LoadOrder></Properties>
+      <File>Maps/BBC_VolcanoNames.sql</File>
+    </UpdateDatabase>
     <ImportFiles id="BBC_ThreeMap">
       <File>Maps/BBC_ThreeContinents.lua</File>
+      <File>Maps/BBC_Template1.lua</File>
+      <File>Maps/BBC_Template1Data.lua</File>
     </ImportFiles>
     <UpdateText id="BetterBalanceTankRolesTextInGameActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
@@ -659,7 +670,12 @@
 </InGameActions>
 
   <Files>
+    <File>Maps/BBC_VolcanoNames.sql</File>
+    <File>UI/Template1/BBC_TemplateRoster.lua</File>
+    <File>UI/Template1/hostgame.lua</File>
     <File>Maps/BBC_ThreeContinents.lua</File>
+    <File>Maps/BBC_Template1.lua</File>
+    <File>Maps/BBC_Template1Data.lua</File>
     <File>Maps/BBC_ThreeContinents.sql</File>
     <File>Maps/BBC_ThreeContinents.xml</File>
     <File>earth2020_tank_balance_text.xml</File>
