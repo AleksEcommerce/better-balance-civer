@@ -9,6 +9,35 @@
   </Properties>
 
   <ActionCriteria>
+    <Criteria id="BBC_TradeGossipCQUI">
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+    </Criteria>
+    <!-- Exactly one unit transfer system may own the button and gameplay operation. -->
+    <Criteria id="BBC_AidGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">bb513aed-e274-4bfc-8041-520e6b672f5e</ModInUse>
+    </Criteria>
+    <!-- One diplomacy wrapper supports either external Quick Deals or BBC. -->
+    <Criteria id="BBC_TradeKeys">
+      <ModInUse inverse="1">5aceed03-8639-4a81-8cbf-03f54d543502</ModInUse>
+    </Criteria>
+    <Criteria id="BBC_TradeGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+      <ModInUse inverse="1">5aceed03-8639-4a81-8cbf-03f54d543502</ModInUse>
+    </Criteria>
+    <Criteria id="BBC_DiplomacyGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+    </Criteria>
+    <Criteria id="BBC_WeaponsGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
+    <Criteria id="BBC_IranNetworkGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
     <Criteria id="BBC_SmallMod_safe_nuclear">
       <ModInUse inverse="1">298f7506-8df2-416b-a686-ebb7b54c021c</ModInUse>
     </Criteria>
@@ -40,15 +69,30 @@
     <Criteria id="BBC_CountryLockMPH">
       <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
     </Criteria>
+    <Criteria id="BBC_Template3Only">
+      <ConfigurationValueMatches>
+        <Group>Map</Group>
+        <ConfigurationId>MAP_SCRIPT</ConfigurationId>
+        <Value>BBC_Template3.lua</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
   </ActionCriteria>
 
   <FrontEndActions>
+    <UpdateDatabase id="BBC_TradeHotkey" criteria="BBC_TradeKeys">
+      <File>trade_config.xml</File>
+    </UpdateDatabase>
+    <UpdateText id="BBC_WorldBalanceTextFrontEnd"><Properties><LoadOrder>110000</LoadOrder></Properties><File>world_balance.xml</File></UpdateText>
     <UpdateDatabase id="BBC_ThreeMapConfig">
       <Properties><LoadOrder>100900</LoadOrder></Properties>
       <File>Maps/BBC_ThreeContinents.sql</File>
+      <File>Maps/BBC_Template2.sql</File>
+      <File>Maps/BBC_Template3.sql</File>
     </UpdateDatabase>
     <UpdateText id="BBC_ThreeMapText">
       <File>Maps/BBC_ThreeContinents.xml</File>
+      <File>Maps/BBC_Template2.xml</File>
+      <File>Maps/BBC_Template3.xml</File>
     </UpdateText>
     <UpdateText id="BetterBalanceTankRolesTextFrontEndActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
@@ -171,12 +215,75 @@
     -->
     <ImportFiles id="BBC_Template1Host" criteria="BBC_CountryLockMPH">
       <Properties><LoadOrder>101000</LoadOrder></Properties>
-      <File>UI/Template1/BBC_TemplateRoster.lua</File>
       <File>UI/Template1/hostgame.lua</File>
     </ImportFiles>
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateDatabase id="BBC_TradeGossip" criteria="BBC_TradeGossipCQUI">
+      <Properties><LoadOrder>120060</LoadOrder></Properties>
+      <File>trade_gossip.sql</File>
+    </UpdateDatabase>
+    <ImportFiles id="BBC_TradeScripts" criteria="BBC_TradeGS">
+      <File>UI/BBC_TradeEngine.lua</File>
+      <File>UI/BBC_Trade.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_TradeWindow" criteria="BBC_TradeGS">
+      <Properties><Context>InGame</Context><LoadOrder>120050</LoadOrder></Properties>
+      <File>UI/BBC_Trade.xml</File>
+    </AddUserInterfaces>
+    <UpdateDatabase id="BBC_AidData" criteria="BBC_AidGS">
+      <Properties><LoadOrder>120040</LoadOrder></Properties>
+      <File>military_aid.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="BBC_AidLabels" criteria="BBC_AidGS">
+      <File>military_aid_text.xml</File>
+    </UpdateText>
+    <ImportFiles id="BBC_AidImport" criteria="BBC_AidGS">
+      <File>BBC_AidRules.lua</File>
+      <File>UI/BBC_Aid.lua</File>
+    </ImportFiles>
+    <AddGameplayScripts id="BBC_AidGameplay" criteria="BBC_AidGS">
+      <File>military_aid.lua</File>
+    </AddGameplayScripts>
+    <AddUserInterfaces id="BBC_AidInterface" criteria="BBC_AidGS">
+      <Properties><Context>InGame</Context></Properties>
+      <File>UI/BBC_Aid.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_DiplomacyFiles" criteria="BBC_DiplomacyGS">
+      <Properties><LoadOrder>120020</LoadOrder></Properties>
+      <File>UI/BBC_DiplomacyActionView.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="BBC_DiplomacyView" criteria="BBC_DiplomacyGS">
+      <Properties>
+        <LoadOrder>120030</LoadOrder>
+        <LuaContext>DiplomacyActionView</LuaContext>
+        <LuaReplace>UI/BBC_DiplomacyActionView.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <!-- Resolve equipment only after BBC and Workshop stat changes. -->
+    <UpdateDatabase id="BBC_WeaponsCompat" criteria="BBC_WeaponsGS">
+      <Properties><LoadOrder>120000</LoadOrder></Properties>
+      <File>weapons_compat.sql</File>
+    </UpdateDatabase>
+    <AddGameplayScripts id="BBC_CarrierCheck" criteria="BBC_WeaponsGS">
+      <Properties><LoadOrder>120010</LoadOrder></Properties>
+      <File>carrier_check.lua</File>
+    </AddGameplayScripts>
+    <UpdateDatabase id="BBC_WorldBalance"><Properties><LoadOrder>110000</LoadOrder></Properties><File>world_balance.sql</File></UpdateDatabase>
+    <UpdateDatabase id="BBC_Template3Deposits" criteria="BBC_Template3Only"><Properties><LoadOrder>110000</LoadOrder></Properties><File>Maps/BBC_Template3Resources.sql</File></UpdateDatabase>
+    <UpdateText id="BBC_WorldBalanceTextInGame"><Properties><LoadOrder>110000</LoadOrder></Properties><File>world_balance.xml</File></UpdateText>
+    <UpdateText id="BBC_Template3Names" criteria="BBC_Template3Only">
+      <Properties><LoadOrder>101010</LoadOrder></Properties>
+      <File>Maps/BBC_Template3Names.xml</File>
+    </UpdateText>
+    <ImportFiles id="BBC_Template3LabelScript" criteria="BBC_Template3Only">
+      <File>UI/BBC_Template3Gulf.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_Template3Gulf" criteria="BBC_Template3Only">
+      <Properties><Context>InGame</Context></Properties>
+      <File>UI/BBC_Template3Gulf.xml</File>
+    </AddUserInterfaces>
     <UpdateDatabase id="BBC_VolcanoNames">
       <Properties><LoadOrder>101000</LoadOrder></Properties>
       <File>Maps/BBC_VolcanoNames.sql</File>
@@ -184,7 +291,11 @@
     <ImportFiles id="BBC_ThreeMap">
       <File>Maps/BBC_ThreeContinents.lua</File>
       <File>Maps/BBC_Template1.lua</File>
+      <File>Maps/BBC_Template2.lua</File>
+      <File>Maps/BBC_Template3.lua</File>
       <File>Maps/BBC_Template1Data.lua</File>
+      <File>Maps/BBC_Template2Data.lua</File>
+      <File>Maps/BBC_Template3Data.lua</File>
     </ImportFiles>
     <UpdateText id="BetterBalanceTankRolesTextInGameActions">
       <Properties><LoadOrder>100740</LoadOrder></Properties>
@@ -652,6 +763,36 @@
       <Properties><LoadOrder>100800</LoadOrder></Properties>
       <File>iran_holy_site_builder_text.xml</File>
     </UpdateText>
+    <UpdateDatabase id="BBC_IranNetworkDB" criteria="BBC_IranNetworkGS">
+      <Properties><LoadOrder>100810</LoadOrder></Properties>
+      <File>iran_network.sql</File>
+    </UpdateDatabase>
+    <AddGameplayScripts id="BBC_IranNetworkGameplay" criteria="BBC_IranNetworkGS">
+      <File>iran_network.lua</File>
+    </AddGameplayScripts>
+    <ImportFiles id="BBC_IranNetworkUI" criteria="BBC_IranNetworkGS">
+      <File>UI/BBC_IranNetworkChooser.lua</File>
+      <File>UI/BBC_SpyOverview.lua</File>
+    </ImportFiles>
+    <!-- Extend the current GS screens without replacing CQUI's XML. -->
+    <UpdateText id="BBC_SpyLabels" criteria="BBC_IranNetworkGS">
+      <Properties><LoadOrder>100810</LoadOrder></Properties>
+      <File>spy_ui_text.xml</File>
+    </UpdateText>
+    <ReplaceUIScript id="BBC_SpyOverview" criteria="BBC_IranNetworkGS">
+      <Properties>
+        <LoadOrder>100810</LoadOrder>
+        <LuaContext>EspionageOverview</LuaContext>
+        <LuaReplace>UI/BBC_SpyOverview.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BBC_IranNetworkChooser" criteria="BBC_IranNetworkGS">
+      <Properties>
+        <LoadOrder>100810</LoadOrder>
+        <LuaContext>EspionageChooser</LuaContext>
+        <LuaReplace>UI/BBC_IranNetworkChooser.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
     <UpdateDatabase id="BBC_IranHolySiteBuilder">
       <Properties><LoadOrder>100800</LoadOrder></Properties>
       <File>iran_holy_site_builder.sql</File>
@@ -670,14 +811,46 @@
 </InGameActions>
 
   <Files>
+    <File>trade_gossip.sql</File>
+    <File>trade_config.xml</File>
+    <File>UI/BBC_TradeEngine.lua</File>
+    <File>UI/BBC_Trade.lua</File>
+    <File>UI/BBC_Trade.xml</File>
+    <File>BBC_AidRules.lua</File>
+    <File>UI/BBC_Aid.lua</File>
+    <File>UI/BBC_Aid.xml</File>
+    <File>military_aid.lua</File>
+    <File>military_aid.sql</File>
+    <File>military_aid_text.xml</File>
+    <File>UI/BBC_DiplomacyActionView.lua</File>
+    <File>UI/BBC_SpyOverview.lua</File>
+    <File>spy_ui_text.xml</File>
+    <File>weapons_compat.sql</File>
+    <File>carrier_check.lua</File>
+    <File>world_balance.sql</File>
+    <File>world_balance.xml</File>
+    <File>Maps/BBC_Template3Resources.sql</File>
+    <File>iran_network.sql</File>
+    <File>iran_network.lua</File>
+    <File>UI/BBC_IranNetworkChooser.lua</File>
+    <File>Maps/BBC_Template3Names.xml</File>
+    <File>UI/BBC_Template3Gulf.lua</File>
+    <File>UI/BBC_Template3Gulf.xml</File>
     <File>Maps/BBC_VolcanoNames.sql</File>
-    <File>UI/Template1/BBC_TemplateRoster.lua</File>
     <File>UI/Template1/hostgame.lua</File>
     <File>Maps/BBC_ThreeContinents.lua</File>
     <File>Maps/BBC_Template1.lua</File>
+    <File>Maps/BBC_Template2.lua</File>
+    <File>Maps/BBC_Template3.lua</File>
     <File>Maps/BBC_Template1Data.lua</File>
+    <File>Maps/BBC_Template2Data.lua</File>
+    <File>Maps/BBC_Template3Data.lua</File>
     <File>Maps/BBC_ThreeContinents.sql</File>
+    <File>Maps/BBC_Template2.sql</File>
+    <File>Maps/BBC_Template3.sql</File>
     <File>Maps/BBC_ThreeContinents.xml</File>
+    <File>Maps/BBC_Template2.xml</File>
+    <File>Maps/BBC_Template3.xml</File>
     <File>earth2020_tank_balance_text.xml</File>
     <File>johnson_alliance_balance.sql</File>
     <File>druzhina_balance.sql</File>

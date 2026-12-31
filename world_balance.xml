@@ -1,0 +1,10 @@
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_CIVILIZATION_GENEVA_BONUS" Language="ru_RU"><Text>Ваши города получают +10% [ICON_Science] науки, пока вы не ведёте войну ни с одной цивилизацией.</Text></Replace>
+    <Replace Tag="LOC_CIVILIZATION_GENEVA_BONUS" Language="en_US"><Text>Your cities earn +10% [ICON_Science] Science whenever you are not at war with any civilization.</Text></Replace>
+    <Replace Tag="LOC_CIVILIZATION_NGAZARGAMU_BONUS" Language="ru_RU"><Text>Наземные боевые юниты и юниты поддержки стоят на 15% меньше [ICON_Gold] золота за каждое здание военного лагеря в городе. Максимальная скидка от Нгазаргаму составляет 45%.</Text></Replace>
+    <Replace Tag="LOC_CIVILIZATION_NGAZARGAMU_BONUS" Language="en_US"><Text>Land combat and Support units cost 15% less [ICON_Gold] Gold per Encampment building in that city, up to 45% from Ngazargamu.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION_DESCRIPTION" Language="ru_RU"><Text>+10% [ICON_Science] науки и +10% [ICON_Production] производства во всех городах. Если вам принадлежат 5 клеток снега или снежных холмов в радиусе 3 клеток от одного города, удваивается только бонус производства. Строится на снегу или снежных холмах рядом с кампусом с исследовательской лабораторией.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION_DESCRIPTION" Language="en_US"><Text>+10% [ICON_Science] Science and +10% [ICON_Production] Production in all cities. Owning 5 Snow or Snow Hills tiles within 3 tiles of one city doubles only the Production bonus. Must be built on Snow or Snow Hills next to a Campus with a Research Lab.</Text></Replace>
+  </LocalizedText>
+</GameData>

@@ -1,0 +1,7 @@
+<Context Name="BBC_Aid">
+  <Stack ID="AidStack" StackGrowth="Right" Hidden="1">
+    <Button ID="AidButton" Size="44,53" Texture="UnitPanel_ActionButton">
+      <Image ID="AidIcon" Anchor="C,C" Offset="0,-2" Size="38,38" Texture="UnitActions"/>
+    </Button>
+  </Stack>
+</Context>

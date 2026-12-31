@@ -1,0 +1,10 @@
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_BBC_TEMPLATE2_NAME" Language="ru_RU"><Text>Континенты и острова — Заготовка 2</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE2_SIZE" Language="ru_RU"><Text>140 × 74 (17 цивилизаций)</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE2_DESC" Language="ru_RU"><Text>Эскиз 14. Три материка, фиксированные старты, основные реки и хребты. Очертания берегов, притоки, климат, ресурсы, чудеса и позиции городов-государств зависят от зерна карты. Ресурсы распределяет игровой генератор. С Multiplayer Helper доступны 17 заданных лидеров и 24 города-государства.</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE2_NAME" Language="en_US"><Text>Continents and Islands — Template 2</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE2_SIZE" Language="en_US"><Text>140 × 74 (17 civilizations)</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE2_DESC" Language="en_US"><Text>Draft 14. Three continents with fixed major starts, main rivers and ranges. Seeded coastlines, tributaries, climate, resources, wonders and city-states with native resource generation. Multiplayer Helper sets up 17 leaders and 24 city-states.</Text></Row>
+  </LocalizedText>
+</GameData>

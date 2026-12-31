@@ -1,0 +1,5 @@
+<Context>
+  <WorldAnchor ID="Gulf" Hidden="1" ConsumeMouse="0">
+    <Label Anchor="C,C" Style="FontItalicFlair18" FontStyle="Glow" ColorSet="BodyTextBright" String="LOC_BBC_TEMPLATE3_GULF" ConsumeMouse="0"/>
+  </WorldAnchor>
+</Context>

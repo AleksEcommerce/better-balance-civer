@@ -1,0 +1,38 @@
+<GameData><LocalizedText>
+  <Replace Tag="LOC_BBC_AID_BUTTON" Language="ru_RU"><Text>Передать юнит владельцу территории</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_BUTTON" Language="en_US"><Text>Transfer unit to territory owner</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CONFIRM" Language="ru_RU"><Text>Передать юнит «{1_Unit}» государству {2_Civ}? Передача {3_N} из 5 за ход. Юнит закончит ход и не сможет сменить получателя 5 ходов.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CONFIRM" Language="en_US"><Text>Send {1_Unit} to {2_Civ}? Transfer {3_N} of 5 this turn. Ends movement and blocks further transfers for 5 turns.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_UPKEEP" Language="ru_RU"><Text>Для содержания потребуется ресурс «{1_Resource}». Проверьте его доступность у получателя.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_UPKEEP" Language="en_US"><Text>Upkeep requires {1_Resource}. Check availability with the recipient.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_WAR" Language="ru_RU"><Text>Нельзя помогать противнику.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_WAR" Language="en_US"><Text>Cannot send aid to an enemy.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_LIMIT" Language="ru_RU"><Text>Лимит в 5 передач за ход исчерпан.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_LIMIT" Language="en_US"><Text>Five transfers already made this turn.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_WAIT" Language="ru_RU"><Text>После получения юнита должно пройти 5 ходов.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_WAIT" Language="en_US"><Text>Wait five turns after receiving the unit.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_DAMAGE" Language="ru_RU"><Text>Сначала восстановите здоровье хотя бы до 90%.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_DAMAGE" Language="en_US"><Text>Restore health to at least 90%.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_LEVY" Language="ru_RU"><Text>Нельзя передавать арендованные войска.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_LEVY" Language="en_US"><Text>Cannot transfer levied units.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CARGO" Language="ru_RU"><Text>Сначала перебазируйте авиацию.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CARGO" Language="en_US"><Text>Rebase aircraft first.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_STACK" Language="ru_RU"><Text>Клетка занята юнитом получателя.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_STACK" Language="en_US"><Text>Recipient already occupies this tile.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_MIL_TITLE" Language="ru_RU"><Text>Военная помощь</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_MIL_TITLE" Language="en_US"><Text>Military aid</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CIV_TITLE" Language="ru_RU"><Text>Гражданская помощь</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CIV_TITLE" Language="en_US"><Text>Civilian aid</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_MIL" Language="ru_RU"><Text>{1_From} оказывает военную помощь. Получатель — {2_To}.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_MIL" Language="en_US"><Text>{1_From} is providing military aid to {2_To}.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CIV" Language="ru_RU"><Text>{1_From} оказывает гражданскую помощь. Получатель — {2_To}.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_CIV" Language="en_US"><Text>{1_From} is providing civilian aid to {2_To}.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_THANKS" Language="ru_RU"><Text>Вы оказали нам военную помощь</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_THANKS" Language="en_US"><Text>You provided military aid to us</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_OPPOSE" Language="ru_RU"><Text>Вы регулярно помогаете нашему противнику</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_OPPOSE" Language="en_US"><Text>You repeatedly supplied our enemy</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_FAIL_TITLE" Language="ru_RU"><Text>Передача отменена</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_FAIL_TITLE" Language="en_US"><Text>Transfer cancelled</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_FAIL" Language="ru_RU"><Text>Не удалось разместить юнит с сохранением характеристик. Исходный юнит оставлен у вас.</Text></Replace>
+  <Replace Tag="LOC_BBC_AID_FAIL" Language="en_US"><Text>Could not place the unit with its current attributes. You retain the original unit.</Text></Replace>
+</LocalizedText></GameData>

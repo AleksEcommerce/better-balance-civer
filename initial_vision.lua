@@ -21,8 +21,12 @@ local function RevealStartingAreas()
     if Game.GetCurrentGameTurn() ~= GameConfiguration.GetStartTurn() then return end
 
     local script = tostring(MapConfiguration.GetValue("MAP_SCRIPT") or "")
+    if script:lower():match("bbc_template3%.lua$") then
+        local test=MapConfiguration.GetValue("BBC_TEST_VISION")
+        if test~=true and tonumber(test)~=1 and tostring(test):lower()~="true" then return end
+    end
     local threeContinents = script:lower():match("bbc_threecontinents%.lua$") ~= nil
-        or script:lower():match("bbc_template1%.lua$") ~= nil
+        or script:lower():match("bbc_template[123]%.lua$") ~= nil
     local players = PlayerManager.GetAliveMajors()
     table.sort(players, function(a, b) return a:GetID() < b:GetID() end)
     for _, player in ipairs(players) do

@@ -1,0 +1,8 @@
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_FEATURE_EYJAFJALLAJOKULL_NAME" Language="ru_RU"><Text>Фудзиямма|Фудзияммы|Фудзиямме|Фудзиямму|Фудзияммой|Фудзиямме</Text></Replace>
+    <Replace Tag="LOC_FEATURE_EYJAFJALLAJOKULL_NAME" Language="en_US"><Text>Mount Fuji</Text></Replace>
+    <Row Tag="LOC_BBC_TEMPLATE3_GULF" Language="ru_RU"><Text>Персидский залив</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_GULF" Language="en_US"><Text>Persian Gulf</Text></Row>
+  </LocalizedText>
+</GameData>

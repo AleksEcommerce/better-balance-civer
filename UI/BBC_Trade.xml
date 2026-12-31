@@ -1,0 +1,141 @@
+<Context Name="BBC_Trade">
+  <GridButton ID="Launch" Anchor="L,T" Offset="12,94" Size="46,36" Style="ButtonControl" ToolTip="Торговля с ИИ (D)">
+    <Label Anchor="C,C" Style="FontNormal16" String="[ICON_Gold] D"/>
+  </GridButton>
+  <GridButton ID="Alert" Anchor="C,T" Offset="0,90" Size="650,40" Style="ButtonControl" Hidden="1">
+    <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="625"/>
+  </GridButton>
+  <Container ID="Window" Anchor="C,C" Size="940,580" ConsumeMouse="1" Hidden="1">
+    <Box Size="parent,parent" Color="11,27,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Box Offset="465,102" Size="1,340" Color="141,147,128,180"/>
+    <Box Offset="16,450" Size="908,1" Color="141,147,128,180"/>
+    <Label ID="Title" Offset="20,13" TruncateWidth="545" Style="FontFlair24" String="Международная торговля  ·  ИИ"/>
+    <GridButton ID="Notify" Offset="590,10" Size="260,32" Style="ButtonControl">
+      <Label ID="NotifyText" Anchor="C,C" TruncateWidth="250" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Close" Offset="867,10" Size="52,32" Style="ButtonControl">
+      <Label ID="CloseText" Anchor="C,C" TruncateWidth="42" Style="FontNormal16" String="X"/>
+    </GridButton>
+    <GridButton ID="Mode1" Offset="18,57" Size="220,32" Style="ButtonControl">
+      <Label ID="Mode1Text" Anchor="C,C" TruncateWidth="210" Style="FontNormal16" String="Продажа"/>
+    </GridButton>
+    <GridButton ID="Mode2" Offset="244,57" Size="220,32" Style="ButtonControl">
+      <Label ID="Mode2Text" Anchor="C,C" TruncateWidth="210" Style="FontNormal16" String="Покупка"/>
+    </GridButton>
+    <GridButton ID="Mode3" Offset="470,57" Size="220,32" Style="ButtonControl">
+      <Label ID="Mode3Text" Anchor="C,C" TruncateWidth="210" Style="FontNormal16" String="Обмен золота"/>
+    </GridButton>
+    <GridButton ID="Mode4" Offset="696,57" Size="220,32" Style="ButtonControl">
+      <Label ID="Mode4Text" Anchor="C,C" TruncateWidth="210" Style="FontNormal16" String="Резервы"/>
+    </GridButton>
+    <Label ID="Left" Offset="20,102" TruncateWidth="440" Style="FontNormal16" String=""/>
+    <Label ID="Right" Offset="480,102" TruncateWidth="435" Style="FontNormal16" String=""/>
+    <GridButton ID="Item1" Offset="18,125" Size="433,32" Style="ButtonControl">
+      <Label ID="Item1Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer1" Offset="480,125" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer1Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item2" Offset="18,159" Size="433,32" Style="ButtonControl">
+      <Label ID="Item2Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer2" Offset="480,159" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer2Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item3" Offset="18,193" Size="433,32" Style="ButtonControl">
+      <Label ID="Item3Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer3" Offset="480,193" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer3Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item4" Offset="18,227" Size="433,32" Style="ButtonControl">
+      <Label ID="Item4Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer4" Offset="480,227" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer4Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item5" Offset="18,261" Size="433,32" Style="ButtonControl">
+      <Label ID="Item5Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer5" Offset="480,261" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer5Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item6" Offset="18,295" Size="433,32" Style="ButtonControl">
+      <Label ID="Item6Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer6" Offset="480,295" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer6Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item7" Offset="18,329" Size="433,32" Style="ButtonControl">
+      <Label ID="Item7Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer7" Offset="480,329" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer7Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Item8" Offset="18,363" Size="433,32" Style="ButtonControl">
+      <Label ID="Item8Text" Anchor="C,C" TruncateWidth="423" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Offer8" Offset="480,363" Size="439,32" Style="ButtonControl">
+      <Label ID="Offer8Text" Anchor="C,C" TruncateWidth="429" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Prev" Offset="18,405" Size="54,32" Style="ButtonControl">
+      <Label ID="PrevText" Anchor="C,C" TruncateWidth="44" Style="FontNormal16" String="‹"/>
+    </GridButton>
+    <Label ID="Pages" Offset="94,411" TruncateWidth="110" Style="FontNormal16" String=""/>
+    <GridButton ID="Next" Offset="209,405" Size="54,32" Style="ButtonControl">
+      <Label ID="NextText" Anchor="C,C" TruncateWidth="44" Style="FontNormal16" String="›"/>
+    </GridButton>
+    <GridButton ID="Refresh" Offset="280,405" Size="171,32" Style="ButtonControl">
+      <Label ID="RefreshText" Anchor="C,C" TruncateWidth="161" Style="FontNormal16" String="Обновить"/>
+    </GridButton>
+    <GridButton ID="Sort" Offset="480,405" Size="229,32" Style="ButtonControl">
+      <Label ID="SortText" Anchor="C,C" TruncateWidth="219" Style="FontNormal16" String=""/>
+    </GridButton>
+    <GridButton ID="Back" Offset="723,405" Size="48,32" Style="ButtonControl">
+      <Label ID="BackText" Anchor="C,C" TruncateWidth="38" Style="FontNormal16" String="‹"/>
+    </GridButton>
+    <Label ID="Sheet" Offset="785,411" TruncateWidth="70" Style="FontNormal16" String=""/>
+    <GridButton ID="Forward" Offset="871,405" Size="48,32" Style="ButtonControl">
+      <Label ID="ForwardText" Anchor="C,C" TruncateWidth="38" Style="FontNormal16" String="›"/>
+    </GridButton>
+    <Label ID="Selected" Offset="20,463" TruncateWidth="900" Style="FontNormal16" String=""/>
+    <GridButton ID="Minus10" Offset="18,492" Size="56,32" Style="ButtonControl">
+      <Label ID="Minus10Text" Anchor="C,C" TruncateWidth="46" Style="FontNormal16" String="−10"/>
+    </GridButton>
+    <GridButton ID="Minus" Offset="77,492" Size="49,32" Style="ButtonControl">
+      <Label ID="MinusText" Anchor="C,C" TruncateWidth="39" Style="FontNormal16" String="−1"/>
+    </GridButton>
+    <Label ID="Qty" Offset="141,499" TruncateWidth="80" Style="FontNormal16" String=""/>
+    <GridButton ID="Plus" Offset="216,492" Size="49,32" Style="ButtonControl">
+      <Label ID="PlusText" Anchor="C,C" TruncateWidth="39" Style="FontNormal16" String="+1"/>
+    </GridButton>
+    <GridButton ID="Plus10" Offset="268,492" Size="56,32" Style="ButtonControl">
+      <Label ID="Plus10Text" Anchor="C,C" TruncateWidth="46" Style="FontNormal16" String="+10"/>
+    </GridButton>
+    <GridButton ID="Max" Offset="330,492" Size="120,32" Style="ButtonControl">
+      <Label ID="MaxText" Anchor="C,C" TruncateWidth="110" Style="FontNormal16" String="Максимум"/>
+    </GridButton>
+    <GridButton ID="Suggested" Offset="480,492" Size="212,32" Style="ButtonControl">
+      <Label ID="SuggestedText" Anchor="C,C" TruncateWidth="202" Style="FontNormal16" String="Рекомендация"/>
+    </GridButton>
+    <GridButton ID="Search" Offset="698,492" Size="221,32" Style="ButtonControl">
+      <Label ID="SearchText" Anchor="C,C" TruncateWidth="211" Style="FontNormal16" String="Найти предложения"/>
+    </GridButton>
+    <Label ID="Status" Offset="20,542" TruncateWidth="900" Style="FontNormal16" String=""/>
+    <Container ID="Confirm" Anchor="C,C" Size="parent,parent" ConsumeMouse="1" Hidden="1">
+      <Box Size="parent,parent" Color="6,19,30,246"/>
+    <Label ID="Review" Offset="65,155" TruncateWidth="810" Style="FontFlair24" String="Подтвердите условия"/>
+    <Label ID="Give" Offset="66,216" TruncateWidth="810" Style="FontNormal16" String=""/>
+    <Label ID="Take" Offset="66,253" TruncateWidth="810" Style="FontNormal16" String=""/>
+    <Label ID="Risk" Offset="66,300" TruncateWidth="810" Style="FontNormal16" String=""/>
+    <GridButton ID="Cancel" Offset="65,369" Size="320,32" Style="ButtonControl">
+      <Label ID="CancelText" Anchor="C,C" TruncateWidth="310" Style="FontNormal16" String="Назад"/>
+    </GridButton>
+    <GridButton ID="Accept" Offset="552,369" Size="320,32" Style="ButtonControl">
+      <Label ID="AcceptText" Anchor="C,C" TruncateWidth="310" Style="FontNormal16" String="Заключить сделку"/>
+    </GridButton>
+
+    </Container>
+  </Container>
+</Context>

@@ -1,0 +1,76 @@
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_BBC_SPY_TRAVEL" Language="ru_RU"><Text>Путь + внедрение</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_TRAVEL" Language="en_US"><Text>Travel + setup</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FAITH" Language="ru_RU"><Text>Моя вера</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FAITH" Language="en_US"><Text>My faith</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FAITH_TIP" Language="ru_RU"><Text>Только города, где преобладает основанная вами религия. Зелёный знак веры у Ирана отмечает действие способности «Свой среди чужих».</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FAITH_TIP" Language="en_US"><Text>Show cities following your founded religion. Iran’s green faith symbol marks One of Their Own.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST" Language="ru_RU"><Text>Связи</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST" Language="en_US"><Text>Sources</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST_TIP" Language="ru_RU"><Text>Только города с действующими источниками информации.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST_TIP" Language="en_US"><Text>Only cities with an active Gain Sources bonus.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CLEAR" Language="ru_RU"><Text>Сброс</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CLEAR" Language="en_US"><Text>Reset</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CLR_TIP" Language="ru_RU"><Text>Сбросить фильтры операций, веры, источников и сортировку BBC.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CLR_TIP" Language="en_US"><Text>Clear BBC mission, faith, sources and sort settings.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT0" Language="ru_RU"><Text>Порядок игры</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT0" Language="en_US"><Text>Default order</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT1" Language="ru_RU"><Text>Быстрый путь</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT1" Language="en_US"><Text>Fastest arrival</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT2" Language="ru_RU"><Text>Больше золота</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT2" Language="en_US"><Text>Most gold</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT3" Language="ru_RU"><Text>Больше целей</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT3" Language="en_US"><Text>More missions</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT_TIP" Language="ru_RU"><Text>Нажмите для смены порядка. Путь учитывает внедрение. Золото оценивается по доступной сумме кражи без учёта риска. Неизвестные суммы идут в конце.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SORT_TIP" Language="en_US"><Text>Click to cycle. Arrival includes setup. Gold uses quoted theft amounts before risk. Unknown amounts come last.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FILTER" Language="ru_RU"><Text>Показать города, где доступны все отмеченные операции.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FILTER" Language="en_US"><Text>Show cities where all selected operations are available.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_OPS" Language="ru_RU"><Text>Доступные операции</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_OPS" Language="en_US"><Text>Available missions</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FORECAST" Language="ru_RU"><Text>Сроки до прибытия ориентировочные. Для выбранного города точные условия проверяются при назначении операции.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FORECAST" Language="en_US"><Text>Times before arrival are estimates. Mission conditions are checked when assigning the operation.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NONE" Language="ru_RU"><Text>Нет подходящих городов</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NONE" Language="en_US"><Text>No matching cities</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_TURN" Language="ru_RU"><Text>ход.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_TURN" Language="en_US"><Text>turns</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_REL" Language="ru_RU"><Text>Религия</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_REL" Language="en_US"><Text>Religion</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NO_REL" Language="ru_RU"><Text>Нет преобладающей</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NO_REL" Language="en_US"><Text>No majority</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NETWORK" Language="ru_RU"><Text>Мгновенное внедрение и −15% времени наступательных операций. Успех в любом чужом городе даёт +50 давления основанной Ираном религии.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NETWORK" Language="en_US"><Text>Instant setup and −15% offensive mission duration. Success in any foreign city adds 50 pressure for Iran’s founded religion.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_RANK" Language="ru_RU"><Text>Повышения</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_RANK" Language="en_US"><Text>Promotions</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST_LEFT" Language="ru_RU"><Text>Источники действуют ещё</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BOOST_LEFT" Language="en_US"><Text>Sources remaining</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_COUNTER" Language="ru_RU"><Text>Контрразведка</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_COUNTER" Language="en_US"><Text>Counterspy</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CITIES" Language="ru_RU"><Text>Городов</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_CITIES" Language="en_US"><Text>Cities</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SIPHON_FUNDS" Language="ru_RU"><Text>Золото</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SIPHON_FUNDS" Language="en_US"><Text>Gold</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_STEAL_TECH_BOOST" Language="ru_RU"><Text>Наука</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_STEAL_TECH_BOOST" Language="en_US"><Text>Tech</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_GREAT_WORK_HEIST" Language="ru_RU"><Text>Шедевр</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_GREAT_WORK_HEIST" Language="en_US"><Text>Art</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SABOTAGE_PRODUCTION" Language="ru_RU"><Text>Завод</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_SABOTAGE_PRODUCTION" Language="en_US"><Text>Industry</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NEUTRALIZE_GOVERNOR" Language="ru_RU"><Text>Губерн.</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_NEUTRALIZE_GOVERNOR" Language="en_US"><Text>Governor</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_RECRUIT_PARTISANS" Language="ru_RU"><Text>Мятеж</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_RECRUIT_PARTISANS" Language="en_US"><Text>Revolt</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BREACH_DAM" Language="ru_RU"><Text>Дамба</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_BREACH_DAM" Language="en_US"><Text>Dam</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_DISRUPT_ROCKETRY" Language="ru_RU"><Text>Космос</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_DISRUPT_ROCKETRY" Language="en_US"><Text>Space</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_GAIN_SOURCES" Language="ru_RU"><Text>Агенты</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_GAIN_SOURCES" Language="en_US"><Text>Recruit</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_LISTENING_POST" Language="ru_RU"><Text>Пост</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_LISTENING_POST" Language="en_US"><Text>Listen</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FOMENT_UNREST" Language="ru_RU"><Text>Смута</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FOMENT_UNREST" Language="en_US"><Text>Unrest</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FABRICATE_SCANDAL" Language="ru_RU"><Text>Скандал</Text></Replace>
+    <Replace Tag="LOC_BBC_SPY_FABRICATE_SCANDAL" Language="en_US"><Text>Scandal</Text></Replace>
+  </LocalizedText>
+</GameData>

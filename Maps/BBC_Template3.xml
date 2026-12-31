@@ -1,0 +1,14 @@
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_BBC_TEMPLATE3_NAME" Language="ru_RU"><Text>Континенты и острова — Заготовка 3</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_SIZE" Language="ru_RU"><Text>140 × 74 (17 цивилизаций)</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_DESC" Language="ru_RU"><Text>Фиксированная карта по сохранению «игра сохранение 123». Четыре варианта роскоши по зерну карты. Рельеф, реки, стратегические ресурсы и позиции 17 держав и 24 городов-государств закреплены. Для автоматического выбора лидеров нужен Multiplayer Helper.</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_NAME" Language="en_US"><Text>Continents and Islands — Template 3</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_SIZE" Language="en_US"><Text>140 × 74 (17 civilizations)</Text></Row>
+    <Row Tag="LOC_BBC_TEMPLATE3_DESC" Language="en_US"><Text>Four luxury layouts by map seed. Fixed terrain, rivers, strategic resources and starts for 17 civilizations and 24 city-states. Multiplayer Helper sets up the leaders.</Text></Row>
+    <Row Tag="LOC_BBC_TEST_VISION" Language="ru_RU"><Text>Тестовая видимость (200 клеток)</Text></Row>
+    <Row Tag="LOC_BBC_TEST_VISION_DESC" Language="ru_RU"><Text>Однократно открыть карту всем игрокам-людям при старте. Для обычной партии оставьте выключенным.</Text></Row>
+    <Row Tag="LOC_BBC_TEST_VISION" Language="en_US"><Text>Test visibility (200 tiles)</Text></Row>
+    <Row Tag="LOC_BBC_TEST_VISION_DESC" Language="en_US"><Text>Reveal the map once for all human players at game start. Leave off for normal play.</Text></Row>
+  </LocalizedText>
+</GameData>

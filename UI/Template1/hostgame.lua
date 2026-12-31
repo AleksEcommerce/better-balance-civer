@@ -8,7 +8,254 @@ include("InstanceManager");
 include("PlayerSetupLogic");
 include("PopupDialog");
 include("Civ6Common");
-include("BBC_TemplateRoster");
+-- BBC roster begin
+-- Keep callbacks local to this screen. After returning from a game, the
+-- frontend may restore HostGame without reloading custom includes.
+local BBC_TemplateRefresh, BBC_TemplateConfirm
+do
+-- HostGame only. Keep the source game's slot order, including the English host.
+local leaders = {
+    "LEADER_JOHNSON",
+    "LEADER_RB_LUK",
+    "LEADER_STR_UKRAINE_VOLODYMYR_ZELENSKYY",
+    "LEADER_MOON",
+    "LEADER_ROUHANI",
+    "LEADER_BOLSONARO",
+    "LEADER_MACRON",
+    "LEADER_ERDOGAN",
+    "LEADER_SALMAN",
+    "LEADER_MODI",
+    "LEADER_KIM",
+    "LEADER_PUTIN",
+    "LEADER_XI",
+    "LEADER_MERKEL",
+    "LEADER_TRUMP",
+    "LEADER_NETANYAHU",
+    "LEADER_ABE"
+}
+local previous, busy, selected
+local templates = {["BBC_Template1.lua"]=1, ["BBC_Template2.lua"]=2, ["BBC_Template3.lua"]=3}
+
+-- The city-state draw happens before GenerateMap. Use the same exclusion
+-- list as the MPH city-state picker and leave 24 eligible, including Auckland and Cardiff.
+local original,applied
+local function exclusionsNow()
+    local value=GameConfiguration.GetValue("EXCLUDE_CITY_STATES")
+    return type(value)=="table" and value or {}
+end
+local function unchanged(current)
+    if not applied or #current~=#applied then return false end
+    local set={}
+    for _,c in ipairs(applied) do set[c]=true end
+    for _,c in ipairs(current) do if not set[c] then return false end end
+    return true
+end
+local function selectCoastalMinors()
+    local rows=CachedQuery("SELECT CivilizationType FROM CityStates WHERE Domain = ? ORDER BY CivilizationType", "Expansion2CityStates")
+    local keep={CIVILIZATION_AUCKLAND=true,CIVILIZATION_CARDIFF=true}
+    local blocked,pool,found={},{},{}
+    local current=exclusionsNow()
+    if unchanged(current) then current=original end
+    for _,c in ipairs(current) do blocked[c]=true end
+    for _,row in ipairs(rows) do
+        local c=row.CivilizationType
+        if keep[c] then found[c]=true
+        elseif not blocked[c] then pool[#pool+1]=c end
+    end
+    for c in pairs(keep) do if not found[c] then return false,c end end
+    -- A saved configuration may already have exactly 24 selected.
+    -- If fewer are allowed, fill open places from the rest of the pool.
+    if #pool<22 then
+        for _,row in ipairs(rows) do
+            local c=row.CivilizationType
+            if not keep[c] and blocked[c] then pool[#pool+1]=c end
+            if #pool>=22 then break end
+        end
+    end
+    if #pool<22 then return false,"CityStates < 24" end
+    local seed=tonumber(MapConfiguration.GetValue("RANDOM_SEED")) or tonumber(GameConfiguration.GetValue("GAME_SYNC_RANDOM_SEED")) or 1
+    seed=seed%2147483646+1
+    for i=1,22 do
+        seed=(seed*16807)%2147483647
+        keep[table.remove(pool,1+seed%#pool)]=true
+    end
+    local exclusions={}
+    for _,row in ipairs(rows) do
+        if not keep[row.CivilizationType] then exclusions[#exclusions+1]=row.CivilizationType end
+    end
+    original,applied=current,exclusions
+    GameConfiguration.SetValue("EXCLUDE_CITY_STATES",exclusions)
+    return true
+end
+
+-- Template 3 uses the engine picker for starts. A multiplayer refresh
+-- strips minor leaders from SS_COMPUTER slots. Only clan reserves are manual.
+-- Slots 62 and 63 belong to Free Cities and Barbarians in Gathering Storm.
+local fixed="AUCKLAND CARDIFF BRUSSELS BOLOGNA ANTIOCH KABUL VILNIUS AYUTTHAYA BABYLON NGAZARGAMU YEREVAN JERUSALEM CHINGUETTI LAHORE NALANDA MUSCAT KUMASI ZANZIBAR HAG_RYUKYU KANDY GENEVA NAN_MADOL HATTUSA HAG_BEIRA"
+-- Mac HostGame omits SS_RESERVED. YnAMP AdvancedSetup uses 5 for clan slots.
+local reservedStatus=SlotStatus.SS_RESERVED or 5
+local assigned={}
+local function releaseSlots()
+    for id,old in pairs(assigned) do
+        local p=PlayerConfigurations[id]
+        if p and p:GetLeaderTypeName()==old.leader and p:GetSlotStatus()==old.status then
+            p:SetLeaderTypeName(old.type)
+            p:SetLeaderName(old.name)
+            p:SetSlotStatus(SlotStatus.SS_CLOSED)
+        end
+    end
+    assigned={}
+end
+
+local function template3Minors()
+    local rows=CachedQuery("SELECT CivilizationType, Name FROM CityStates WHERE Domain = ? ORDER BY CivilizationType", "Expansion2CityStates")
+    local names,chosen,pool,free={},{},{},{}
+    for _,row in ipairs(rows) do names[row.CivilizationType]=row.Name or row.CivilizationType end
+    for key in fixed:gmatch("%S+") do
+        local civ="CIVILIZATION_"..key
+        if not names[civ] then return false,"Не найден город-государство "..key..". Проверьте подключённые моды." end
+        chosen[civ]=true
+    end
+    for _,row in ipairs(rows) do
+        if not chosen[row.CivilizationType] then pool[#pool+1]=row.CivilizationType end
+    end
+    for id=#leaders,61 do
+        local p=PlayerConfigurations[id]
+        if p and p:GetSlotStatus()==SlotStatus.SS_CLOSED then free[#free+1]=id end
+    end
+    if #free<24 then return false,"Недостаточно слотов для 24 ГГ ("..#free..")" end
+    -- Leave the first 24 slots closed for the native CITY_STATE_COUNT draw.
+    -- Restrict that draw to the exact civilizations in the map roster.
+    original,applied=exclusionsNow(),pool
+    GameConfiguration.SetValue("EXCLUDE_CITY_STATES",applied)
+    if not unchanged(exclusionsNow()) then return false,"EXCLUDE_CITY_STATES" end
+    local mode=GameConfiguration.GetValue("GAMEMODE_BARBARIAN_CLANS")
+    local clans=mode==true or tonumber(mode)==1
+    local total=clans and math.min(#free-24,#pool) or 0
+    local seed=tonumber(MapConfiguration.GetValue("RANDOM_SEED")) or 0
+    for i=1,total do
+        local id,civ=free[24+i],pool[(seed+i-1)%#pool+1]
+        local p=PlayerConfigurations[id]
+        local leader=civ:gsub("^CIVILIZATION_","LEADER_MINOR_CIV_")
+        assigned[id]={type=p:GetLeaderTypeName(),name=p:GetLeaderName(),leader=leader,status=reservedStatus}
+        p:SetSlotStatus(reservedStatus)
+        p:SetLeaderName(names[civ])
+        p:SetLeaderTypeName(leader)
+    end
+    print("BBC Template 3: native draw 24, excluded from draw",#pool,"reserved for clans",total)
+    return true
+end
+
+local function configure(confirm)
+    if Network.IsInSession() or GameConfiguration.GetGameState() ~= GameStateTypes.GAMESTATE_PREGAME then
+        assigned={}
+        previous,original,applied = nil,nil,nil
+        return true
+    end
+    local template = templates[MapConfiguration.GetValue("MAP_SCRIPT")]
+    if not confirm and previous and selected==template and template then return true end
+    releaseSlots()
+    if (template~=2 or selected==3) and applied then
+        if unchanged(exclusionsNow()) then GameConfiguration.SetValue("EXCLUDE_CITY_STATES",original) end
+        original,applied=nil,nil
+    end
+    if not template then
+        -- A different map size manages its own counts. Undo only our leader picks.
+        if previous then
+            for id, old in pairs(previous) do
+                local p = PlayerConfigurations[id]
+                if p:GetLeaderTypeName() == leaders[id+1] then
+                    p:SetLeaderName(old.name)
+                    p:SetLeaderTypeName(old.type)
+                    p:SetLeaderRandomPoolID(old.pool)
+                end
+            end
+            previous = nil
+        end
+        return true
+    end
+    selected=template
+
+    local names = {}
+    for _, row in ipairs(CachedQuery("SELECT LeaderType, LeaderName FROM Players WHERE Domain = ?", "Players:Expansion2_Players")) do
+        names[row.LeaderType] = row.LeaderName
+    end
+    for i, leader in ipairs(leaders) do
+        if not names[leader] then return false, leader end
+        if not PlayerConfigurations[i-1] then return false, "Slot "..i end
+    end
+
+    -- MPH caps the network default at eight. Apply after its map-size update.
+    previous = previous or {}
+    GameConfiguration.SetParticipatingPlayerCount(#leaders + GameConfiguration.GetHiddenPlayerCount())
+    GameConfiguration.SetValue("CITY_STATE_COUNT", 24)
+    for i, leader in ipairs(leaders) do
+        local id = i-1
+        local p = PlayerConfigurations[id]
+        previous[id] = previous[id] or {
+            name = p:GetLeaderName(), type = p:GetLeaderTypeName(), pool = p:GetLeaderRandomPoolID()
+        }
+        if p:GetSlotStatus() ~= SlotStatus.SS_TAKEN and id > 0 then
+            p:SetSlotStatus(SlotStatus.SS_COMPUTER)
+        end
+        p:SetMajorCiv()
+        p:SetLeaderRandomPoolID(LeaderRandomPoolTypes.LEADER_RANDOM_POOL_DEFAULT)
+        p:SetLeaderName(names[leader])
+        p:SetLeaderTypeName(leader)
+    end
+    if confirm and template==2 then
+        local ok,reason=selectCoastalMinors()
+        if not ok then return false,reason end
+    end
+    if confirm and template==3 then
+        local ok,reason=template3Minors()
+        if not ok then return false,reason end
+    end
+    Network.BroadcastGameConfig(true)
+    for id,slot in pairs(assigned) do
+        local p=PlayerConfigurations[id]
+        if p:GetLeaderTypeName()~=slot.leader or p:GetSlotStatus()~=slot.status then return false,slot.leader end
+    end
+    local active = {}
+    for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do active[id] = true end
+    for i, leader in ipairs(leaders) do
+        local p = PlayerConfigurations[i-1]
+        if not active[i-1] or p:GetLeaderTypeName() ~= leader then return false, leader end
+    end
+    if GameConfiguration.GetValue("CITY_STATE_COUNT") ~= 24 then return false, "CITY_STATE_COUNT" end
+    print("BBC Template "..template..": 17 leaders, 24 city-states")
+    return true
+end
+
+local function apply(confirm)
+    -- BroadcastGameConfig may trigger a nested Refresh. Only suppress that
+    -- refresh while configure is actually running, even if a UI call throws.
+    if busy then
+        if confirm then LuaEvents.MultiplayerPopup("Состав игроков ещё обновляется. Повторите подтверждение.", "Better Balance Civer") end
+        return false
+    end
+    busy = true
+    local ok, result, detail = pcall(configure, confirm)
+    busy = false
+    if ok and result then return true end
+    if not ok then detail = result end
+    local message = "BBC Template "..tostring(selected or "?").." (17 + 24): "..tostring(detail)
+    print(message)
+    if confirm then
+        LuaEvents.MultiplayerPopup(message, "Better Balance Civer")
+    end
+    return false
+end
+
+function BBC_TemplateRefresh()
+    apply(false)
+end
+
+function BBC_TemplateConfirm()
+    return apply(true)
+end
+end
+-- BBC roster end
 
 
 
