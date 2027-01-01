@@ -1,0 +1,45 @@
+<Context Name="BBC_CityDashboard">
+  <GridButton ID="Launch" Anchor="L,T" Offset="10,135" Size="105,30" Style="ButtonControl" ToolTip="Расширенный обзор известных городов-государств">
+    <Label Anchor="C,C" Style="FontNormal16" String="[ICON_Envoy] Обзор ГГ"/>
+  </GridButton>
+  <GridButton ID="Alert" Anchor="C,T" Offset="0,138" Size="670,34" Style="ButtonControl" Hidden="1">
+    <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="645"/>
+  </GridButton>
+  <Container ID="Window" Anchor="C,C" Size="1000,622" ConsumeMouse="1" Hidden="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label Anchor="L,T" Offset="18,12" Style="FontFlair24" String="Города-государства"/>
+    <Label ID="Summary" Offset="275,17" Style="FontNormal16" TruncateWidth="650"/>
+    <GridButton ID="Close" Offset="944,10" Size="38,30" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="X"/></GridButton>
+    <Stack ID="Tabs" Offset="16,54" StackGrowth="Right" StackPadding="4"/>
+    <GridButton ID="Filter" Offset="16,98" Size="185,31" Style="ButtonControl"><Label ID="FilterText" Anchor="C,C" Style="FontNormal16" TruncateWidth="171"/></GridButton>
+    <GridButton ID="Extra" Offset="206,98" Size="175,31" Style="ButtonControl"><Label ID="ExtraText" Anchor="C,C" Style="FontNormal16" TruncateWidth="160"/></GridButton>
+    <GridButton ID="Sort" Offset="386,98" Size="175,31" Style="ButtonControl"><Label ID="SortText" Anchor="C,C" Style="FontNormal16" TruncateWidth="160"/></GridButton>
+    <Label Offset="573,105" Style="FontNormal16" String="Поиск"/>
+    <Box Offset="632,98" Size="214,31" Color="35,57,79,255"/>
+    <EditBox ID="Search" Offset="638,102" Size="204,24" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="48" KeepFocus="1"/>
+    <GridButton ID="Reset" Offset="853,98" Size="129,31" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="Сбросить"/></GridButton>
+    <Stack ID="Head" Offset="16,140" StackGrowth="Right" StackPadding="0"/>
+    <Stack ID="Rows" Offset="16,175" StackGrowth="Bottom" StackPadding="2"/>
+    <Label ID="Empty" Offset="32,212" Style="FontNormal16" String="Нет подходящих записей. Измените фильтр или сбросьте поиск." Hidden="1"/>
+    <Label ID="Foot" Offset="18,498" Style="FontNormal16" TruncateWidth="955"/>
+    <Box Offset="17,528" Size="965,1" Color="172,155,108,210"/>
+    <GridButton ID="Prev" Offset="16,540" Size="44,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="‹"/></GridButton>
+    <Label ID="Page" Offset="69,547" Style="FontNormal16" TruncateWidth="100"/>
+    <GridButton ID="Next" Offset="168,540" Size="44,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="›"/></GridButton>
+    <GridButton ID="Update" Offset="228,540" Size="125,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="Обновить"/></GridButton>
+    <GridButton ID="Fav" Offset="365,540" Size="130,32" Style="ButtonControl"><Label ID="FavText" Anchor="C,C" Style="FontNormal16" String="Избранное"/></GridButton>
+    <GridButton ID="Send" Offset="510,540" Size="172,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="Послы"/></GridButton>
+    <GridButton ID="Spies" Offset="695,540" Size="130,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="Шпионаж"/></GridButton>
+    <GridButton ID="Notes" Offset="837,540" Size="145,32" Style="ButtonControl"><Label ID="NoteText" Anchor="C,C" Style="FontNormal16"/></GridButton>
+    <Label ID="Hint" Offset="18,586" Style="FontNormal16" TruncateWidth="954"/>
+  </Container>
+  <Instance Name="BBC_CSRow">
+    <Stack ID="Line" StackGrowth="Right" StackPadding="0" Size="966,33"/>
+  </Instance>
+  <Instance Name="BBC_CSCell">
+    <GridButton ID="Cell" Size="120,33" Style="ButtonControl">
+      <Label ID="Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="110"/>
+    </GridButton>
+  </Instance>
+</Context>

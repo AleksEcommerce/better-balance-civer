@@ -9,6 +9,50 @@
   </Properties>
 
   <ActionCriteria>
+    <!-- Keep Real Governor Inspector in charge until it is disabled. -->
+    <Criteria id="BBC_GovernorsGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">48F8BEFC-11AA-6F44-0030-09E989A2459F</ModInUse>
+    </Criteria>
+    <!-- Let Better World Rankings keep ownership while it is active. -->
+    <Criteria id="BBC_WorldGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">74D4FDCC-14FE-5F52-7676-03B229E7845D</ModInUse>
+    </Criteria>
+    <!-- Global Relations Panel retains its own launch button until disabled. -->
+    <Criteria id="BBC_RelationsKeys">
+      <ModInUse inverse="1">d3375ed7-abb2-4480-be4c-33e61161b6d3</ModInUse>
+    </Criteria>
+    <Criteria id="BBC_RelationsGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">d3375ed7-abb2-4480-be4c-33e61161b6d3</ModInUse>
+    </Criteria>
+    <!-- Keep the external trade route lens until its owner is disabled. -->
+    <Criteria id="BBC_LogisticsGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">319b82f2-9a11-41cd-a050-1e9cf6cb689d</ModInUse>
+    </Criteria>
+    <!-- Let Better Unit List own the roster until it is disabled. -->
+    <Criteria id="BBC_MilitaryGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">3057e5a2-a48d-e626-131a-181c4126875b</ModInUse>
+    </Criteria>
+    <!-- CQUI owns the native panel. Never load alongside Better City States. -->
+    <Criteria id="BBC_CityStatesGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+      <ModInUse inverse="1">13E8BCDF-98EC-4C03-3641-72D519B0047C</ModInUse>
+    </Criteria>
+    <!-- The CQUI end-turn path wins with or without Policy Change Reminder. -->
+    <Criteria id="BBC_ActionGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+    </Criteria>
+    <Criteria id="BBC_SukCquiGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
+      <ModInUse>805cc499-c534-4e0a-bdce-32fb3c53ba38</ModInUse>
+    </Criteria>
     <Criteria id="BBC_TradeGossipCQUI">
       <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
     </Criteria>
@@ -79,6 +123,9 @@
   </ActionCriteria>
 
   <FrontEndActions>
+    <UpdateDatabase id="BBC_RelationsHotkey" criteria="BBC_RelationsKeys">
+      <File>relations_config.xml</File>
+    </UpdateDatabase>
     <UpdateDatabase id="BBC_TradeHotkey" criteria="BBC_TradeKeys">
       <File>trade_config.xml</File>
     </UpdateDatabase>
@@ -220,6 +267,120 @@
   </FrontEndActions>
 
   <InGameActions>
+    <ImportFiles id="BBC_GovernorsFiles" criteria="BBC_GovernorsGS">
+      <Properties><LoadOrder>120140</LoadOrder></Properties>
+      <File>UI/BBC_GovernorModel.lua</File>
+      <File>UI/BBC_Governors.lua</File>
+      <File>UI/BBC_GovernorEffects.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_GovernorsDashboard" criteria="BBC_GovernorsGS">
+      <Properties><Context>InGame</Context><LoadOrder>120141</LoadOrder></Properties>
+      <File>UI/BBC_Governors.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_WorldFiles" criteria="BBC_WorldGS">
+      <Properties><LoadOrder>120130</LoadOrder></Properties>
+      <File>UI/BBC_WorldModel.lua</File>
+      <File>UI/BBC_World.lua</File>
+      <File>UI/BBC_WorldBridge.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="BBC_WorldSummary" criteria="BBC_WorldGS">
+      <Properties>
+        <LoadOrder>120131</LoadOrder>
+        <LuaContext>WorldRankings</LuaContext>
+        <LuaReplace>UI/BBC_WorldBridge.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <AddUserInterfaces id="BBC_WorldDashboard" criteria="BBC_WorldGS">
+      <Properties><Context>InGame</Context><LoadOrder>120132</LoadOrder></Properties>
+      <File>UI/BBC_World.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_RelationsFiles" criteria="BBC_RelationsGS">
+      <Properties><LoadOrder>120120</LoadOrder></Properties>
+      <File>UI/BBC_RelationsModel.lua</File>
+      <File>UI/BBC_Relations.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_RelationsDashboard" criteria="BBC_RelationsGS">
+      <Properties><Context>InGame</Context><LoadOrder>120121</LoadOrder></Properties>
+      <File>UI/BBC_Relations.xml</File>
+    </AddUserInterfaces>
+    <!-- Both 2.10 and 2.11 read local route totals independently of lens ownership. -->
+    <ImportFiles id="BBC_RouteModelFiles">
+      <Properties><LoadOrder>120109</LoadOrder></Properties>
+      <File>UI/BBC_LogisticsModel.lua</File>
+    </ImportFiles>
+    <ImportFiles id="BBC_LogisticsFiles" criteria="BBC_LogisticsGS">
+      <Properties><LoadOrder>120110</LoadOrder></Properties>
+
+      <File>UI/BBC_Logistics.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_LogisticsDashboard" criteria="BBC_LogisticsGS">
+      <Properties><Context>InGame</Context><LoadOrder>120111</LoadOrder></Properties>
+      <File>UI/BBC_Logistics.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_MilitaryFiles" criteria="BBC_MilitaryGS">
+      <Properties><LoadOrder>120100</LoadOrder></Properties>
+      <File>UI/BBC_MilitaryModel.lua</File>
+      <File>UI/BBC_Military.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_MilitaryDashboard" criteria="BBC_MilitaryGS">
+      <Properties><Context>InGame</Context><LoadOrder>120101</LoadOrder></Properties>
+      <File>UI/BBC_Military.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_CityUIFiles" criteria="BBC_CityStatesGS">
+      <Properties><LoadOrder>120090</LoadOrder></Properties>
+      <File>UI/BBC_CityModel.lua</File>
+      <File>UI/BBC_CityPanelBridge.lua</File>
+      <File>UI/BBC_CityDashboard.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="BBC_CityPanelBridge" criteria="BBC_CityStatesGS">
+      <Properties>
+        <LoadOrder>120091</LoadOrder>
+        <LuaContext>CityStates</LuaContext>
+        <LuaReplace>UI/BBC_CityPanelBridge.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <AddUserInterfaces id="BBC_CityDashboard" criteria="BBC_CityStatesGS">
+      <Properties><Context>InGame</Context><LoadOrder>120092</LoadOrder></Properties>
+      <File>UI/BBC_CityDashboard.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="BBC_SukCquiGS_Files" criteria="BBC_SukCquiGS">
+      <Properties><LoadOrder>120070</LoadOrder></Properties>
+      <File>UI/BBC_StatusMessages.lua</File>
+      <File>UI/BBC_CityOverview.lua</File>
+      <File>UI/BBC_WonderPopup.lua</File>
+    </ImportFiles>
+    <ImportFiles id="BBC_ActionGS_Files" criteria="BBC_ActionGS">
+      <Properties><LoadOrder>120070</LoadOrder></Properties>
+      <File>UI/BBC_ActionPanel.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="BBC_ActionPanel" criteria="BBC_ActionGS">
+      <Properties>
+        <LoadOrder>120080</LoadOrder>
+        <LuaContext>ActionPanel</LuaContext>
+        <LuaReplace>UI/BBC_ActionPanel.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BBC_StatusMessages" criteria="BBC_SukCquiGS">
+      <Properties>
+        <LoadOrder>120080</LoadOrder>
+        <LuaContext>StatusMessagePanel</LuaContext>
+        <LuaReplace>UI/BBC_StatusMessages.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BBC_CityOverview" criteria="BBC_SukCquiGS">
+      <Properties>
+        <LoadOrder>120080</LoadOrder>
+        <LuaContext>CityPanelOverview</LuaContext>
+        <LuaReplace>UI/BBC_CityOverview.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BBC_WonderPopup" criteria="BBC_SukCquiGS">
+      <Properties>
+        <LoadOrder>120080</LoadOrder>
+        <LuaContext>WonderBuiltPopup</LuaContext>
+        <LuaReplace>UI/BBC_WonderPopup.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
     <UpdateDatabase id="BBC_TradeGossip" criteria="BBC_TradeGossipCQUI">
       <Properties><LoadOrder>120060</LoadOrder></Properties>
       <File>trade_gossip.sql</File>
@@ -811,6 +972,32 @@
 </InGameActions>
 
   <Files>
+    <File>UI/BBC_GovernorModel.lua</File>
+    <File>UI/BBC_GovernorEffects.lua</File>
+    <File>UI/BBC_Governors.lua</File>
+    <File>UI/BBC_Governors.xml</File>
+    <File>UI/BBC_WorldModel.lua</File>
+    <File>UI/BBC_World.lua</File>
+    <File>UI/BBC_World.xml</File>
+    <File>UI/BBC_WorldBridge.lua</File>
+    <File>UI/BBC_RelationsModel.lua</File>
+    <File>UI/BBC_Relations.lua</File>
+    <File>UI/BBC_Relations.xml</File>
+    <File>relations_config.xml</File>
+    <File>UI/BBC_LogisticsModel.lua</File>
+    <File>UI/BBC_Logistics.lua</File>
+    <File>UI/BBC_Logistics.xml</File>
+    <File>UI/BBC_Military.lua</File>
+    <File>UI/BBC_Military.xml</File>
+    <File>UI/BBC_MilitaryModel.lua</File>
+    <File>UI/BBC_CityModel.lua</File>
+    <File>UI/BBC_CityPanelBridge.lua</File>
+    <File>UI/BBC_CityDashboard.lua</File>
+    <File>UI/BBC_CityDashboard.xml</File>
+    <File>UI/BBC_ActionPanel.lua</File>
+    <File>UI/BBC_StatusMessages.lua</File>
+    <File>UI/BBC_CityOverview.lua</File>
+    <File>UI/BBC_WonderPopup.lua</File>
     <File>trade_gossip.sql</File>
     <File>trade_config.xml</File>
     <File>UI/BBC_TradeEngine.lua</File>

@@ -158,7 +158,7 @@ T=BBCTrade
 local c=Controls
 Events.InputActionTriggered.call(7)
 assert(c.Window.hidden==false)
-c.Mode4.click() c.Plus.click() assert(c.Qty.text=="41")
+c.Mode4.click() c.Plus.click() assert(c.Qty.text=="41" and select(3,ExposedMembers.BBC_TradeStock(1))==41)
 c.Mode1.click() c.Suggested.click() assert(c.Qty.text=="49")
 c.Search.click() begin()
 assert(not ExposedMembers.BBCTradeIntercept(2,0,{SessionID=998,StatementType="MAKE_DEAL"}))
@@ -172,7 +172,7 @@ Events.LocalPlayerTurnEnd.call()
 me=2 demand=20
 Events.LocalPlayerTurnBegin.call()
 assert(not c.Alert.hidden)
-c.Launch.click() assert(c.Qty.text=="40")
+c.Launch.click() assert(c.Qty.text=="40" and select(3,ExposedMembers.BBC_TradeStock(1))==40)
 print("Trade UI OK")
 
 -- Verify the actual diplomacy wrapper routes a quote and preserves a human session.

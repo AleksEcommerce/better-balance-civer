@@ -1,0 +1,53 @@
+<Context Name="BBC_Logistics">
+    <GridButton ID="Launch" Offset="12,240" Size="119,32" Style="ButtonControl"><Label ID="LaunchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="Логистика"/></GridButton>
+
+  <GridButton ID="Alert" Anchor="C,T" Offset="0,179" Size="680,34" Style="ButtonControl" Hidden="1">
+    <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="660"/>
+  </GridButton>
+  <Container ID="Window" Anchor="C,C" Size="1000,620" ConsumeMouse="1" Hidden="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label Offset="16,12" Style="FontFlair24" String="Торговые пути"/>
+    <Label ID="Summary" Offset="230,17" Style="FontNormal16" TruncateWidth="697"/>
+    <GridButton ID="Close" Offset="944,9" Size="40,32" Style="ButtonControl"><Label ID="CloseText" Anchor="C,C" Style="FontNormal16" TruncateWidth="31" String="X"/></GridButton>
+
+    <GridButton ID="Tab1" Offset="16,52" Size="190,32" Style="ButtonControl"><Label ID="Tab1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="181" String="Маршруты"/></GridButton>
+    <GridButton ID="Tab2" Offset="210,52" Size="190,32" Style="ButtonControl"><Label ID="Tab2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="181" String="Зависимость"/></GridButton>
+    <GridButton ID="Tab3" Offset="404,52" Size="190,32" Style="ButtonControl"><Label ID="Tab3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="181" String="Безопасность"/></GridButton>
+    <GridButton ID="Tab4" Offset="598,52" Size="190,32" Style="ButtonControl"><Label ID="Tab4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="181" String="Города-государства"/></GridButton>
+    <GridButton ID="Tab5" Offset="792,52" Size="190,32" Style="ButtonControl"><Label ID="Tab5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="181" String="Планирование"/></GridButton>
+
+    <GridButton ID="Filter" Offset="16,96" Size="175,32" Style="ButtonControl"><Label ID="FilterText" Anchor="C,C" Style="FontNormal16" TruncateWidth="166" String=""/></GridButton>
+    <GridButton ID="Origin" Offset="196,96" Size="199,32" Style="ButtonControl"><Label ID="OriginText" Anchor="C,C" Style="FontNormal16" TruncateWidth="190" String=""/></GridButton>
+    <GridButton ID="Sort" Offset="400,96" Size="163,32" Style="ButtonControl"><Label ID="SortText" Anchor="C,C" Style="FontNormal16" TruncateWidth="154" String=""/></GridButton>
+
+    <Box Offset="570,96" Size="277,32" Color="35,57,79,255"/>
+    <EditBox ID="Search" Offset="575,101" Size="267,24" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="46" KeepFocus="1" ToolTip="Поиск по городам, партнёрам и бонусам"/>
+    <GridButton ID="Reset" Offset="854,96" Size="128,32" Style="ButtonControl"><Label ID="ResetText" Anchor="C,C" Style="FontNormal16" TruncateWidth="119" String="Сброс"/></GridButton>
+
+    <Stack ID="Head" Offset="16,138" StackGrowth="Right"/>
+    <Stack ID="Rows" Offset="16,174" StackGrowth="Bottom" StackPadding="2"/>
+    <Label ID="Empty" Offset="25,211" Style="FontNormal16" Hidden="1" String="Нет подходящих записей"/>
+    <Label ID="Hint" Offset="17,490" Style="FontNormal16" TruncateWidth="965"/>
+    <GridButton ID="Prev" Offset="16,522" Size="43,32" Style="ButtonControl"><Label ID="PrevText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="‹"/></GridButton>
+    <GridButton ID="Next" Offset="139,522" Size="43,32" Style="ButtonControl"><Label ID="NextText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="›"/></GridButton>
+    <GridButton ID="Refresh" Offset="190,522" Size="126,32" Style="ButtonControl"><Label ID="RefreshText" Anchor="C,C" Style="FontNormal16" TruncateWidth="117" String="Обновить"/></GridButton>
+    <GridButton ID="Draw" Offset="323,522" Size="180,32" Style="ButtonControl"><Label ID="DrawText" Anchor="C,C" Style="FontNormal16" TruncateWidth="171" String="Показать на карте"/></GridButton>
+    <GridButton ID="Colors" Offset="509,522" Size="132,32" Style="ButtonControl"><Label ID="ColorsText" Anchor="C,C" Style="FontNormal16" TruncateWidth="123" String=""/></GridButton>
+    <GridButton ID="Notify" Offset="647,522" Size="186,32" Style="ButtonControl"><Label ID="NotifyText" Anchor="C,C" Style="FontNormal16" TruncateWidth="177" String=""/></GridButton>
+    <GridButton ID="Idle" Offset="840,522" Size="142,32" Style="ButtonControl"><Label ID="IdleText" Anchor="C,C" Style="FontNormal16" TruncateWidth="133" String=""/></GridButton>
+
+    <Label ID="Page" Offset="66,530" Style="FontNormal16"/>
+    <GridButton ID="Layer1" Offset="16,568" Size="190,32" Style="ButtonControl"><Label ID="Layer1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="180" String="Внутри"/></GridButton>
+    <GridButton ID="Layer2" Offset="210,568" Size="190,32" Style="ButtonControl"><Label ID="Layer2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="180" String="За рубеж"/></GridButton>
+    <GridButton ID="Layer3" Offset="404,568" Size="190,32" Style="ButtonControl"><Label ID="Layer3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="180" String="К нам"/></GridButton>
+    <GridButton ID="Layer4" Offset="598,568" Size="190,32" Style="ButtonControl"><Label ID="Layer4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="180" String="В ГГ"/></GridButton>
+    <GridButton ID="Layer5" Offset="792,568" Size="190,32" Style="ButtonControl"><Label ID="Layer5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="180" String="Риск"/></GridButton>
+  </Container>
+  <Instance Name="BBC_LogRow"><Stack ID="Line" StackGrowth="Right" Size="966,32"/></Instance>
+  <Instance Name="BBC_LogCell">
+    <GridButton ID="Cell" Size="120,32" Style="ButtonControl">
+      <Label ID="Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="110"/>
+    </GridButton>
+  </Instance>
+</Context>

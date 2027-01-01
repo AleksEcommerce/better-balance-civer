@@ -1,0 +1,62 @@
+<Context Name="BBC_Military">
+    <GridButton ID="Launch" Offset="12,170" Size="114,31" Style="ButtonControl"><Label ID="LaunchLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="106" String="Военный обзор"/></GridButton>
+    <GridButton ID="Quick" Offset="12,204" Size="86,31" Style="ButtonControl"><Label ID="QuickLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="78" String="Юниты"/></GridButton>
+  <Container ID="FWindow" Anchor="C,C" Offset="0,0" Size="1000,626" Hidden="1" ConsumeMouse="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label ID="FTitle" Offset="16,12" Style="FontNormal18" TruncateWidth="770"/>
+    <GridButton ID="FSwitch" Offset="795,8" Size="145,31" Style="ButtonControl"><Label ID="FSwitchLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="137" String="Быстрый список"/></GridButton>
+    <GridButton ID="FClose" Offset="946,8" Size="38,31" Style="ButtonControl"><Label ID="FCloseLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="X"/></GridButton>
+    <Stack ID="Tabs" Offset="14,48" StackGrowth="Right" StackPadding="3"/>
+    <Stack ID="Stats" Offset="14,89" StackGrowth="Right" StackPadding="3"/>
+    <GridButton ID="FFilter" Offset="14,132" Size="174,31" Style="ButtonControl"><Label ID="FFilterLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="166" String=""/></GridButton>
+    <GridButton ID="FSort" Offset="192,132" Size="122,31" Style="ButtonControl"><Label ID="FSortLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="114" String=""/></GridButton>
+    <GridButton ID="FReset" Offset="902,132" Size="84,31" Style="ButtonControl"><Label ID="FResetLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="76" String="Сброс"/></GridButton>
+
+    <Box Offset="320,132" Size="575,31" Color="35,57,79,255"/>
+    <EditBox ID="FSearch" Offset="325,136" Size="565,24" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="48" KeepFocus="1" ToolTip="Поиск по названию и способностям"/>
+    <Stack ID="FHead" Offset="14,170" StackGrowth="Right"/>
+    <Stack ID="FRows" Offset="14,204" StackGrowth="Bottom" StackPadding="2"/>
+    <Label ID="FEmpty" Offset="22,224" Style="FontNormal16" String="Нет подходящих записей" Hidden="1"/>
+    <GridButton ID="FPrev" Offset="14,547" Size="38,31" Style="ButtonControl"><Label ID="FPrevLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="‹"/></GridButton>
+    <GridButton ID="FNext" Offset="136,547" Size="38,31" Style="ButtonControl"><Label ID="FNextLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="›"/></GridButton>
+    <GridButton ID="FRefresh" Offset="181,547" Size="107,31" Style="ButtonControl"><Label ID="FRefreshLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="99" String="Обновить"/></GridButton>
+    <GridButton ID="FSpy" Offset="295,547" Size="118,31" Style="ButtonControl"><Label ID="FSpyLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="Шпионаж"/></GridButton>
+    <GridButton ID="FGroup" Offset="420,547" Size="151,31" Style="ButtonControl"><Label ID="FGroupLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="143" String="По типам"/></GridButton>
+
+    <Label ID="FPage" Offset="58,554" Style="FontNormal16"/>
+    <Label ID="FHint" Offset="15,592" Style="FontNormal16" TruncateWidth="970"/>
+  </Container>
+  <Container ID="QWindow" Anchor="R,C" Offset="18,0" Size="590,494" Hidden="1" ConsumeMouse="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label ID="QTitle" Offset="16,12" Style="FontNormal18" TruncateWidth="360"/>
+    <GridButton ID="QSwitch" Offset="385,8" Size="145,31" Style="ButtonControl"><Label ID="QSwitchLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="137" String="Военный обзор"/></GridButton>
+    <GridButton ID="QClose" Offset="536,8" Size="38,31" Style="ButtonControl"><Label ID="QCloseLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="X"/></GridButton>
+    <GridButton ID="QFilter" Offset="14,49" Size="174,31" Style="ButtonControl"><Label ID="QFilterLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="166" String=""/></GridButton>
+    <GridButton ID="QSort" Offset="192,49" Size="122,31" Style="ButtonControl"><Label ID="QSortLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="114" String=""/></GridButton>
+    <GridButton ID="QReset" Offset="492,49" Size="84,31" Style="ButtonControl"><Label ID="QResetLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="76" String="Сброс"/></GridButton>
+
+    <Box Offset="320,49" Size="165,31" Color="35,57,79,255"/>
+    <EditBox ID="QSearch" Offset="325,53" Size="155,24" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="48" KeepFocus="1" ToolTip="Поиск по названию и способностям"/>
+    <Stack ID="QHead" Offset="14,87" StackGrowth="Right"/>
+    <Stack ID="QRows" Offset="14,121" StackGrowth="Bottom" StackPadding="2"/>
+    <Label ID="QEmpty" Offset="22,141" Style="FontNormal16" String="Нет подходящих записей" Hidden="1"/>
+    <GridButton ID="QPrev" Offset="14,415" Size="38,31" Style="ButtonControl"><Label ID="QPrevLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="‹"/></GridButton>
+    <GridButton ID="QNext" Offset="136,415" Size="38,31" Style="ButtonControl"><Label ID="QNextLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="30" String="›"/></GridButton>
+    <GridButton ID="QRefresh" Offset="181,415" Size="107,31" Style="ButtonControl"><Label ID="QRefreshLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="99" String="Обновить"/></GridButton>
+    <GridButton ID="QSpy" Offset="295,415" Size="118,31" Style="ButtonControl"><Label ID="QSpyLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="Шпионаж"/></GridButton>
+    <GridButton ID="QGroup" Offset="420,415" Size="151,31" Style="ButtonControl"><Label ID="QGroupLabel" Anchor="C,C" Style="FontNormal16" TruncateWidth="143" String="По типам"/></GridButton>
+
+    <Label ID="QPage" Offset="58,422" Style="FontNormal16"/>
+    <Label ID="QHint" Offset="15,460" Style="FontNormal16" TruncateWidth="560"/>
+  </Container>
+  <Instance Name="BBC_MilitaryRow"><Stack ID="Line" StackGrowth="Right" Size="562,32"/></Instance>
+  <Instance Name="BBC_MilitaryCell">
+    <GridButton ID="Cell" Size="120,32" Style="ButtonControl">
+      <Label ID="Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="110"/>
+      <Icon ID="Religion" Anchor="L,C" Offset="3,0" Size="22,22" Hidden="1"/>
+      <Box ID="Health" Anchor="L,B" Offset="4,2" Size="1,3" Color="108,209,128,255" Hidden="1"/>
+    </GridButton>
+  </Instance>
+</Context>

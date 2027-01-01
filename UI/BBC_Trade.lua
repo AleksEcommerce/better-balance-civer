@@ -12,8 +12,8 @@ local function preference()
     if not prefs[me] then prefs[me]={} end
     return prefs[me]
 end
-local function reserve(r)
-    return preference()[r.ResourceType] or defaults[r.ResourceType:sub(10)] or 30
+local function reserve(r,profile)
+    return (profile or preference())[r.ResourceType] or defaults[r.ResourceType:sub(10)] or 30
 end
 local function name(id) return Locale.Lookup(PlayerConfigurations[id]:GetCivilizationShortDescription()) end
 local function text(k,v) C[k]:SetText(tostring(v)) end
@@ -292,6 +292,16 @@ local function intercept(from,to,s)
     return false
 end
 ExposedMembers.BBCTradeIntercept=intercept
+-- The city dashboard reads only the current local player's reserve.
+-- Do not depend on the trading window being opened first (or on its last owner).
+local function cityStock(index)
+    local id,r=Game.GetLocalPlayer(),GameInfo.Resources[index]
+    local saved=prefs[id]
+    local limit=reserve(r,saved or {})
+    local n,net=T.balance(id,r,limit)
+    return n,net,limit
+end
+ExposedMembers.BBC_TradeStock=cityStock
 Events.InputActionTriggered.Add(hotkey)
 Events.LocalPlayerTurnBegin.Add(onTurn)
 Events.LocalPlayerTurnEnd.Add(endTurn)
@@ -309,8 +319,15 @@ ContextPtr:SetInputHandler(function(e)
     end
     return false
 end,true)
+-- BBC 2.11 opens this view without simulating a click or toggling it closed.
+local function fromRelations()
+    if not shown then toggle() end
+end
+ExposedMembers.BBC_OpenTradePanel=fromRelations
 ContextPtr:SetShutdown(function()
+    if ExposedMembers.BBC_OpenTradePanel==fromRelations then ExposedMembers.BBC_OpenTradePanel=nil end
     close()
+    if ExposedMembers.BBC_TradeStock==cityStock then ExposedMembers.BBC_TradeStock=nil end
     if ExposedMembers.BBCTradeIntercept==intercept then ExposedMembers.BBCTradeIntercept=nil end
     Events.LoadGameViewStateDone.Remove(mount)
     Events.InputActionTriggered.Remove(hotkey)

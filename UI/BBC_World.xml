@@ -1,0 +1,68 @@
+<Context Name="BBC_World">
+    <GridButton ID="Launch" Offset="12,312" Size="120,30" Style="ButtonControl"><Label ID="LaunchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="112" String="Рейтинг"/></GridButton>
+
+  <GridButton ID="Alert" Anchor="C,T" Offset="0,261" Size="696,34" Style="ButtonControl" Hidden="1">
+    <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="672"/>
+  </GridButton>
+  <Container ID="Window" Anchor="C,C" Size="1020,660" ConsumeMouse="1" Hidden="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label Offset="16,12" Style="FontFlair24" String="Мировой рейтинг"/>
+    <Label ID="Summary" Offset="256,17" Style="FontNormal16" TruncateWidth="555"/>
+    <GridButton ID="Native" Offset="812,9" Size="142,30" Style="ButtonControl"><Label ID="NativeText" Anchor="C,C" Style="FontNormal16" TruncateWidth="134" String="Экран побед"/></GridButton>
+    <GridButton ID="Close" Offset="962,9" Size="40,30" Style="ButtonControl"><Label ID="CloseText" Anchor="C,C" Style="FontNormal16" TruncateWidth="32" String="X"/></GridButton>
+
+    <GridButton ID="Tab1" Offset="16,50" Size="137,30" Style="ButtonControl"><Label ID="Tab1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab2" Offset="157,50" Size="137,30" Style="ButtonControl"><Label ID="Tab2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab3" Offset="298,50" Size="137,30" Style="ButtonControl"><Label ID="Tab3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab4" Offset="439,50" Size="137,30" Style="ButtonControl"><Label ID="Tab4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab5" Offset="580,50" Size="137,30" Style="ButtonControl"><Label ID="Tab5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab6" Offset="721,50" Size="137,30" Style="ButtonControl"><Label ID="Tab6Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+    <GridButton ID="Tab7" Offset="862,50" Size="137,30" Style="ButtonControl"><Label ID="Tab7Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String=""/></GridButton>
+
+    <GridButton ID="Filter" Offset="16,89" Size="145,30" Style="ButtonControl"><Label ID="FilterText" Anchor="C,C" Style="FontNormal16" TruncateWidth="137" String=""/></GridButton>
+    <GridButton ID="Metric" Offset="165,89" Size="168,30" Style="ButtonControl"><Label ID="MetricText" Anchor="C,C" Style="FontNormal16" TruncateWidth="160" String=""/></GridButton>
+    <GridButton ID="Period" Offset="337,89" Size="114,30" Style="ButtonControl"><Label ID="PeriodText" Anchor="C,C" Style="FontNormal16" TruncateWidth="106" String=""/></GridButton>
+    <GridButton ID="Pick" Offset="455,89" Size="177,30" Style="ButtonControl"><Label ID="PickText" Anchor="C,C" Style="FontNormal16" TruncateWidth="169" String=""/></GridButton>
+    <GridButton ID="Watch" Offset="636,89" Size="101,30" Style="ButtonControl"><Label ID="WatchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="93" String=""/></GridButton>
+    <GridButton ID="Pin" Offset="741,89" Size="126,30" Style="ButtonControl"><Label ID="PinText" Anchor="C,C" Style="FontNormal16" TruncateWidth="118" String=""/></GridButton>
+    <GridButton ID="Notify" Offset="871,89" Size="131,30" Style="ButtonControl"><Label ID="NotifyText" Anchor="C,C" Style="FontNormal16" TruncateWidth="123" String=""/></GridButton>
+
+    <Container ID="Chart" Offset="16,127" Size="988,245" Hidden="1">
+      <Box Size="parent,parent" Color="17,40,60,255"/>
+      <Line Start="83,18" End="83,209" Color="130,152,165,255" Width="1"/>
+      <Line Start="83,209" End="963,209" Color="130,152,165,255" Width="1"/>
+      <Label ID="Peak" Offset="6,11" Style="FontNormal16" TruncateWidth="74"/>
+      <Label ID="Start" Offset="80,216" Style="FontNormal16"/>
+      <Label ID="Finish" Offset="861,216" Style="FontNormal16"/>
+      <Label ID="Pending" Offset="260,98" Style="FontNormal16" String="Для линии нужны наблюдения за несколько ходов"/>
+    </Container>
+    <Stack ID="Table" Offset="16,128" StackGrowth="Bottom" StackPadding="1"/>
+    <Label ID="Empty" Offset="29,188" Style="FontNormal16" Hidden="1" String="Нет доступных данных. Проверьте фильтр и выбор держав."/>
+    <GridButton ID="Prev" Offset="16,565" Size="42,30" Style="ButtonControl"><Label ID="PrevText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="‹"/></GridButton>
+    <GridButton ID="Next" Offset="139,565" Size="42,30" Style="ButtonControl"><Label ID="NextText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="›"/></GridButton>
+    <GridButton ID="Update" Offset="188,565" Size="112,30" Style="ButtonControl"><Label ID="UpdateText" Anchor="C,C" Style="FontNormal16" TruncateWidth="104" String="Обновить"/></GridButton>
+
+    <Label ID="Page" Offset="66,571" Style="FontNormal16"/>
+    <Label ID="Hint" Offset="312,571" Style="FontNormal16" TruncateWidth="685"/>
+    <GridButton ID="Jump1" Offset="16,610" Size="137,30" Style="ButtonControl"><Label ID="Jump1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Досье"/></GridButton>
+    <GridButton ID="Jump2" Offset="157,610" Size="137,30" Style="ButtonControl"><Label ID="Jump2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Отношения"/></GridButton>
+    <GridButton ID="Jump3" Offset="298,610" Size="137,30" Style="ButtonControl"><Label ID="Jump3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Логистика"/></GridButton>
+    <GridButton ID="Jump4" Offset="439,610" Size="137,30" Style="ButtonControl"><Label ID="Jump4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Армия"/></GridButton>
+    <GridButton ID="Jump5" Offset="580,610" Size="137,30" Style="ButtonControl"><Label ID="Jump5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Шпионаж"/></GridButton>
+    <GridButton ID="Jump6" Offset="721,610" Size="137,30" Style="ButtonControl"><Label ID="Jump6Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Дипломатия"/></GridButton>
+    <GridButton ID="Jump7" Offset="862,610" Size="137,30" Style="ButtonControl"><Label ID="Jump7Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Сброс"/></GridButton>
+
+  </Container>
+  <Instance Name="BBC_WRow"><Stack ID="Line" StackGrowth="Right" Size="986,23"/></Instance>
+  <Instance Name="BBC_WCell"><GridButton ID="Cell" Size="115,23" Style="ButtonControl">
+    <Label ID="Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="108"/>
+    <Box ID="Key" Anchor="L,B" Size="110,3" Hidden="1"/>
+  </GridButton></Instance>
+  <Instance Name="BBC_WLine"><Line ID="Segment" Start="0,0" End="0,0" Color="255,255,255,255" Width="2"/></Instance>
+  <Instance Name="BBC_WStack"><Stack ID="Stack" Offset="70,91" StackPadding="7" WrapWidth="389" WrapPadding="37" StackGrowth="Right" WrapGrowth="Bottom"/></Instance>
+  <Instance Name="BBC_WValues"><Container ID="Root" Anchor="C,T" Size="43,33">
+    <Label ID="One" Anchor="C,T" Style="FontNormal14" TruncateWidth="43"/>
+    <Label ID="Two" Anchor="C,T" Offset="0,15" Style="FontNormal14" TruncateWidth="43"/>
+  </Container></Instance>
+</Context>
