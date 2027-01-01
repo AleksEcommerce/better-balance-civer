@@ -63,12 +63,16 @@ local function localStocks(p)
     for r in GameInfo.Resources() do
         local strategic=r.ResourceClassType=="RESOURCECLASS_STRATEGIC"
         if strategic or r.ResourceClassType=="RESOURCECLASS_LUXURY" then
-            local n,net,limit=p:GetResources():GetResourceAmount(r.Index),nil,nil
-            if strategic and ExposedMembers.BBC_TradeStock then
-                n,net,limit=ExposedMembers.BBC_TradeStock(r.Index)
+            -- Read the supply balance without a trading UI or sale thresholds.
+            local stock=p:GetResources()
+            local n,net=stock:GetResourceAmount(r.Index),nil
+            if strategic then
+                local k=r.ResourceType
+                net=stock:GetResourceAccumulationPerTurn(k)+stock:GetResourceImportPerTurn(k)
+                    +stock:GetBonusResourcePerTurn(k)-stock:GetUnitResourceDemandPerTurn(k)-stock:GetPowerResourceDemandPerTurn(k)
             end
             add(t,{index=r.Index,key=r.ResourceType,name=Locale.Lookup(r.Name),strategic=strategic,
-                n=n,net=net,limit=limit})
+                n=n,net=net})
         end
     end
     return t
@@ -87,10 +91,10 @@ local function supplies(row,minor,stocks)
             local icon="[ICON_"..r.key.."]"
             local label=r.name.." × "..n
             if r.strategic then
-                local low=r.net and (r.net<0 or r.n<r.limit) or r.n==0
+                local low=r.net<0 or r.n==0
                 row.low=row.low or low
                 if r.net then
-                    label=label.."/ход   Запас "..r.n.."   Баланс "..r.net.."   Резерв "..r.limit
+                    label=label.."/ход   Запас "..r.n.."   Баланс "..r.net
                     if row.mine and r.net>=0 and r.net<n then add(risk,r.name) end
                 end
                 add(icons,icon..n..(low and "!" or ""))
@@ -118,7 +122,9 @@ local function diplomacy(row,state,p,minor,localInfluence,flags)
     row.influence={}
     local high=0
     local rivals={}
-    for _,id in ipairs(state.all) do
+    -- Do not even query an unidentified rival's envoy total.
+    row.partial=#state.known<#state.all
+    for _,id in ipairs(state.known) do
         local score=inf:GetTokensReceived(id)
         if state.names[id] then row.influence[id]=score end
         if id~=state.me and score>0 then
@@ -164,7 +170,7 @@ local function diplomacy(row,state,p,minor,localInfluence,flags)
             break
         end
     end
-    row.possible=row.canSend and not row.mine and row.need>0 and row.need<=state.free
+    row.possible=not row.partial and row.canSend and not row.mine and row.need>0 and row.need<=state.free
     row.levy=localInfluence:CanLevyMilitary(row.id)
     row.cost=row.mine and localInfluence:GetLevyMilitaryCost(row.id) or nil
     local counter=inf:GetLevyTurnCounter()

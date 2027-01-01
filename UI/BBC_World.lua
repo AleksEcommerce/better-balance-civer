@@ -49,8 +49,18 @@ end
 
 -- Construct additional controls in our own context. Keep the GS meter and
 -- original leader tooltip. Never show a partially known team's aggregate.
+-- A lighter progress value and a stronger secondary metric on dark cards.
+-- Refresh both colors on reuse, including leader and team ribbons.
+local function rgb(r,g,b) return UI.GetColorValue(r/255,g/255,b/255,1) end
+local victoryColors={
+    VICTORY_TECHNOLOGY={rgb(168,215,255),rgb(83,169,255)},
+    VICTORY_CULTURE={rgb(230,197,255),rgb(197,134,255)},
+    VICTORY_CONQUEST={rgb(255,189,180),rgb(255,106,106)},
+    VICTORY_DIPLOMATIC={rgb(176,244,198),rgb(86,220,143)},
+    VICTORY_RELIGIOUS={rgb(255,232,174),rgb(255,193,78)},
+    VICTORY_SCORE={rgb(245,248,255),rgb(188,202,221)}
+}
 local api={}
-function api.stack(parent) return build("BBC_WStack",parent).Stack end
 function api.values(v,parent,k,data,top)
     v=v or build("BBC_WValues",parent)
     v.Root:SetOffsetVal(0,top and 57 or 36)
@@ -74,6 +84,9 @@ function api.values(v,parent,k,data,top)
         local goal=tonumber(GlobalParameters.DIPLOMATIC_VICTORY_POINTS_REQUIRED)
         second=goal and a and "−"..compact(math.max(0,goal-a)) or ""
     elseif a==b and k=="VICTORY_SCORE" then second="" end
+    local palette=victoryColors[k] or victoryColors.VICTORY_SCORE
+    v.One:SetColor(palette[1])
+    v.Two:SetColor(palette[2])
     v.One:SetText(first)
     v.Two:SetText(second)
     return v
@@ -213,8 +226,8 @@ local function victory(r,k)
     elseif k=="CONQUEST" then
         local holdings={}
         for _,p in ipairs(s.rows) do if r.captured[p.id] then table.insert(holdings,p.name) end end
-        return {r.own and "Да" or "Нет",r[16],r.left,r[4],#r.wars},
-            "Удерживает чужие столицы • "..table.concat(holdings,", ").."[NEWLINE]Остались среди известных • "..table.concat(r.missing,", ")
+        return {r.own and "Да" or (r.id==me and "Нет" or "—"),r[16],r.left or "—",r[4],#r.wars},
+            "Видимые чужие столицы • "..table.concat(holdings,", ")..(r.id==me and "[NEWLINE]Остались среди известных • "..table.concat(r.missing,", ") or "")
     elseif k=="RELIGIOUS" then
         local converted,targets={},{}
         if r.religion>0 then
@@ -375,11 +388,12 @@ render=function()
         text="Туристы "..r[13].."/"..num(r.need).." • основной соперник "..(r.need and r.blocker or "—")
     elseif tab==6 and kind=="RELIGIOUS" and not s.complete then text="Обращение показано среди знакомых держав"
     elseif tab==3 then text=M.metrics[metric].." • график по странам на текущей странице" end
+    C.Culture:SetHide(not ExposedMembers.BBC_OpenCulture)
     C.Summary:SetText(text)
     C.Summary:SetToolTipString(text.."[NEWLINE]"..(h.last or ""))
     C.Hint:SetText(hints[tab])
     C.Hint:SetToolTipString(hints[tab])
-    for i,key in ipairs({"BBC_OpenDossier","BBC_OpenDossier","BBC_OpenLogistics","BBC_OpenMilitary"}) do
+    for i,key in pairs({[3]="BBC_OpenLogistics",[4]="BBC_OpenMilitary"}) do
         C["Jump"..i]:SetDisabled(not ExposedMembers[key])
     end
     C.Jump6:SetDisabled(member().id==me)
@@ -440,6 +454,9 @@ click(C.Alert,function()
     if shown then choose(6) end
 end)
 click(C.Close,close)
+click(C.Culture,function()
+    if ExposedMembers.BBC_OpenCulture then close() ExposedMembers.BBC_OpenCulture() end
+end)
 click(C.Update,refresh)
 click(C.Native,function() close() LuaEvents.PartialScreenHooks_OpenWorldRankings() end)
 click(C.Next,function() page=page+1 render() end)
@@ -466,10 +483,10 @@ picker(C.Metric,function(d)
 end)
 picker(C.Pick,function(d) pick=cycle(pick,d,#s.rows) end)
 picker(C.Period,function(d) period=cycle(period,d,#periods) end)
-for i,key in ipairs({"BBC_OpenDossier","BBC_OpenDossier","BBC_OpenLogistics","BBC_OpenMilitary"}) do
+for i,key in pairs({[3]="BBC_OpenLogistics",[4]="BBC_OpenMilitary"}) do
     click(C["Jump"..i],function()
-        local fn,id=ExposedMembers[key],member().id
-        if fn and active()==me then close() fn(id,i==2) end
+        local fn=ExposedMembers[key]
+        if fn and active()==me then close() fn() end
     end)
 end
 click(C.Jump5,function() close() LuaEvents.PartialScreenHooks_OpenEspionage() end)
@@ -501,7 +518,23 @@ ContextPtr:SetInputHandler(function(e)
     if shown and e:GetMessageType()==KeyEvents.KeyUp and e:GetKey()==Keys.VK_ESCAPE then close() return true end
     return false
 end,true)
+-- BBC 2.14 opens this report only if its own compatibility criteria passed.
+local function fromPeople()
+    if not shown then open() end
+    if shown then metric=20 choose(1) end
+end
+ExposedMembers.BBC_PeopleRank=fromPeople
+-- BBC 2.15. Open the tourism comparison from the collection.
+local function fromCulture(id)
+    if not shown then open() end
+    if not shown then return end
+    metric=5
+    choose(5)
+end
+ExposedMembers.BBC_WorkWorld=fromCulture
 ContextPtr:SetShutdown(function()
+    if ExposedMembers.BBC_WorkWorld==fromCulture then ExposedMembers.BBC_WorkWorld=nil end
+    if ExposedMembers.BBC_PeopleRank==fromPeople then ExposedMembers.BBC_PeopleRank=nil end
     if ExposedMembers.BBC_WorldUI==api then ExposedMembers.BBC_WorldUI=nil end
     for _,e in ipairs(subscriptions) do e[1].Remove(e[2]) end
     reset()

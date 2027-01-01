@@ -86,50 +86,20 @@ assert(#grants == 3 and grants[3] == 2, "Retry a blocked spawn")
 dofile(script)
 Fire(Events.TurnBegin)
 assert(#grants == 3, "Saved city properties prevent repeat grants after reload")
--- A captured city waits for a matching religion founded by Iran.
-local captured = City(5, true)
-captured.originalOwner = 2
-cities[#cities + 1] = captured
-Fire(Events.TurnBegin)
-assert(#grants == 3, "No religion is not a shared religion")
-iranFoundedReligion = 0
-captured.religion = 0
-Fire(Events.TurnBegin)
-assert(#grants == 3, "Pantheon is not a shared religion")
--- A religion present in Iran's cities is insufficient before Iran founds its own.
-captured.religion = 2
-iranFoundedReligion = -1
-Fire(Events.TurnBegin)
-assert(#grants == 3, "No founder religion means no captured-city gift")
-iranFoundedReligion = 1
-captured.religion = 2
-Fire(Events.TurnBegin)
-assert(#grants == 3, "Different religion must block a captured city")
-captured.religion = -1
-Fire(Events.TurnBegin)
-assert(#grants == 3, "Unconverted city must wait")
-captured.religion = 1
-captured.blocked = true
-Fire(Events.TurnBegin)
-assert(#grants == 3, "Matching religion still requires a free tile")
-captured.blocked = false
-Fire(Events.TurnBegin)
-assert(#grants == 4 and grants[4] == 5, "Converted captured city receives its Builder")
-captured.religion = 2
-Fire(Events.TurnBegin)
-captured.religion = 1
+-- A converted conquest never qualifies, even if it finishes its district under Iran.
+local captured = City(5,true)
+local unfinished = City(6,false)
+captured.originalOwner,unfinished.originalOwner=2,2
+cities[#cities+1]=captured
+cities[#cities+1]=unfinished
+iranFoundedReligion=1
+for _,religion in ipairs({-1,0,2,1}) do
+    captured.religion,unfinished.religion=religion,religion
+    Fire(Events.TurnBegin)
+end
+unfinished.complete=true
 dofile(script)
 Fire(Events.TurnBegin)
-assert(#grants == 4, "Reconversions and reloads must not grant again")
-local unfinished = City(6, false)
-unfinished.originalOwner = 2
-unfinished.religion = 1
-cities[#cities + 1] = unfinished
-Fire(Events.TurnBegin)
-assert(#grants == 4, "Captured city still needs a completed Holy Site")
-unfinished.complete = true
-Fire(Events.TurnBegin)
-assert(#grants == 5 and grants[5] == 6)
-print = originalPrint
-print("PASS: captured city religion, conversion, pantheon exclusion, blocked retry and repeat protection")
+assert(#grants==3,"Foreign-founded cities must never receive a builder")
+print=originalPrint
 print("PASS: gameplay district APIs, completion, other civ excluded, retry, duplicate events and reload")

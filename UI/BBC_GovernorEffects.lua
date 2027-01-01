@@ -68,8 +68,8 @@ function M.describe(g,r,all)
     local function line(t) table.insert(info,t) end
     local function on(k) return g.active[k] or all end
     if r.kind=="minor" then
-        line("Влияние сейчас "..r.tokens.." • лидер соперников "..r.high.." • без Амани ≈ "..r.base)
-        line("С Амани ≈ "..r.after.." • экономия обычных отправок ≈ "..(r.without-r.need))
+        line("Влияние сейчас "..r.tokens.." • среди знакомых "..r.high.." • без Амани ≈ "..r.base)
+        line("С Амани ≈ "..r.after..(r.partial and " • неполные данные" or " • экономия обычных отправок ≈ "..(r.without-r.need)))
         if r.loss then line("Уход Амани может лишить нас сюзеренитета") end
         line(r.goods or "") line(r.bonus or "")
     elseif r.kind=="home" then

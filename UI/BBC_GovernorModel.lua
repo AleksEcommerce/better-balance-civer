@@ -109,6 +109,7 @@ local function basic(s,c,kind,manager)
 end
 local function minors(s,p,manager,full)
     local g=s.roles.AMBASSADOR
+    local anonymous=GameConfiguration.GetValue("GAMEMODE_ANONYMOUS")
     local minimum=tonumber(GlobalParameters.INFLUENCE_TOKENS_MINIMUM_FOR_SUZERAIN) or 3
     for _,minor in ipairs(PlayerManager.GetAliveMinors()) do
         local id=minor:GetID()
@@ -119,15 +120,19 @@ local function minors(s,p,manager,full)
             table.insert(s.minors,r)
             local high=0
             for _,other in ipairs(PlayerManager.GetAliveMajorIDs()) do
-                if other~=s.me then high=math.max(high,inf:GetTokensReceived(other)) end
+                if other~=s.me then
+                    if (not anonymous or anonymous==0) and p:GetDiplomacy():HasMet(other) then
+                        high=math.max(high,inf:GetTokensReceived(other))
+                    else r.partial=true end
+                end
             end
             r.high,r.tokens,r.mine=high,inf:GetTokensReceived(s.me),inf:GetSuzerain()==s.me
             local here=g and g.source==r.key and g.est
             r.base,r.after,r.need,r.without=M.amaniplan(r.tokens,high,minimum,here,g and g.active.AMBASSADOR_PUPPETEER,
                 M.amount("AMBASSADOR_MESSENGER"),M.amount("AMBASSADOR_PUPPETEER"))
-            r.loss=here and r.mine and r.without>0
-            r.gain=g and r.can[g.id] and not r.mine and r.need==0
-            r.deny=not r.mine and inf:GetSuzerain()>=0 and r.after==high
+            r.loss=here and r.mine and (r.partial or r.without>0)
+            r.gain=not r.partial and g and r.can[g.id] and not r.mine and r.need==0
+            r.deny=not r.partial and not r.mine and inf:GetSuzerain()>=0 and r.after==high
             if full then
                 local api=ExposedMembers.BBC_CityPanel
                 r.bonus=api and api.suzerain(id) or ""

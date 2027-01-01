@@ -1,0 +1,157 @@
+<GameData>
+  <!-- Use ASCII lookup keys in UI contexts. Lua may override these defaults at runtime. -->
+  <LocalizedText>
+    <Replace Tag="LOC_BBC_UI_ALL_PEOPLE" Language="ru_RU"><Text>Все великие люди</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ALL_PEOPLE" Language="en_US"><Text>All Great People</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DETAILED_CITY_STATE_OVERVIEW" Language="ru_RU"><Text>Расширенный обзор городов-государств</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DETAILED_CITY_STATE_OVERVIEW" Language="en_US"><Text>Detailed city-state overview</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CS_OVERVIEW" Language="ru_RU"><Text>Обзор ГГ</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CS_OVERVIEW" Language="en_US"><Text>CS overview</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CITY_STATES" Language="ru_RU"><Text>Города-государства</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CITY_STATES" Language="en_US"><Text>City-states</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH" Language="ru_RU"><Text>Поиск</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH" Language="en_US"><Text>Search</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CLEAR" Language="ru_RU"><Text>Сбросить</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CLEAR" Language="en_US"><Text>Clear</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_MATCHES_CHANGE_THE_FILTER_OR_CLEAR_TH" Language="ru_RU"><Text>Нет подходящих записей. Измените фильтр или сбросьте поиск.</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_MATCHES_CHANGE_THE_FILTER_OR_CLEAR_TH" Language="en_US"><Text>No matches. Change the filter or clear the search.</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PREVIOUS_PAGE" Language="ru_RU"><Text>‹</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PREVIOUS_PAGE" Language="en_US"><Text>‹</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NEXT_PAGE" Language="ru_RU"><Text>›</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NEXT_PAGE" Language="en_US"><Text>›</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_REFRESH" Language="ru_RU"><Text>Обновить</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_REFRESH" Language="en_US"><Text>Refresh</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_FAVORITES" Language="ru_RU"><Text>Избранное</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_FAVORITES" Language="en_US"><Text>Favorites</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ENVOYS" Language="ru_RU"><Text>Послы</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ENVOYS" Language="en_US"><Text>Envoys</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ESPIONAGE" Language="ru_RU"><Text>Шпионаж</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ESPIONAGE" Language="en_US"><Text>Espionage</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CULTURE" Language="ru_RU"><Text>Культура</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CULTURE" Language="en_US"><Text>Culture</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CLOSE" Language="ru_RU"><Text>Закрыть</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CLOSE" Language="en_US"><Text>Close</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GALLERY" Language="ru_RU"><Text>Галерея</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GALLERY" Language="en_US"><Text>Gallery</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_MUSEUMS" Language="ru_RU"><Text>Музеи</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_MUSEUMS" Language="en_US"><Text>Museums</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_OPTIMIZE" Language="ru_RU"><Text>Оптимизация</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_OPTIMIZE" Language="en_US"><Text>Optimize</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_YIELDS" Language="ru_RU"><Text>Доходы</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_YIELDS" Language="en_US"><Text>Yields</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TRADE" Language="ru_RU"><Text>Торговля</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TRADE" Language="en_US"><Text>Trade</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PLANNING" Language="ru_RU"><Text>Планирование</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PLANNING" Language="en_US"><Text>Planning</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SECURITY" Language="ru_RU"><Text>Безопасность</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SECURITY" Language="en_US"><Text>Security</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RESET" Language="ru_RU"><Text>Сброс</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RESET" Language="en_US"><Text>Reset</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_TITLE_ARTIST_ERA_CITY_OR_BUILD" Language="ru_RU"><Text>Поиск по названию, автору, эпохе, городу или зданию</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_TITLE_ARTIST_ERA_CITY_OR_BUILD" Language="en_US"><Text>Search by title, artist, era, city or building</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_BACK" Language="ru_RU"><Text>Назад</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_BACK" Language="en_US"><Text>Back</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NEXT" Language="ru_RU"><Text>Далее</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NEXT" Language="en_US"><Text>Next</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PROTECT" Language="ru_RU"><Text>Защитить</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PROTECT" Language="en_US"><Text>Protect</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GREAT_WORKS" Language="ru_RU"><Text>Экран шедевров</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GREAT_WORKS" Language="en_US"><Text>Great Works</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GREAT_PEOPLE" Language="ru_RU"><Text>Великие люди</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GREAT_PEOPLE" Language="en_US"><Text>Great People</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GOVERNORS" Language="ru_RU"><Text>Губернаторы</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GOVERNORS" Language="en_US"><Text>Governors</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RANKINGS" Language="ru_RU"><Text>Рейтинг</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RANKINGS" Language="en_US"><Text>Rankings</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CANCEL" Language="ru_RU"><Text>Отмена</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CANCEL" Language="en_US"><Text>Cancel</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CONFIRM_ONE_STEP" Language="ru_RU"><Text>Подтвердить один шаг</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CONFIRM_ONE_STEP" Language="en_US"><Text>Confirm one step</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_ENTRIES_AVAILABLE" Language="ru_RU"><Text>Нет доступных записей</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_ENTRIES_AVAILABLE" Language="en_US"><Text>No entries available</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_CITY" Language="ru_RU"><Text>К городу</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_CITY" Language="en_US"><Text>Go to city</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_STANDARD_PANEL" Language="ru_RU"><Text>Штатная панель</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_STANDARD_PANEL" Language="en_US"><Text>Standard panel</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PROMOTIONS" Language="ru_RU"><Text>Повышения</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PROMOTIONS" Language="en_US"><Text>Promotions</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_COMPARE" Language="ru_RU"><Text>Сравнить</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_COMPARE" Language="en_US"><Text>Compare</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_REASSIGN" Language="ru_RU"><Text>Переназначить</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_REASSIGN" Language="en_US"><Text>Reassign</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CONFIRM_ASSIGNMENT" Language="ru_RU"><Text>Подтвердить назначение</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CONFIRM_ASSIGNMENT" Language="en_US"><Text>Confirm assignment</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_LOGISTICS" Language="ru_RU"><Text>Логистика</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_LOGISTICS" Language="en_US"><Text>Logistics</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TRADE_ROUTES" Language="ru_RU"><Text>Торговые пути</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TRADE_ROUTES" Language="en_US"><Text>Trade routes</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ROUTES" Language="ru_RU"><Text>Маршруты</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ROUTES" Language="en_US"><Text>Routes</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DEPENDENCY" Language="ru_RU"><Text>Зависимость</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DEPENDENCY" Language="en_US"><Text>Dependency</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_CITY_PARTNER_OR_BONUS" Language="ru_RU"><Text>Поиск по городам, партнёрам и бонусам</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_CITY_PARTNER_OR_BONUS" Language="en_US"><Text>Search by city, partner or bonus</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_MATCHES" Language="ru_RU"><Text>Нет подходящих записей</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_MATCHES" Language="en_US"><Text>No matches</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SHOW_ON_MAP" Language="ru_RU"><Text>Показать на карте</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SHOW_ON_MAP" Language="en_US"><Text>Show on map</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DOMESTIC" Language="ru_RU"><Text>Внутри</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DOMESTIC" Language="en_US"><Text>Domestic</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ABROAD" Language="ru_RU"><Text>За рубеж</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ABROAD" Language="en_US"><Text>Abroad</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_INCOMING" Language="ru_RU"><Text>К нам</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_INCOMING" Language="en_US"><Text>Incoming</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TO_CS" Language="ru_RU"><Text>В ГГ</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_TO_CS" Language="en_US"><Text>To CS</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RISK" Language="ru_RU"><Text>Риск</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RISK" Language="en_US"><Text>Risk</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_MILITARY" Language="ru_RU"><Text>Военный обзор</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_MILITARY" Language="en_US"><Text>Military</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_UNITS" Language="ru_RU"><Text>Юниты</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_UNITS" Language="en_US"><Text>Units</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_QUICK_LIST" Language="ru_RU"><Text>Быстрый список</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_QUICK_LIST" Language="en_US"><Text>Quick list</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_NAME_OR_ABILITY" Language="ru_RU"><Text>Поиск по названию и способностям</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_NAME_OR_ABILITY" Language="en_US"><Text>Search by name or ability</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_BY_TYPE" Language="ru_RU"><Text>По типам</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_BY_TYPE" Language="en_US"><Text>By type</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NOW" Language="ru_RU"><Text>Сейчас</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NOW" Language="en_US"><Text>Now</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RACE" Language="ru_RU"><Text>Гонка</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RACE" Language="en_US"><Text>Race</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PLAN" Language="ru_RU"><Text>План</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PLAN" Language="en_US"><Text>Plan</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CITIES" Language="ru_RU"><Text>Города</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CITIES" Language="en_US"><Text>Cities</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_HISTORY" Language="ru_RU"><Text>История</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_HISTORY" Language="en_US"><Text>History</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PRIORITIES" Language="ru_RU"><Text>Приоритеты</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_PRIORITIES" Language="en_US"><Text>Priorities</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_NAME_OR_CITY" Language="ru_RU"><Text>Поиск по имени или названию города</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_SEARCH_BY_NAME_OR_CITY" Language="en_US"><Text>Search by name or city</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CIVILOPEDIA" Language="ru_RU"><Text>Цивилопедия</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_CIVILOPEDIA" Language="en_US"><Text>Civilopedia</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RECRUITMENT" Language="ru_RU"><Text>Найм и покупка</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_RECRUITMENT" Language="en_US"><Text>Recruitment</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_RACE" Language="ru_RU"><Text>К гонке</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_RACE" Language="en_US"><Text>Go to race</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_CITIES" Language="ru_RU"><Text>К городам</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_GO_TO_CITIES" Language="en_US"><Text>Go to cities</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_COUNTRY_TOTALS" Language="ru_RU"><Text>Итоги по странам</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_COUNTRY_TOTALS" Language="en_US"><Text>Country totals</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DIPLOMACY" Language="ru_RU"><Text>Дипломатия</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_DIPLOMACY" Language="en_US"><Text>Diplomacy</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ARMY" Language="ru_RU"><Text>Армия</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_ARMY" Language="en_US"><Text>Army</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_WORLD_RANKINGS" Language="ru_RU"><Text>Мировой рейтинг</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_WORLD_RANKINGS" Language="en_US"><Text>World rankings</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_VICTORIES" Language="ru_RU"><Text>Экран побед</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_VICTORIES" Language="en_US"><Text>Victories</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_A_TREND_REQUIRES_SEVERAL_TURNS_OF_OBSERV" Language="ru_RU"><Text>Для линии нужны наблюдения за несколько ходов</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_A_TREND_REQUIRES_SEVERAL_TURNS_OF_OBSERV" Language="en_US"><Text>A trend requires several turns of observations</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_DATA_CHECK_FILTERS_AND_SELECTED_CIVIL" Language="ru_RU"><Text>Нет доступных данных. Проверьте фильтр и выбор держав.</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_NO_DATA_CHECK_FILTERS_AND_SELECTED_CIVIL" Language="en_US"><Text>No data. Check filters and selected civilizations.</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_LEFT_CLICK_OR_RIGHT_CLICK_THE_DESTINATIO" Language="ru_RU"><Text>Выберите конечную клетку левой или правой кнопкой мыши.</Text></Replace>
+    <Replace Tag="LOC_BBC_UI_LEFT_CLICK_OR_RIGHT_CLICK_THE_DESTINATIO" Language="en_US"><Text>Left-click or right-click the destination tile.</Text></Replace>
+  </LocalizedText>
+</GameData>

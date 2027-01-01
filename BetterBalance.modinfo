@@ -9,6 +9,16 @@
   </Properties>
 
   <ActionCriteria>
+    <!-- Keep Great Works Viewer in charge until it is disabled. -->
+    <Criteria id="BBC_CultureGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">bcdbbbea-984f-474c-b921-6ea0be143600</ModInUse>
+    </Criteria>
+    <!-- Keep Real Great People in charge until it is disabled. -->
+    <Criteria id="BBC_PeopleGS">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse inverse="1">6a18ae19-df93-4322-a3d5-33c5a5087b36</ModInUse>
+    </Criteria>
     <!-- Keep Real Governor Inspector in charge until it is disabled. -->
     <Criteria id="BBC_GovernorsGS">
       <GameCoreInUse>Expansion2</GameCoreInUse>
@@ -18,14 +28,6 @@
     <Criteria id="BBC_WorldGS">
       <GameCoreInUse>Expansion2</GameCoreInUse>
       <ModInUse inverse="1">74D4FDCC-14FE-5F52-7676-03B229E7845D</ModInUse>
-    </Criteria>
-    <!-- Global Relations Panel retains its own launch button until disabled. -->
-    <Criteria id="BBC_RelationsKeys">
-      <ModInUse inverse="1">d3375ed7-abb2-4480-be4c-33e61161b6d3</ModInUse>
-    </Criteria>
-    <Criteria id="BBC_RelationsGS">
-      <GameCoreInUse>Expansion2</GameCoreInUse>
-      <ModInUse inverse="1">d3375ed7-abb2-4480-be4c-33e61161b6d3</ModInUse>
     </Criteria>
     <!-- Keep the external trade route lens until its owner is disabled. -->
     <Criteria id="BBC_LogisticsGS">
@@ -61,17 +63,10 @@
       <GameCoreInUse>Expansion2</GameCoreInUse>
       <ModInUse inverse="1">bb513aed-e274-4bfc-8041-520e6b672f5e</ModInUse>
     </Criteria>
-    <!-- One diplomacy wrapper supports either external Quick Deals or BBC. -->
-    <Criteria id="BBC_TradeKeys">
-      <ModInUse inverse="1">5aceed03-8639-4a81-8cbf-03f54d543502</ModInUse>
-    </Criteria>
-    <Criteria id="BBC_TradeGS">
-      <GameCoreInUse>Expansion2</GameCoreInUse>
-      <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
-      <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
-      <ModInUse inverse="1">5aceed03-8639-4a81-8cbf-03f54d543502</ModInUse>
-    </Criteria>
     <Criteria id="BBC_DiplomacyGS">
+      <!-- Let Quick Deals own DiplomacyActionView and its session callbacks. -->
+      <ModInUse inverse="1">5aceed03-8639-4a81-8cbf-03f54d543502</ModInUse>
+      <ModInUse inverse="1">679a73f1-172b-427e-9290-24d754258926</ModInUse>
       <GameCoreInUse>Expansion2</GameCoreInUse>
       <ModInUse>619ac86e-d99d-4bf3-b8f0-8c5b8c402176</ModInUse>
       <ModInUse>1d44b5e7-753e-405b-af24-5ee634ec8a01</ModInUse>
@@ -123,12 +118,6 @@
   </ActionCriteria>
 
   <FrontEndActions>
-    <UpdateDatabase id="BBC_RelationsHotkey" criteria="BBC_RelationsKeys">
-      <File>relations_config.xml</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="BBC_TradeHotkey" criteria="BBC_TradeKeys">
-      <File>trade_config.xml</File>
-    </UpdateDatabase>
     <UpdateText id="BBC_WorldBalanceTextFrontEnd"><Properties><LoadOrder>110000</LoadOrder></Properties><File>world_balance.xml</File></UpdateText>
     <UpdateDatabase id="BBC_ThreeMapConfig">
       <Properties><LoadOrder>100900</LoadOrder></Properties>
@@ -267,6 +256,241 @@
   </FrontEndActions>
 
   <InGameActions>
+    <UpdateText id="BBC_UICaptions">
+      <Properties><LoadOrder>110000</LoadOrder></Properties>
+      <File>UI/BBC_Captions.xml</File>
+    </UpdateText>
+    <ImportFiles id="BBC_CultureFiles" criteria="BBC_CultureGS">
+      <Properties><LoadOrder>120160</LoadOrder></Properties>
+      <File>UI/BBC_CultureModel.lua</File>
+      <File>UI/BBC_Culture.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_CultureDashboard" criteria="BBC_CultureGS">
+      <Properties><Context>InGame</Context><LoadOrder>120161</LoadOrder></Properties>
+      <File>UI/BBC_Culture.xml</File>
+    </AddUserInterfaces>
+    <!-- Real Great People art by Infixo and contributors. RGP takes precedence when enabled. -->
+    <ImportFiles id="BBC_PortraitTextures" criteria="BBC_PeopleGS">
+      <Properties><LoadOrder>120148</LoadOrder></Properties>
+      <File>Assets/GreatPeople/RGP_ABDUS_SALAM.dds</File>
+      <File>Assets/GreatPeople/RGP_ABU_AL_QASIM_AL_ZAHRAWI.dds</File>
+      <File>Assets/GreatPeople/RGP_ADAM_SMITH.dds</File>
+      <File>Assets/GreatPeople/RGP_ADA_LOVELACE.dds</File>
+      <File>Assets/GreatPeople/RGP_ADI_SHANKARA.dds</File>
+      <File>Assets/GreatPeople/RGP_AETHELFLAED.dds</File>
+      <File>Assets/GreatPeople/RGP_AHMAD_SHAH_MASSOUD.dds</File>
+      <File>Assets/GreatPeople/RGP_ALAN_TURING.dds</File>
+      <File>Assets/GreatPeople/RGP_ALBERT_EINSTEIN.dds</File>
+      <File>Assets/GreatPeople/RGP_ALEXANDER_PUSHKIN.dds</File>
+      <File>Assets/GreatPeople/RGP_ALFRED_NOBEL.dds</File>
+      <File>Assets/GreatPeople/RGP_ALVAR_AALTO.dds</File>
+      <File>Assets/GreatPeople/RGP_AMRITA_SHER_GIL.dds</File>
+      <File>Assets/GreatPeople/RGP_ANA_NZINGA.dds</File>
+      <File>Assets/GreatPeople/RGP_ANDREY_RUBLEV.dds</File>
+      <File>Assets/GreatPeople/RGP_ANGELICA_KAUFFMAN.dds</File>
+      <File>Assets/GreatPeople/RGP_ANTONIN_DVORAK.dds</File>
+      <File>Assets/GreatPeople/RGP_ANTONIO_CARLOS_GOMEZ.dds</File>
+      <File>Assets/GreatPeople/RGP_ANTONIO_VIVALDI.dds</File>
+      <File>Assets/GreatPeople/RGP_ARTEMISIA.dds</File>
+      <File>Assets/GreatPeople/RGP_ARYABHATA.dds</File>
+      <File>Assets/GreatPeople/RGP_BEATRIX_POTTER.dds</File>
+      <File>Assets/GreatPeople/RGP_BHASA.dds</File>
+      <File>Assets/GreatPeople/RGP_BI_SHENG.dds</File>
+      <File>Assets/GreatPeople/RGP_BODHIDHARMA.dds</File>
+      <File>Assets/GreatPeople/RGP_BORIS_ORLOVSKY.dds</File>
+      <File>Assets/GreatPeople/RGP_BOUDICA.dds</File>
+      <File>Assets/GreatPeople/RGP_CARL_SAGAN.dds</File>
+      <File>Assets/GreatPeople/RGP_CHARLES_CORREA.dds</File>
+      <File>Assets/GreatPeople/RGP_CHARLES_DARWIN.dds</File>
+      <File>Assets/GreatPeople/RGP_CHESTER_NIMITZ.dds</File>
+      <File>Assets/GreatPeople/RGP_CHING_SHIH.dds</File>
+      <File>Assets/GreatPeople/RGP_CLANCY_FERNANDO.dds</File>
+      <File>Assets/GreatPeople/RGP_CLARA_SCHUMANN.dds</File>
+      <File>Assets/GreatPeople/RGP_CLAUDE_MONET.dds</File>
+      <File>Assets/GreatPeople/RGP_COLAEUS.dds</File>
+      <File>Assets/GreatPeople/RGP_CONFUCIUS.dds</File>
+      <File>Assets/GreatPeople/RGP_DANDARA.dds</File>
+      <File>Assets/GreatPeople/RGP_DIMITRIE_CANTEMIR.dds</File>
+      <File>Assets/GreatPeople/RGP_DMITRI_MENDELEEV.dds</File>
+      <File>Assets/GreatPeople/RGP_DONATELLO.dds</File>
+      <File>Assets/GreatPeople/RGP_DOUGLAS_MACARTHUR.dds</File>
+      <File>Assets/GreatPeople/RGP_DWIGHT_EISENHOWER.dds</File>
+      <File>Assets/GreatPeople/RGP_EDGAR_ALLEN_POE.dds</File>
+      <File>Assets/GreatPeople/RGP_EDMONIA_LEWIS.dds</File>
+      <File>Assets/GreatPeople/RGP_EL_CID.dds</File>
+      <File>Assets/GreatPeople/RGP_EL_GRECO.dds</File>
+      <File>Assets/GreatPeople/RGP_EMILIE_DU_CHATELET.dds</File>
+      <File>Assets/GreatPeople/RGP_EMILY_DICKINSON.dds</File>
+      <File>Assets/GreatPeople/RGP_ERWIN_SCHRODINGER.dds</File>
+      <File>Assets/GreatPeople/RGP_ESTEE_LAUDER.dds</File>
+      <File>Assets/GreatPeople/RGP_EUCLID.dds</File>
+      <File>Assets/GreatPeople/RGP_FERDINAND_MAGELLAN.dds</File>
+      <File>Assets/GreatPeople/RGP_FILIPPO_BRUNELLESCHI.dds</File>
+      <File>Assets/GreatPeople/RGP_FRANCIS_DRAKE.dds</File>
+      <File>Assets/GreatPeople/RGP_FRANCIS_OF_ASSISI.dds</File>
+      <File>Assets/GreatPeople/RGP_FRANZ_LISZT.dds</File>
+      <File>Assets/GreatPeople/RGP_FRANZ_VON_HIPPER.dds</File>
+      <File>Assets/GreatPeople/RGP_FREDERIC_CHOPIN.dds</File>
+      <File>Assets/GreatPeople/RGP_F_SCOTT_FITZGERALD.dds</File>
+      <File>Assets/GreatPeople/RGP_GABRIELA_MISTRAL.dds</File>
+      <File>Assets/GreatPeople/RGP_GAIUS_DUILIUS.dds</File>
+      <File>Assets/GreatPeople/RGP_GALILEO_GALILEI.dds</File>
+      <File>Assets/GreatPeople/RGP_GAUHAR_JAAN.dds</File>
+      <File>Assets/GreatPeople/RGP_GENGHIS_KHAN.dds</File>
+      <File>Assets/GreatPeople/RGP_GEOFFREY_CHAUCER.dds</File>
+      <File>Assets/GreatPeople/RGP_GEORGY_ZHUKOV.dds</File>
+      <File>Assets/GreatPeople/RGP_GIOVANNI_DE_MEDICI.dds</File>
+      <File>Assets/GreatPeople/RGP_GRACE_HOPPER.dds</File>
+      <File>Assets/GreatPeople/RGP_GUSTAVE_EIFFEL.dds</File>
+      <File>Assets/GreatPeople/RGP_GUSTAVUS_ADOLPHUS.dds</File>
+      <File>Assets/GreatPeople/RGP_GUSTAV_KLIMT.dds</File>
+      <File>Assets/GreatPeople/RGP_HAJI_HUUD.dds</File>
+      <File>Assets/GreatPeople/RGP_HANNIBAL_BARCA.dds</File>
+      <File>Assets/GreatPeople/RGP_HANNO_THE_NAVIGATOR.dds</File>
+      <File>Assets/GreatPeople/RGP_HASEGAWA_TOHAKU.dds</File>
+      <File>Assets/GreatPeople/RGP_HELENA_RUBINSTEIN.dds</File>
+      <File>Assets/GreatPeople/RGP_HG_WELLS.dds</File>
+      <File>Assets/GreatPeople/RGP_HIERONYMUS_BOSCH.dds</File>
+      <File>Assets/GreatPeople/RGP_HILDEGARD_OF_BINGEN.dds</File>
+      <File>Assets/GreatPeople/RGP_HIMERIOS.dds</File>
+      <File>Assets/GreatPeople/RGP_HOMER.dds</File>
+      <File>Assets/GreatPeople/RGP_HORATIO_NELSON.dds</File>
+      <File>Assets/GreatPeople/RGP_HYPATIA.dds</File>
+      <File>Assets/GreatPeople/RGP_IBN_FADLAN.dds</File>
+      <File>Assets/GreatPeople/RGP_IBN_KHALDUN.dds</File>
+      <File>Assets/GreatPeople/RGP_IMHOTEP.dds</File>
+      <File>Assets/GreatPeople/RGP_IRENAEUS.dds</File>
+      <File>Assets/GreatPeople/RGP_IRENE_OF_ATHENS.dds</File>
+      <File>Assets/GreatPeople/RGP_ISAAC_NEWTON.dds</File>
+      <File>Assets/GreatPeople/RGP_ISIDORE_OF_MILETUS.dds</File>
+      <File>Assets/GreatPeople/RGP_JAKOB_FUGGER.dds</File>
+      <File>Assets/GreatPeople/RGP_JAMES_JOYCE.dds</File>
+      <File>Assets/GreatPeople/RGP_JAMES_OF_ST_GEORGE.dds</File>
+      <File>Assets/GreatPeople/RGP_JAMES_WATT.dds</File>
+      <File>Assets/GreatPeople/RGP_JAMES_YOUNG.dds</File>
+      <File>Assets/GreatPeople/RGP_JAMSETJI_TATA.dds</File>
+      <File>Assets/GreatPeople/RGP_JANAKI_AMMAL.dds</File>
+      <File>Assets/GreatPeople/RGP_JANE_AUSTEN.dds</File>
+      <File>Assets/GreatPeople/RGP_JANE_DREW.dds</File>
+      <File>Assets/GreatPeople/RGP_JANG_SEUNG_EOP.dds</File>
+      <File>Assets/GreatPeople/RGP_JOAN_OF_ARC.dds</File>
+      <File>Assets/GreatPeople/RGP_JOAQUIM_MARQUES_LISBOA.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHANN_SEBASTIAN_BACH.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHANN_WOLFGANG_VON_GOETHE.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_A_ROEBLING.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_JACOB_ASTOR.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_MONASH.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_ROCKEFELLER.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_SPILSBURY.dds</File>
+      <File>Assets/GreatPeople/RGP_JOHN_THE_BAPTIST.dds</File>
+      <File>Assets/GreatPeople/RGP_JOSEPH_PAXTON.dds</File>
+      <File>Assets/GreatPeople/RGP_JUVENTINO_ROSAS.dds</File>
+      <File>Assets/GreatPeople/RGP_KAMAL_UD_DIN_BEHZAD.dds</File>
+      <File>Assets/GreatPeople/RGP_KAREL_CAPEK.dds</File>
+      <File>Assets/GreatPeople/RGP_KATSUSHIKA_HOKUSAI.dds</File>
+      <File>Assets/GreatPeople/RGP_KENZO_TANGE.dds</File>
+      <File>Assets/GreatPeople/RGP_LAOZI.dds</File>
+      <File>Assets/GreatPeople/RGP_LASKARINA_BOUBOULINA.dds</File>
+      <File>Assets/GreatPeople/RGP_LEIF_ERIKSON.dds</File>
+      <File>Assets/GreatPeople/RGP_LEONARDO_DA_VINCI.dds</File>
+      <File>Assets/GreatPeople/RGP_LEO_TOLSTOY.dds</File>
+      <File>Assets/GreatPeople/RGP_LEVI_STRAUSS.dds</File>
+      <File>Assets/GreatPeople/RGP_LILIUOKALANI.dds</File>
+      <File>Assets/GreatPeople/RGP_LIU_TIANHUA.dds</File>
+      <File>Assets/GreatPeople/RGP_LI_BAI.dds</File>
+      <File>Assets/GreatPeople/RGP_LUDWIG_VAN_BEETHOVEN.dds</File>
+      <File>Assets/GreatPeople/RGP_MADHVA_ACHARYA.dds</File>
+      <File>Assets/GreatPeople/RGP_MARCO_POLO.dds</File>
+      <File>Assets/GreatPeople/RGP_MARCUS_LICINIUS_CRASSUS.dds</File>
+      <File>Assets/GreatPeople/RGP_MARGARET_CAVENDISH.dds</File>
+      <File>Assets/GreatPeople/RGP_MARGARET_MEAD.dds</File>
+      <File>Assets/GreatPeople/RGP_MARIE_ANNE_COLLOT.dds</File>
+      <File>Assets/GreatPeople/RGP_MARIE_CATHERINE_D_AULNOY.dds</File>
+      <File>Assets/GreatPeople/RGP_MARINA_RASKOVA.dds</File>
+      <File>Assets/GreatPeople/RGP_MARK_TWAIN.dds</File>
+      <File>Assets/GreatPeople/RGP_MARTIN_LUTHER.dds</File>
+      <File>Assets/GreatPeople/RGP_MARY_CASSATT.dds</File>
+      <File>Assets/GreatPeople/RGP_MARY_KATHERINE_GODDARD.dds</File>
+      <File>Assets/GreatPeople/RGP_MARY_LEAKEY.dds</File>
+      <File>Assets/GreatPeople/RGP_MARY_SHELLEY.dds</File>
+      <File>Assets/GreatPeople/RGP_MASARU_IBUKA.dds</File>
+      <File>Assets/GreatPeople/RGP_MATTHEW_PERRY.dds</File>
+      <File>Assets/GreatPeople/RGP_MELITTA_BENTZ.dds</File>
+      <File>Assets/GreatPeople/RGP_MICHELANGELO.dds</File>
+      <File>Assets/GreatPeople/RGP_MIGUEL_DE_CERVANTES.dds</File>
+      <File>Assets/GreatPeople/RGP_MIMAR_SINAN.dds</File>
+      <File>Assets/GreatPeople/RGP_MURASAKI_SHIKIBU.dds</File>
+      <File>Assets/GreatPeople/RGP_MYKOLA_LEONTOVYCH.dds</File>
+      <File>Assets/GreatPeople/RGP_NAPOLEON_BONAPARTE.dds</File>
+      <File>Assets/GreatPeople/RGP_NICCOLO_MACHIAVELLI.dds</File>
+      <File>Assets/GreatPeople/RGP_NIKOLA_TESLA.dds</File>
+      <File>Assets/GreatPeople/RGP_OMAR_KHAYYAM.dds</File>
+      <File>Assets/GreatPeople/RGP_OVID.dds</File>
+      <File>Assets/GreatPeople/RGP_O_NO_YASUMARO.dds</File>
+      <File>Assets/GreatPeople/RGP_PETER_ILYICH_TCHAIKOVSKY.dds</File>
+      <File>Assets/GreatPeople/RGP_PIERO_DE_BARDI.dds</File>
+      <File>Assets/GreatPeople/RGP_QIU_YING.dds</File>
+      <File>Assets/GreatPeople/RGP_QU_YUAN.dds</File>
+      <File>Assets/GreatPeople/RGP_RABINDRANATH_TAGORE.dds</File>
+      <File>Assets/GreatPeople/RGP_RAJA_TODAR_MAL.dds</File>
+      <File>Assets/GreatPeople/RGP_RAJENDRA_CHOLA.dds</File>
+      <File>Assets/GreatPeople/RGP_RANI_LAKSHMIBAI.dds</File>
+      <File>Assets/GreatPeople/RGP_REMBRANDT_VAN_RIJN.dds</File>
+      <File>Assets/GreatPeople/RGP_ROBERT_GODDARD.dds</File>
+      <File>Assets/GreatPeople/RGP_RUMI.dds</File>
+      <File>Assets/GreatPeople/RGP_SAMORI_TURE.dds</File>
+      <File>Assets/GreatPeople/RGP_SANTA_CRUZ.dds</File>
+      <File>Assets/GreatPeople/RGP_SARAH_BREEDLOVE.dds</File>
+      <File>Assets/GreatPeople/RGP_SCOTT_JOPLIN.dds</File>
+      <File>Assets/GreatPeople/RGP_SERGEI_KOROLEV.dds</File>
+      <File>Assets/GreatPeople/RGP_SERGEY_GORSHKOV.dds</File>
+      <File>Assets/GreatPeople/RGP_SHAH_JAHAN.dds</File>
+      <File>Assets/GreatPeople/RGP_SIDDHARTHA_GAUTAMA.dds</File>
+      <File>Assets/GreatPeople/RGP_SIMON_BOLIVAR.dds</File>
+      <File>Assets/GreatPeople/RGP_SIMON_PETER.dds</File>
+      <File>Assets/GreatPeople/RGP_SOFONISBA_ANGUISSOLA.dds</File>
+      <File>Assets/GreatPeople/RGP_SONGTSAN_GAMPO.dds</File>
+      <File>Assets/GreatPeople/RGP_STAMFORD_RAFFLES.dds</File>
+      <File>Assets/GreatPeople/RGP_STEPHANIE_KWOLEK.dds</File>
+      <File>Assets/GreatPeople/RGP_SUDIRMAN.dds</File>
+      <File>Assets/GreatPeople/RGP_SUN_TZU.dds</File>
+      <File>Assets/GreatPeople/RGP_THEMISTOCLES.dds</File>
+      <File>Assets/GreatPeople/RGP_THOMAS_AQUINAS.dds</File>
+      <File>Assets/GreatPeople/RGP_TIMUR.dds</File>
+      <File>Assets/GreatPeople/RGP_TITIAN.dds</File>
+      <File>Assets/GreatPeople/RGP_TOGO_HEIHACHIRO.dds</File>
+      <File>Assets/GreatPeople/RGP_TRUNG_TRAC.dds</File>
+      <File>Assets/GreatPeople/RGP_TUPAC_AMARU.dds</File>
+      <File>Assets/GreatPeople/RGP_VALMIKI.dds</File>
+      <File>Assets/GreatPeople/RGP_VIJAYA_WIMALARATNE.dds</File>
+      <File>Assets/GreatPeople/RGP_VINCENT_VAN_GOGH.dds</File>
+      <File>Assets/GreatPeople/RGP_WASSILY_KANDINSKY.dds</File>
+      <File>Assets/GreatPeople/RGP_WERNHER_VON_BRAUN.dds</File>
+      <File>Assets/GreatPeople/RGP_WILLIAM_SHAKESPEARE.dds</File>
+      <File>Assets/GreatPeople/RGP_WOLFGANG_AMADEUS_MOZART.dds</File>
+      <File>Assets/GreatPeople/RGP_YATSUHASHI_KENGYO.dds</File>
+      <File>Assets/GreatPeople/RGP_YI_SUN_SIN.dds</File>
+      <File>Assets/GreatPeople/RGP_ZHANG_HENG.dds</File>
+      <File>Assets/GreatPeople/RGP_ZHANG_QIAN.dds</File>
+      <File>Assets/GreatPeople/RGP_ZHENG_HE.dds</File>
+      <File>Assets/GreatPeople/RGP_ZHOU_DAGUAN.dds</File>
+      <File>Assets/GreatPeople/RGP_ZOROASTER.dds</File>
+    </ImportFiles>
+    <UpdateIcons id="BBC_PortraitIcons" criteria="BBC_PeopleGS">
+      <Properties><LoadOrder>120149</LoadOrder></Properties>
+      <File>Assets/GreatPeople/RealGreatPeople_Icons.xml</File>
+    </UpdateIcons>
+    <ImportFiles id="BBC_PeopleFiles" criteria="BBC_PeopleGS">
+      <Properties><LoadOrder>120150</LoadOrder></Properties>
+      <File>UI/BBC_PeopleModel.lua</File>
+      <File>UI/BBC_PeopleTabs.lua</File>
+      <File>UI/GreatPeoplePopup_BBC.lua</File>
+      <File>UI/BBC_People.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="BBC_PeopleDashboard" criteria="BBC_PeopleGS">
+      <Properties><Context>InGame</Context><LoadOrder>120151</LoadOrder></Properties>
+      <File>UI/BBC_People.xml</File>
+    </AddUserInterfaces>
     <ImportFiles id="BBC_GovernorsFiles" criteria="BBC_GovernorsGS">
       <Properties><LoadOrder>120140</LoadOrder></Properties>
       <File>UI/BBC_GovernorModel.lua</File>
@@ -294,16 +518,6 @@
       <Properties><Context>InGame</Context><LoadOrder>120132</LoadOrder></Properties>
       <File>UI/BBC_World.xml</File>
     </AddUserInterfaces>
-    <ImportFiles id="BBC_RelationsFiles" criteria="BBC_RelationsGS">
-      <Properties><LoadOrder>120120</LoadOrder></Properties>
-      <File>UI/BBC_RelationsModel.lua</File>
-      <File>UI/BBC_Relations.lua</File>
-    </ImportFiles>
-    <AddUserInterfaces id="BBC_RelationsDashboard" criteria="BBC_RelationsGS">
-      <Properties><Context>InGame</Context><LoadOrder>120121</LoadOrder></Properties>
-      <File>UI/BBC_Relations.xml</File>
-    </AddUserInterfaces>
-    <!-- Both 2.10 and 2.11 read local route totals independently of lens ownership. -->
     <ImportFiles id="BBC_RouteModelFiles">
       <Properties><LoadOrder>120109</LoadOrder></Properties>
       <File>UI/BBC_LogisticsModel.lua</File>
@@ -385,14 +599,6 @@
       <Properties><LoadOrder>120060</LoadOrder></Properties>
       <File>trade_gossip.sql</File>
     </UpdateDatabase>
-    <ImportFiles id="BBC_TradeScripts" criteria="BBC_TradeGS">
-      <File>UI/BBC_TradeEngine.lua</File>
-      <File>UI/BBC_Trade.lua</File>
-    </ImportFiles>
-    <AddUserInterfaces id="BBC_TradeWindow" criteria="BBC_TradeGS">
-      <Properties><Context>InGame</Context><LoadOrder>120050</LoadOrder></Properties>
-      <File>UI/BBC_Trade.xml</File>
-    </AddUserInterfaces>
     <UpdateDatabase id="BBC_AidData" criteria="BBC_AidGS">
       <Properties><LoadOrder>120040</LoadOrder></Properties>
       <File>military_aid.sql</File>
@@ -972,6 +1178,219 @@
 </InGameActions>
 
   <Files>
+    <File>UI/BBC_Captions.xml</File>
+    <File>UI/BBC_CultureModel.lua</File>
+    <File>UI/BBC_Culture.lua</File>
+    <File>UI/BBC_Culture.xml</File>
+    <File>Assets/GreatPeople/RGP_ABDUS_SALAM.dds</File>
+    <File>Assets/GreatPeople/RGP_ABU_AL_QASIM_AL_ZAHRAWI.dds</File>
+    <File>Assets/GreatPeople/RGP_ADAM_SMITH.dds</File>
+    <File>Assets/GreatPeople/RGP_ADA_LOVELACE.dds</File>
+    <File>Assets/GreatPeople/RGP_ADI_SHANKARA.dds</File>
+    <File>Assets/GreatPeople/RGP_AETHELFLAED.dds</File>
+    <File>Assets/GreatPeople/RGP_AHMAD_SHAH_MASSOUD.dds</File>
+    <File>Assets/GreatPeople/RGP_ALAN_TURING.dds</File>
+    <File>Assets/GreatPeople/RGP_ALBERT_EINSTEIN.dds</File>
+    <File>Assets/GreatPeople/RGP_ALEXANDER_PUSHKIN.dds</File>
+    <File>Assets/GreatPeople/RGP_ALFRED_NOBEL.dds</File>
+    <File>Assets/GreatPeople/RGP_ALVAR_AALTO.dds</File>
+    <File>Assets/GreatPeople/RGP_AMRITA_SHER_GIL.dds</File>
+    <File>Assets/GreatPeople/RGP_ANA_NZINGA.dds</File>
+    <File>Assets/GreatPeople/RGP_ANDREY_RUBLEV.dds</File>
+    <File>Assets/GreatPeople/RGP_ANGELICA_KAUFFMAN.dds</File>
+    <File>Assets/GreatPeople/RGP_ANTONIN_DVORAK.dds</File>
+    <File>Assets/GreatPeople/RGP_ANTONIO_CARLOS_GOMEZ.dds</File>
+    <File>Assets/GreatPeople/RGP_ANTONIO_VIVALDI.dds</File>
+    <File>Assets/GreatPeople/RGP_ARTEMISIA.dds</File>
+    <File>Assets/GreatPeople/RGP_ARYABHATA.dds</File>
+    <File>Assets/GreatPeople/RGP_BEATRIX_POTTER.dds</File>
+    <File>Assets/GreatPeople/RGP_BHASA.dds</File>
+    <File>Assets/GreatPeople/RGP_BI_SHENG.dds</File>
+    <File>Assets/GreatPeople/RGP_BODHIDHARMA.dds</File>
+    <File>Assets/GreatPeople/RGP_BORIS_ORLOVSKY.dds</File>
+    <File>Assets/GreatPeople/RGP_BOUDICA.dds</File>
+    <File>Assets/GreatPeople/RGP_CARL_SAGAN.dds</File>
+    <File>Assets/GreatPeople/RGP_CHARLES_CORREA.dds</File>
+    <File>Assets/GreatPeople/RGP_CHARLES_DARWIN.dds</File>
+    <File>Assets/GreatPeople/RGP_CHESTER_NIMITZ.dds</File>
+    <File>Assets/GreatPeople/RGP_CHING_SHIH.dds</File>
+    <File>Assets/GreatPeople/RGP_CLANCY_FERNANDO.dds</File>
+    <File>Assets/GreatPeople/RGP_CLARA_SCHUMANN.dds</File>
+    <File>Assets/GreatPeople/RGP_CLAUDE_MONET.dds</File>
+    <File>Assets/GreatPeople/RGP_COLAEUS.dds</File>
+    <File>Assets/GreatPeople/RGP_CONFUCIUS.dds</File>
+    <File>Assets/GreatPeople/RGP_DANDARA.dds</File>
+    <File>Assets/GreatPeople/RGP_DIMITRIE_CANTEMIR.dds</File>
+    <File>Assets/GreatPeople/RGP_DMITRI_MENDELEEV.dds</File>
+    <File>Assets/GreatPeople/RGP_DONATELLO.dds</File>
+    <File>Assets/GreatPeople/RGP_DOUGLAS_MACARTHUR.dds</File>
+    <File>Assets/GreatPeople/RGP_DWIGHT_EISENHOWER.dds</File>
+    <File>Assets/GreatPeople/RGP_EDGAR_ALLEN_POE.dds</File>
+    <File>Assets/GreatPeople/RGP_EDMONIA_LEWIS.dds</File>
+    <File>Assets/GreatPeople/RGP_EL_CID.dds</File>
+    <File>Assets/GreatPeople/RGP_EL_GRECO.dds</File>
+    <File>Assets/GreatPeople/RGP_EMILIE_DU_CHATELET.dds</File>
+    <File>Assets/GreatPeople/RGP_EMILY_DICKINSON.dds</File>
+    <File>Assets/GreatPeople/RGP_ERWIN_SCHRODINGER.dds</File>
+    <File>Assets/GreatPeople/RGP_ESTEE_LAUDER.dds</File>
+    <File>Assets/GreatPeople/RGP_EUCLID.dds</File>
+    <File>Assets/GreatPeople/RGP_FERDINAND_MAGELLAN.dds</File>
+    <File>Assets/GreatPeople/RGP_FILIPPO_BRUNELLESCHI.dds</File>
+    <File>Assets/GreatPeople/RGP_FRANCIS_DRAKE.dds</File>
+    <File>Assets/GreatPeople/RGP_FRANCIS_OF_ASSISI.dds</File>
+    <File>Assets/GreatPeople/RGP_FRANZ_LISZT.dds</File>
+    <File>Assets/GreatPeople/RGP_FRANZ_VON_HIPPER.dds</File>
+    <File>Assets/GreatPeople/RGP_FREDERIC_CHOPIN.dds</File>
+    <File>Assets/GreatPeople/RGP_F_SCOTT_FITZGERALD.dds</File>
+    <File>Assets/GreatPeople/RGP_GABRIELA_MISTRAL.dds</File>
+    <File>Assets/GreatPeople/RGP_GAIUS_DUILIUS.dds</File>
+    <File>Assets/GreatPeople/RGP_GALILEO_GALILEI.dds</File>
+    <File>Assets/GreatPeople/RGP_GAUHAR_JAAN.dds</File>
+    <File>Assets/GreatPeople/RGP_GENGHIS_KHAN.dds</File>
+    <File>Assets/GreatPeople/RGP_GEOFFREY_CHAUCER.dds</File>
+    <File>Assets/GreatPeople/RGP_GEORGY_ZHUKOV.dds</File>
+    <File>Assets/GreatPeople/RGP_GIOVANNI_DE_MEDICI.dds</File>
+    <File>Assets/GreatPeople/RGP_GRACE_HOPPER.dds</File>
+    <File>Assets/GreatPeople/RGP_GUSTAVE_EIFFEL.dds</File>
+    <File>Assets/GreatPeople/RGP_GUSTAVUS_ADOLPHUS.dds</File>
+    <File>Assets/GreatPeople/RGP_GUSTAV_KLIMT.dds</File>
+    <File>Assets/GreatPeople/RGP_HAJI_HUUD.dds</File>
+    <File>Assets/GreatPeople/RGP_HANNIBAL_BARCA.dds</File>
+    <File>Assets/GreatPeople/RGP_HANNO_THE_NAVIGATOR.dds</File>
+    <File>Assets/GreatPeople/RGP_HASEGAWA_TOHAKU.dds</File>
+    <File>Assets/GreatPeople/RGP_HELENA_RUBINSTEIN.dds</File>
+    <File>Assets/GreatPeople/RGP_HG_WELLS.dds</File>
+    <File>Assets/GreatPeople/RGP_HIERONYMUS_BOSCH.dds</File>
+    <File>Assets/GreatPeople/RGP_HILDEGARD_OF_BINGEN.dds</File>
+    <File>Assets/GreatPeople/RGP_HIMERIOS.dds</File>
+    <File>Assets/GreatPeople/RGP_HOMER.dds</File>
+    <File>Assets/GreatPeople/RGP_HORATIO_NELSON.dds</File>
+    <File>Assets/GreatPeople/RGP_HYPATIA.dds</File>
+    <File>Assets/GreatPeople/RGP_IBN_FADLAN.dds</File>
+    <File>Assets/GreatPeople/RGP_IBN_KHALDUN.dds</File>
+    <File>Assets/GreatPeople/RGP_IMHOTEP.dds</File>
+    <File>Assets/GreatPeople/RGP_IRENAEUS.dds</File>
+    <File>Assets/GreatPeople/RGP_IRENE_OF_ATHENS.dds</File>
+    <File>Assets/GreatPeople/RGP_ISAAC_NEWTON.dds</File>
+    <File>Assets/GreatPeople/RGP_ISIDORE_OF_MILETUS.dds</File>
+    <File>Assets/GreatPeople/RGP_JAKOB_FUGGER.dds</File>
+    <File>Assets/GreatPeople/RGP_JAMES_JOYCE.dds</File>
+    <File>Assets/GreatPeople/RGP_JAMES_OF_ST_GEORGE.dds</File>
+    <File>Assets/GreatPeople/RGP_JAMES_WATT.dds</File>
+    <File>Assets/GreatPeople/RGP_JAMES_YOUNG.dds</File>
+    <File>Assets/GreatPeople/RGP_JAMSETJI_TATA.dds</File>
+    <File>Assets/GreatPeople/RGP_JANAKI_AMMAL.dds</File>
+    <File>Assets/GreatPeople/RGP_JANE_AUSTEN.dds</File>
+    <File>Assets/GreatPeople/RGP_JANE_DREW.dds</File>
+    <File>Assets/GreatPeople/RGP_JANG_SEUNG_EOP.dds</File>
+    <File>Assets/GreatPeople/RGP_JOAN_OF_ARC.dds</File>
+    <File>Assets/GreatPeople/RGP_JOAQUIM_MARQUES_LISBOA.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHANN_SEBASTIAN_BACH.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHANN_WOLFGANG_VON_GOETHE.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_A_ROEBLING.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_JACOB_ASTOR.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_MONASH.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_ROCKEFELLER.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_SPILSBURY.dds</File>
+    <File>Assets/GreatPeople/RGP_JOHN_THE_BAPTIST.dds</File>
+    <File>Assets/GreatPeople/RGP_JOSEPH_PAXTON.dds</File>
+    <File>Assets/GreatPeople/RGP_JUVENTINO_ROSAS.dds</File>
+    <File>Assets/GreatPeople/RGP_KAMAL_UD_DIN_BEHZAD.dds</File>
+    <File>Assets/GreatPeople/RGP_KAREL_CAPEK.dds</File>
+    <File>Assets/GreatPeople/RGP_KATSUSHIKA_HOKUSAI.dds</File>
+    <File>Assets/GreatPeople/RGP_KENZO_TANGE.dds</File>
+    <File>Assets/GreatPeople/RGP_LAOZI.dds</File>
+    <File>Assets/GreatPeople/RGP_LASKARINA_BOUBOULINA.dds</File>
+    <File>Assets/GreatPeople/RGP_LEIF_ERIKSON.dds</File>
+    <File>Assets/GreatPeople/RGP_LEONARDO_DA_VINCI.dds</File>
+    <File>Assets/GreatPeople/RGP_LEO_TOLSTOY.dds</File>
+    <File>Assets/GreatPeople/RGP_LEVI_STRAUSS.dds</File>
+    <File>Assets/GreatPeople/RGP_LILIUOKALANI.dds</File>
+    <File>Assets/GreatPeople/RGP_LIU_TIANHUA.dds</File>
+    <File>Assets/GreatPeople/RGP_LI_BAI.dds</File>
+    <File>Assets/GreatPeople/RGP_LUDWIG_VAN_BEETHOVEN.dds</File>
+    <File>Assets/GreatPeople/RGP_MADHVA_ACHARYA.dds</File>
+    <File>Assets/GreatPeople/RGP_MARCO_POLO.dds</File>
+    <File>Assets/GreatPeople/RGP_MARCUS_LICINIUS_CRASSUS.dds</File>
+    <File>Assets/GreatPeople/RGP_MARGARET_CAVENDISH.dds</File>
+    <File>Assets/GreatPeople/RGP_MARGARET_MEAD.dds</File>
+    <File>Assets/GreatPeople/RGP_MARIE_ANNE_COLLOT.dds</File>
+    <File>Assets/GreatPeople/RGP_MARIE_CATHERINE_D_AULNOY.dds</File>
+    <File>Assets/GreatPeople/RGP_MARINA_RASKOVA.dds</File>
+    <File>Assets/GreatPeople/RGP_MARK_TWAIN.dds</File>
+    <File>Assets/GreatPeople/RGP_MARTIN_LUTHER.dds</File>
+    <File>Assets/GreatPeople/RGP_MARY_CASSATT.dds</File>
+    <File>Assets/GreatPeople/RGP_MARY_KATHERINE_GODDARD.dds</File>
+    <File>Assets/GreatPeople/RGP_MARY_LEAKEY.dds</File>
+    <File>Assets/GreatPeople/RGP_MARY_SHELLEY.dds</File>
+    <File>Assets/GreatPeople/RGP_MASARU_IBUKA.dds</File>
+    <File>Assets/GreatPeople/RGP_MATTHEW_PERRY.dds</File>
+    <File>Assets/GreatPeople/RGP_MELITTA_BENTZ.dds</File>
+    <File>Assets/GreatPeople/RGP_MICHELANGELO.dds</File>
+    <File>Assets/GreatPeople/RGP_MIGUEL_DE_CERVANTES.dds</File>
+    <File>Assets/GreatPeople/RGP_MIMAR_SINAN.dds</File>
+    <File>Assets/GreatPeople/RGP_MURASAKI_SHIKIBU.dds</File>
+    <File>Assets/GreatPeople/RGP_MYKOLA_LEONTOVYCH.dds</File>
+    <File>Assets/GreatPeople/RGP_NAPOLEON_BONAPARTE.dds</File>
+    <File>Assets/GreatPeople/RGP_NICCOLO_MACHIAVELLI.dds</File>
+    <File>Assets/GreatPeople/RGP_NIKOLA_TESLA.dds</File>
+    <File>Assets/GreatPeople/RGP_OMAR_KHAYYAM.dds</File>
+    <File>Assets/GreatPeople/RGP_OVID.dds</File>
+    <File>Assets/GreatPeople/RGP_O_NO_YASUMARO.dds</File>
+    <File>Assets/GreatPeople/RGP_PETER_ILYICH_TCHAIKOVSKY.dds</File>
+    <File>Assets/GreatPeople/RGP_PIERO_DE_BARDI.dds</File>
+    <File>Assets/GreatPeople/RGP_QIU_YING.dds</File>
+    <File>Assets/GreatPeople/RGP_QU_YUAN.dds</File>
+    <File>Assets/GreatPeople/RGP_RABINDRANATH_TAGORE.dds</File>
+    <File>Assets/GreatPeople/RGP_RAJA_TODAR_MAL.dds</File>
+    <File>Assets/GreatPeople/RGP_RAJENDRA_CHOLA.dds</File>
+    <File>Assets/GreatPeople/RGP_RANI_LAKSHMIBAI.dds</File>
+    <File>Assets/GreatPeople/RGP_REMBRANDT_VAN_RIJN.dds</File>
+    <File>Assets/GreatPeople/RGP_ROBERT_GODDARD.dds</File>
+    <File>Assets/GreatPeople/RGP_RUMI.dds</File>
+    <File>Assets/GreatPeople/RGP_SAMORI_TURE.dds</File>
+    <File>Assets/GreatPeople/RGP_SANTA_CRUZ.dds</File>
+    <File>Assets/GreatPeople/RGP_SARAH_BREEDLOVE.dds</File>
+    <File>Assets/GreatPeople/RGP_SCOTT_JOPLIN.dds</File>
+    <File>Assets/GreatPeople/RGP_SERGEI_KOROLEV.dds</File>
+    <File>Assets/GreatPeople/RGP_SERGEY_GORSHKOV.dds</File>
+    <File>Assets/GreatPeople/RGP_SHAH_JAHAN.dds</File>
+    <File>Assets/GreatPeople/RGP_SIDDHARTHA_GAUTAMA.dds</File>
+    <File>Assets/GreatPeople/RGP_SIMON_BOLIVAR.dds</File>
+    <File>Assets/GreatPeople/RGP_SIMON_PETER.dds</File>
+    <File>Assets/GreatPeople/RGP_SOFONISBA_ANGUISSOLA.dds</File>
+    <File>Assets/GreatPeople/RGP_SONGTSAN_GAMPO.dds</File>
+    <File>Assets/GreatPeople/RGP_STAMFORD_RAFFLES.dds</File>
+    <File>Assets/GreatPeople/RGP_STEPHANIE_KWOLEK.dds</File>
+    <File>Assets/GreatPeople/RGP_SUDIRMAN.dds</File>
+    <File>Assets/GreatPeople/RGP_SUN_TZU.dds</File>
+    <File>Assets/GreatPeople/RGP_THEMISTOCLES.dds</File>
+    <File>Assets/GreatPeople/RGP_THOMAS_AQUINAS.dds</File>
+    <File>Assets/GreatPeople/RGP_TIMUR.dds</File>
+    <File>Assets/GreatPeople/RGP_TITIAN.dds</File>
+    <File>Assets/GreatPeople/RGP_TOGO_HEIHACHIRO.dds</File>
+    <File>Assets/GreatPeople/RGP_TRUNG_TRAC.dds</File>
+    <File>Assets/GreatPeople/RGP_TUPAC_AMARU.dds</File>
+    <File>Assets/GreatPeople/RGP_VALMIKI.dds</File>
+    <File>Assets/GreatPeople/RGP_VIJAYA_WIMALARATNE.dds</File>
+    <File>Assets/GreatPeople/RGP_VINCENT_VAN_GOGH.dds</File>
+    <File>Assets/GreatPeople/RGP_WASSILY_KANDINSKY.dds</File>
+    <File>Assets/GreatPeople/RGP_WERNHER_VON_BRAUN.dds</File>
+    <File>Assets/GreatPeople/RGP_WILLIAM_SHAKESPEARE.dds</File>
+    <File>Assets/GreatPeople/RGP_WOLFGANG_AMADEUS_MOZART.dds</File>
+    <File>Assets/GreatPeople/RGP_YATSUHASHI_KENGYO.dds</File>
+    <File>Assets/GreatPeople/RGP_YI_SUN_SIN.dds</File>
+    <File>Assets/GreatPeople/RGP_ZHANG_HENG.dds</File>
+    <File>Assets/GreatPeople/RGP_ZHANG_QIAN.dds</File>
+    <File>Assets/GreatPeople/RGP_ZHENG_HE.dds</File>
+    <File>Assets/GreatPeople/RGP_ZHOU_DAGUAN.dds</File>
+    <File>Assets/GreatPeople/RGP_ZOROASTER.dds</File>
+    <File>Assets/GreatPeople/RealGreatPeople_Icons.xml</File>
+    <File>UI/BBC_PeopleModel.lua</File>
+    <File>UI/BBC_PeopleTabs.lua</File>
+    <File>UI/GreatPeoplePopup_BBC.lua</File>
+    <File>UI/BBC_People.lua</File>
+    <File>UI/BBC_People.xml</File>
     <File>UI/BBC_GovernorModel.lua</File>
     <File>UI/BBC_GovernorEffects.lua</File>
     <File>UI/BBC_Governors.lua</File>
@@ -980,10 +1399,6 @@
     <File>UI/BBC_World.lua</File>
     <File>UI/BBC_World.xml</File>
     <File>UI/BBC_WorldBridge.lua</File>
-    <File>UI/BBC_RelationsModel.lua</File>
-    <File>UI/BBC_Relations.lua</File>
-    <File>UI/BBC_Relations.xml</File>
-    <File>relations_config.xml</File>
     <File>UI/BBC_LogisticsModel.lua</File>
     <File>UI/BBC_Logistics.lua</File>
     <File>UI/BBC_Logistics.xml</File>
@@ -999,10 +1414,6 @@
     <File>UI/BBC_CityOverview.lua</File>
     <File>UI/BBC_WonderPopup.lua</File>
     <File>trade_gossip.sql</File>
-    <File>trade_config.xml</File>
-    <File>UI/BBC_TradeEngine.lua</File>
-    <File>UI/BBC_Trade.lua</File>
-    <File>UI/BBC_Trade.xml</File>
     <File>BBC_AidRules.lua</File>
     <File>UI/BBC_Aid.lua</File>
     <File>UI/BBC_Aid.xml</File>

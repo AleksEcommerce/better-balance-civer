@@ -174,6 +174,7 @@ local function Guard(name, callback)
     end
 end
 local function Initialize()
+    if ready then return end
     local parent = ContextPtr:LookUpControl('/InGame/UnitPanel/StandardActionsStack')
     if not parent then print('BBC AutoRoads: unit panel container missing'); return end
     Controls.BuildRouteGrid:ChangeParent(parent)
@@ -189,4 +190,13 @@ local function Initialize()
     ready = true
     print('BBC AutoRoads v3: adjacent-step UI loaded')
 end
-Events.LoadGameViewStateDone.Add(Guard("initialize", Initialize))
+local loadUI=Guard("initialize", Initialize)
+Events.LoadGameViewStateDone.Add(loadUI)
+ContextPtr:SetShutdown(function()
+    Events.LoadGameViewStateDone.Remove(loadUI)
+    if ready then
+        Events.UnitSelectionChanged.Remove(Refresh)
+        Events.PlayerTurnDeactivated.Remove(EndPicking)
+    end
+    ready=false
+end)

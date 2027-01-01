@@ -2,7 +2,7 @@
 BBCWorld={}
 local M=BBCWorld
 M.victories={"TECHNOLOGY","CULTURE","CONQUEST","RELIGIOUS","DIPLOMATIC","SCORE"}
-M.metrics={"Наука","Культура","Вера","Армия","Туризм","Счёт","Технологии","Сюзеренитеты","Дипл. очки","Институты","Города*","Население*","Иностр. туристы","Внутр. туристы","Города веры","Столицы","Великие • очки","Чудеса • очки","Эпохи • очки","Великие люди","Чудеса*","Текущая эпоха"}
+M.metrics={"Наука","Культура","Вера","Армия","Туризм","Счёт","Технологии","Сюзеренитеты","Дипл. очки","Институты","Города*","Население*","Иностр. туристы","Внутр. туристы","Города веры","Столицы*","Великие • очки","Чудеса • очки","Эпохи • очки","Великие люди","Чудеса*","Текущая эпоха"}
 local stages={"EARTH_SATELLITE","MOON_LANDING","MARS_BASE","EXOPLANET_EXPEDITION"}
 local categories={CATEGORY_GREAT_PEOPLE=17,CATEGORY_WONDER=18,CATEGORY_ERA_SCORE=19}
 local function loc(key) return Locale.Lookup(key) end
@@ -15,11 +15,13 @@ function M.known(me,id)
 end
 function M.capitals(id)
     local own,n,owners=false,0,{}
+    local me=Game.GetLocalPlayer()
+    local vis=PlayersVisibility[me]
     for _,c in Players[id]:GetCities():Members() do
-        if c:IsOriginalCapital() then
+        if (id==me or (vis and vis:IsVisible(c:GetX(),c:GetY()))) and c:IsOriginalCapital() then
             local old=c:GetOriginalOwner()
             if old==id then own=true
-            elseif Players[old] and Players[old]:IsMajor() then
+            elseif Players[old] and Players[old]:IsMajor() and M.known(me,old) then
                 n=n+1
                 owners[old]=true
             end
@@ -64,7 +66,9 @@ local function readPlayer(s,p,full)
         end
     end
     r.own,r[16],r.captured=M.capitals(id)
-    for d in GameInfo.Civics() do if c:HasCivic(d.Index) then r[10]=r[10]+1 end end
+    if id==s.me then
+        for d in GameInfo.Civics() do if c:HasCivic(d.Index) then r[10]=r[10]+1 end end
+    else r[10]=nil end
     for d in GameInfo.ScoringCategories() do
         local score=p:GetCategoryScore(d.Index)
         if categories[d.CategoryType] then r[categories[d.CategoryType]]=score end
@@ -164,7 +168,7 @@ function M.read(me,full)
         if not s.complete then r.need,r.blocker=nil,nil end
         if r.need then r.cultureProgress=r[13]/r.need end
         if r.religion>0 then r.religionProgress=r.converted end
-        r.left=math.max(0,ever-r[16]-(r.own and 1 or 0))
+        r.left=r.id==me and math.max(0,ever-r[16]-(r.own and 1 or 0)) or nil
     end
     return s
 end
@@ -209,7 +213,7 @@ function M.capture(s,h)
             local n=math.max(0,s.dipGoal-r[9])
             threshold(r,"dip",n<=2 and 2 or n<=5 and 1,"до дипломатической победы "..n)
         end
-        if e.CONQUEST and r[16]>0 then
+        if e.CONQUEST and r.id==s.me and r[16]>0 then
             threshold(r,"war",r.left<=1 and 2 or r.left<=3 and 1,"осталось столиц "..r.left)
         end
         if e.TECHNOLOGY and (r.projects[4] or r.distance>0) then

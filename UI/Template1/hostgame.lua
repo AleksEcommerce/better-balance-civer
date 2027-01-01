@@ -146,6 +146,57 @@ local function template3Minors()
     return true
 end
 
+local function playerCount()
+    if GameConfiguration.GetParticipatingPlayerCount then return GameConfiguration.GetParticipatingPlayerCount() end
+    return #GameConfiguration.GetParticipatingPlayerIDs()
+end
+local function remember()
+    local saved={count=playerCount(),minors=GameConfiguration.GetValue("CITY_STATE_COUNT"),slots={}}
+    for id=0,#leaders-1 do
+        local p=PlayerConfigurations[id]
+        saved.slots[id]={name=p:GetLeaderName(),type=p:GetLeaderTypeName(),
+            pool=p:GetLeaderRandomPoolID(),status=p:GetSlotStatus()}
+    end
+    return saved
+end
+-- Revert only values still owned by BBC. A new map may already have set
+-- different counts, or a human may have taken a previously empty slot.
+local function restore(force)
+    releaseSlots()
+    if applied and (force or unchanged(exclusionsNow())) then
+        GameConfiguration.SetValue("EXCLUDE_CITY_STATES",original)
+    end
+    original,applied=nil,nil
+    if previous then
+        local undo={}
+        local taken=false
+        for id=0,#leaders-1 do
+            local p,old=PlayerConfigurations[id],previous.slots[id]
+            if p then
+                local occupied=p:GetSlotStatus()==SlotStatus.SS_TAKEN and old.status~=SlotStatus.SS_TAKEN
+                taken=taken or occupied
+                if not occupied and (force or p:GetLeaderTypeName()==leaders[id+1]) then
+                    undo[id]=force or p:GetSlotStatus()==SlotStatus.SS_COMPUTER
+                end
+            end
+        end
+        local ownsCount=not taken and (force or playerCount()==previous.written)
+        if ownsCount then GameConfiguration.SetParticipatingPlayerCount(previous.count) end
+        if force or GameConfiguration.GetValue("CITY_STATE_COUNT")==24 then
+            GameConfiguration.SetValue("CITY_STATE_COUNT",previous.minors)
+        end
+        for id=0,#leaders-1 do
+            local old,p=previous.slots[id],PlayerConfigurations[id]
+            if p and undo[id]~=nil then
+                if ownsCount and undo[id] then p:SetSlotStatus(old.status) end
+                p:SetLeaderName(old.name)
+                p:SetLeaderTypeName(old.type)
+                p:SetLeaderRandomPoolID(old.pool)
+            end
+        end
+    end
+    selected,previous=nil,nil
+end
 local function configure(confirm)
     if Network.IsInSession() or GameConfiguration.GetGameState() ~= GameStateTypes.GAMESTATE_PREGAME then
         assigned={}
@@ -154,25 +205,14 @@ local function configure(confirm)
     end
     local template = templates[MapConfiguration.GetValue("MAP_SCRIPT")]
     if not confirm and previous and selected==template and template then return true end
+    if not template then
+        if previous or applied or next(assigned) then restore(false) end
+        return true
+    end
     releaseSlots()
     if (template~=2 or selected==3) and applied then
         if unchanged(exclusionsNow()) then GameConfiguration.SetValue("EXCLUDE_CITY_STATES",original) end
         original,applied=nil,nil
-    end
-    if not template then
-        -- A different map size manages its own counts. Undo only our leader picks.
-        if previous then
-            for id, old in pairs(previous) do
-                local p = PlayerConfigurations[id]
-                if p:GetLeaderTypeName() == leaders[id+1] then
-                    p:SetLeaderName(old.name)
-                    p:SetLeaderTypeName(old.type)
-                    p:SetLeaderRandomPoolID(old.pool)
-                end
-            end
-            previous = nil
-        end
-        return true
     end
     selected=template
 
@@ -186,15 +226,13 @@ local function configure(confirm)
     end
 
     -- MPH caps the network default at eight. Apply after its map-size update.
-    previous = previous or {}
-    GameConfiguration.SetParticipatingPlayerCount(#leaders + GameConfiguration.GetHiddenPlayerCount())
+    previous = previous or remember()
+    previous.written=#leaders + GameConfiguration.GetHiddenPlayerCount()
+    GameConfiguration.SetParticipatingPlayerCount(previous.written)
     GameConfiguration.SetValue("CITY_STATE_COUNT", 24)
     for i, leader in ipairs(leaders) do
         local id = i-1
         local p = PlayerConfigurations[id]
-        previous[id] = previous[id] or {
-            name = p:GetLeaderName(), type = p:GetLeaderTypeName(), pool = p:GetLeaderRandomPoolID()
-        }
         if p:GetSlotStatus() ~= SlotStatus.SS_TAKEN and id > 0 then
             p:SetSlotStatus(SlotStatus.SS_COMPUTER)
         end
@@ -236,9 +274,14 @@ local function apply(confirm)
     end
     busy = true
     local ok, result, detail = pcall(configure, confirm)
-    busy = false
-    if ok and result then return true end
-    if not ok then detail = result end
+    if ok and result then busy=false return true end
+    if not ok then detail=result end
+    -- Keep the guard up while undoing setter callbacks on a failed confirmation.
+    if previous or applied or next(assigned) then
+        local restored,err=pcall(restore,true)
+        if not restored then detail=tostring(detail).." / rollback: "..tostring(err) end
+    end
+    busy=false
     local message = "BBC Template "..tostring(selected or "?").." (17 + 24): "..tostring(detail)
     print(message)
     if confirm then
@@ -762,12 +805,13 @@ end
 -------------------------------------------------------------------------------
 -- Event Listeners
 -------------------------------------------------------------------------------
-Events.FinishedGameplayContentConfigure.Add(function(result)
+local function OnBBCContentConfigured(result)
 	if(ContextPtr and not ContextPtr:IsHidden() and result.Success) then
 		GameSetup_RefreshParameters();
 		Refresh();
 	end
-end);
+end
+Events.FinishedGameplayContentConfigure.Add(OnBBCContentConfigured)
 
 -------------------------------------------------
 -- Mods Setting Button Handler
@@ -1010,6 +1054,20 @@ end
 
 -- ===========================================================================
 function OnShutdown()
+    -- Unregister host callbacks before re-entering the multiplayer menu.
+    Events.SystemUpdateUI.Remove(OnUpdateUI)
+    Events.MultiplayerGameAbandoned.Remove(OnAbandoned)
+    Events.LeaveGameComplete.Remove(OnLeaveGameComplete)
+    Events.BeforeMultiplayerInviteProcessing.Remove(OnBeforeMultiplayerInviteProcessing)
+    Events.FinishedGameplayContentConfigure.Remove(OnBBCContentConfigured)
+    Events.GameConfigChanged.Remove(CheckPreset)
+    LuaEvents.ChangeMPLobbyMode.Remove(OnChangeMPLobbyMode)
+    LuaEvents.GameDebug_Return.Remove(OnGameDebugReturn)
+    LuaEvents.Lobby_RaiseHostGame.Remove(OnRaiseHostGame)
+    LuaEvents.MainMenu_RaiseHostGame.Remove(OnRaiseHostGame)
+    LuaEvents.Multiplayer_ExitShell.Remove(HandleExitRequest)
+    LuaEvents.StagingRoom_EnsureHostGame.Remove(OnEnsureHostGame)
+    LuaEvents.Mods_UpdateHostGameSettings.Remove(GameSetup_RefreshParameters)
 	-- Cache values for hotloading...
 	LuaEvents.GameDebug_AddValue(RELOAD_CACHE_ID, "isHidden", ContextPtr:IsHidden());
 	LuaEvents.MultiSelectWindow_SetParameterValues.Remove(OnSetParameterValues);

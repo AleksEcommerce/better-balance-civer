@@ -1,5 +1,5 @@
 <Context Name="BBC_Governors">
-    <GridButton ID="Launch" Offset="12,350" Size="137,30" Style="ButtonControl"><Label ID="LaunchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="Губернаторы"/></GridButton>
+    <GridButton ID="Launch" Offset="12,350" Size="137,30" Style="ButtonControl"><Label ID="LaunchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="LOC_BBC_UI_GOVERNORS"/></GridButton>
 
   <GridButton ID="Alert" Anchor="C,T" Offset="0,300" Size="685,34" Style="ButtonControl" Hidden="1">
     <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="662"/>
@@ -7,7 +7,7 @@
   <Container ID="Window" Anchor="C,C" Size="1020,650" ConsumeMouse="1" Hidden="1">
     <Box Size="parent,parent" Color="10,25,40,255"/>
     <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
-    <Label Offset="16,12" Style="FontFlair24" String="Губернаторы"/>
+    <Label Offset="16,12" Style="FontFlair24" String="LOC_BBC_UI_GOVERNORS"/>
     <Label ID="Summary" Offset="210,17" Style="FontNormal16" TruncateWidth="738"/>
     <GridButton ID="Close" Offset="962,9" Size="40,30" Style="ButtonControl"><Label ID="CloseText" Anchor="C,C" Style="FontNormal16" TruncateWidth="32" String="X"/></GridButton>
 
@@ -26,31 +26,31 @@
     <GridButton ID="Order" Offset="768,89" Size="234,30" Style="ButtonControl"><Label ID="OrderText" Anchor="C,C" Style="FontNormal16" TruncateWidth="226" String=""/></GridButton>
 
     <Stack ID="Rows" Offset="16,130" StackGrowth="Bottom" StackPadding="2"/>
-    <Label ID="Empty" Offset="27,186" Style="FontNormal16" Hidden="1" String="Нет доступных записей"/>
+    <Label ID="Empty" Offset="27,186" Style="FontNormal16" Hidden="1" String="LOC_BBC_UI_NO_ENTRIES_AVAILABLE"/>
     <Label ID="Hint" Offset="18,466" Style="FontNormal16" TruncateWidth="982"/>
     <Label ID="Details" Offset="18,494" Style="FontNormal16" TruncateWidth="982"/>
-    <GridButton ID="Prev" Offset="16,527" Size="42,30" Style="ButtonControl"><Label ID="PrevText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="‹"/></GridButton>
-    <GridButton ID="Next" Offset="139,527" Size="42,30" Style="ButtonControl"><Label ID="NextText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="›"/></GridButton>
-    <GridButton ID="Update" Offset="188,527" Size="118,30" Style="ButtonControl"><Label ID="UpdateText" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="Обновить"/></GridButton>
+    <GridButton ID="Prev" Offset="16,527" Size="42,30" Style="ButtonControl"><Label ID="PrevText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="LOC_BBC_UI_PREVIOUS_PAGE"/></GridButton>
+    <GridButton ID="Next" Offset="139,527" Size="42,30" Style="ButtonControl"><Label ID="NextText" Anchor="C,C" Style="FontNormal16" TruncateWidth="34" String="LOC_BBC_UI_NEXT_PAGE"/></GridButton>
+    <GridButton ID="Update" Offset="188,527" Size="118,30" Style="ButtonControl"><Label ID="UpdateText" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="LOC_BBC_UI_REFRESH"/></GridButton>
     <GridButton ID="Notify" Offset="313,527" Size="171,30" Style="ButtonControl"><Label ID="NotifyText" Anchor="C,C" Style="FontNormal16" TruncateWidth="163" String=""/></GridButton>
     <GridButton ID="Arrival" Offset="491,527" Size="184,30" Style="ButtonControl"><Label ID="ArrivalText" Anchor="C,C" Style="FontNormal16" TruncateWidth="176" String=""/></GridButton>
-    <GridButton ID="Esp" Offset="682,527" Size="148,30" Style="ButtonControl"><Label ID="EspText" Anchor="C,C" Style="FontNormal16" TruncateWidth="140" String="Шпионаж"/></GridButton>
-    <GridButton ID="States" Offset="837,527" Size="165,30" Style="ButtonControl"><Label ID="StatesText" Anchor="C,C" Style="FontNormal16" TruncateWidth="157" String="Обзор ГГ"/></GridButton>
+    <GridButton ID="Esp" Offset="682,527" Size="148,30" Style="ButtonControl"><Label ID="EspText" Anchor="C,C" Style="FontNormal16" TruncateWidth="140" String="LOC_BBC_UI_ESPIONAGE"/></GridButton>
+    <GridButton ID="States" Offset="837,527" Size="165,30" Style="ButtonControl"><Label ID="StatesText" Anchor="C,C" Style="FontNormal16" TruncateWidth="157" String="LOC_BBC_UI_CS_OVERVIEW"/></GridButton>
 
     <Label ID="Page" Offset="66,533" Style="FontNormal16"/>
-    <GridButton ID="Action1" Offset="16,589" Size="193,30" Style="ButtonControl"><Label ID="Action1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="К городу"/></GridButton>
-    <GridButton ID="Action2" Offset="214,589" Size="193,30" Style="ButtonControl"><Label ID="Action2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="Штатная панель"/></GridButton>
-    <GridButton ID="Action3" Offset="412,589" Size="193,30" Style="ButtonControl"><Label ID="Action3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="Повышения"/></GridButton>
-    <GridButton ID="Action4" Offset="610,589" Size="193,30" Style="ButtonControl"><Label ID="Action4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="Сравнить"/></GridButton>
-    <GridButton ID="Action5" Offset="808,589" Size="193,30" Style="ButtonControl"><Label ID="Action5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="Переназначить"/></GridButton>
+    <GridButton ID="Action1" Offset="16,589" Size="193,30" Style="ButtonControl"><Label ID="Action1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="LOC_BBC_UI_GO_TO_CITY"/></GridButton>
+    <GridButton ID="Action2" Offset="214,589" Size="193,30" Style="ButtonControl"><Label ID="Action2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="LOC_BBC_UI_STANDARD_PANEL"/></GridButton>
+    <GridButton ID="Action3" Offset="412,589" Size="193,30" Style="ButtonControl"><Label ID="Action3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="LOC_BBC_UI_PROMOTIONS"/></GridButton>
+    <GridButton ID="Action4" Offset="610,589" Size="193,30" Style="ButtonControl"><Label ID="Action4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="LOC_BBC_UI_COMPARE"/></GridButton>
+    <GridButton ID="Action5" Offset="808,589" Size="193,30" Style="ButtonControl"><Label ID="Action5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="185" String="LOC_BBC_UI_REASSIGN"/></GridButton>
 
     <Container ID="Confirm" Size="parent,parent" ConsumeMouse="1" Hidden="1">
       <Box Size="parent,parent" Color="0,0,0,200"/>
       <Grid Offset="170,142" Size="680,358" Style="ScreenFrame"/>
       <Box Offset="178,150" Size="664,342" Color="12,30,50,255"/>
       <Label ID="Question" Offset="202,176" WrapWidth="608" Style="FontNormal18"/>
-    <GridButton ID="Cancel" Offset="202,436" Size="280,30" Style="ButtonControl"><Label ID="CancelText" Anchor="C,C" Style="FontNormal16" TruncateWidth="272" String="Отмена"/></GridButton>
-    <GridButton ID="Yes" Offset="525,436" Size="286,30" Style="ButtonControl"><Label ID="YesText" Anchor="C,C" Style="FontNormal16" TruncateWidth="278" String="Подтвердить назначение"/></GridButton>
+    <GridButton ID="Cancel" Offset="202,436" Size="280,30" Style="ButtonControl"><Label ID="CancelText" Anchor="C,C" Style="FontNormal16" TruncateWidth="272" String="LOC_BBC_UI_CANCEL"/></GridButton>
+    <GridButton ID="Yes" Offset="525,436" Size="286,30" Style="ButtonControl"><Label ID="YesText" Anchor="C,C" Style="FontNormal16" TruncateWidth="278" String="LOC_BBC_UI_CONFIRM_ASSIGNMENT"/></GridButton>
 
     </Container>
   </Container>

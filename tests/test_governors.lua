@@ -26,6 +26,7 @@ PlayerOperations={PARAM_GOVERNOR_TYPE="g",PARAM_PLAYER_ONE="p",PARAM_CITY_DEST="
 Players={[0]={GetGovernors=val(manager),IsMajor=val(true),IsTurnActive=val(true),
     GetReligion=val({GetReligionTypeCreated=val(-1)}),GetCities=val({Members=function() return ipairs({a,b}) end})}}
 PlayerConfigurations={[0]={GetCivilizationTypeName=val('Test')}}
+GameConfiguration={GetValue=val(false)}
 GlobalParameters={}
 PlayerManager={GetAliveMinors=val({})}
 NotificationTypes={}
@@ -33,6 +34,14 @@ Locale={Lookup=function(x) return x end}
 dofile("UI/BBC_GovernorModel.lua")
 dofile("UI/BBC_GovernorEffects.lua")
 local M=BBCGovernors
+local inf={CanReceiveInfluence=val(true),GetSuzerain=val(-1),
+    GetTokensReceived=function(_,id) assert(id==0) return 1 end}
+Players[0].GetDiplomacy=val({HasMet=function(_,id) return id==10 end})
+PlayerManager.GetAliveMajorIDs=val({0,1})
+PlayerManager.GetAliveMinors=val({{GetID=val(10),GetInfluence=val(inf),GetCities=val({GetCapitalCity=val(city(3))})}})
+local masked=M.read(0,false)
+assert(masked.minors[1].partial and masked.minors[1].high==0)
+PlayerManager.GetAliveMinors=val({})
 local s=M.read(0,false)
 assert(s.titles==1 and s.cities[1].bare==-10)
 local base,total,left=M.amaniplan(8,8,3,true,true,2,100)

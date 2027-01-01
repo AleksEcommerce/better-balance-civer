@@ -17,7 +17,7 @@ local help={
     "До цели — оценка отправок. Для своего ГГ показан отрыв. Наведите на ячейку, чтобы увидеть расчёт.",
     "Нажимайте на заголовки двух держав для смены сравнения. Справа — наибольшее оставшееся влияние.",
     "Полный бонус и пороги влияния — в подсказках. Поиск учитывает текст бонуса.",
-    "! — дефицит или запас ниже резерва. Риск рассчитан по добыче ГГ, фактические поставки могут отличаться.",
+    "! — отрицательный баланс или пустой запас. Риск рассчитан по добыче ГГ, фактические поставки могут отличаться.",
     "Аренда доступна в карточке ГГ. Для помощи заведите подходящий юнит на территорию ГГ и выберите подарок.",
     "Наведите на задание для подробностей. Время операций и перемещения показано только для своих шпионов.",
     "Сводка по известным городам-государствам. Наведите на числа для расшифровки."
@@ -67,7 +67,13 @@ end
 local function act(i,k)
     local r=rows[i].data
     if not r or tab==7 or me~=Game.GetLocalPlayer() then return end
-    if k==1 then pref.fav[r.id]=not pref.fav[r.id] render() return end
+    if k==1 then
+        pref.fav[r.id]=not pref.fav[r.id]
+        local api=ExposedMembers.BBC_CityPanel
+        if api and api.renderList then api.renderList() end
+        render()
+        return
+    end
     if pending() then return end
     local minor=Players[r.id]
     if not minor or not minor:IsAlive() or not Players[me]:GetDiplomacy():HasMet(r.id) then update() return end
@@ -193,6 +199,11 @@ local function fill(line,r)
         (r.canSend and r.need>0 and ((r.possible and "[COLOR_Yellow]" or "").."≈ "..r.need..(r.possible and "[ENDCOLOR]" or "")) or "—")
     local goal="Не хватает влияния: "..r.gap..". Отправок по оценке: "..r.need..
         ".[NEWLINE]Учтены видимое влияние, Дипломатическая лига, известное сдерживание и Амани. Особые бонусы могут изменить расчёт."
+    if r.partial then
+        target=r.war and target or "≥ "..r.need.." *"
+        if r.mine then target="Запас ≤ "..r.margin.." *" end
+        goal="Только знакомые соперники. Скрытые очки не учитываются. Итог может измениться."
+    end
     if r.canTier then goal=goal.."[NEWLINE]Хватает послов до бонуса за "..r.nextTier.." влияния по оценке." end
     local values,tips
     if tab==1 then
@@ -301,9 +312,19 @@ update=function()
 end
 open=function()
     if shown then close() return end
+    ContextPtr:SetHide(false)
     tab=1
+    if Game.GetLocalPlayer()~=me then resetLocal() me=Game.GetLocalPlayer() end
+    C.News:SetText("Обзор ГГ · загрузка данных городов-государств…")
+    C.Alert:SetHide(false)
+    ttl=8
     update()
-    if not state then return end
+    if not state then
+        C.News:SetText("Обзор ГГ недоступен. Проверьте загрузку панели городов-государств.")
+        C.Alert:SetHide(false)
+        ttl=8
+        return
+    end
     C.Alert:SetHide(true)
     C.Window:SetHide(false)
     shown=true
@@ -321,7 +342,6 @@ click(C.Spies,function() switch(function()
     LuaEvents.PartialScreenHooks_OpenEspionage()
 end) end)
 click(C.Close,close)
-click(C.Launch,open)
 click(C.Alert,open)
 click(C.Prev,function() page=math.max(1,page-1) render() end)
 click(C.Next,function() page=page+1 render() end)
@@ -339,17 +359,155 @@ click(C.Notes,function()
     render()
 end)
 C.Search:RegisterStringChangedCallback(function() page=1 render() end)
-local function mount()
-    local panel=ContextPtr:LookUpControl("/InGame/CityStates/ListOfCityStates")
-    if panel then
-        C.Launch:ChangeParent(panel)
-        C.Launch:SetOffsetVal(16,14)
+-- Anchor outside the list, below the ribbon. The list owns visibility and
+-- slides the button away with it. Keep the dashboard above the side panel.
+-- Shared favorites are per local player, like the full BBC dashboard.
+local side
+local function attachList(api,panel)
+    if not api or not api.controls or side then return end
+    local ui=api.controls
+    local bar=build("BBC_SideList",panel)
+    side=bar
+    local kinds={"","SCIENTIFIC","CULTURE","RELIGIOUS","MILITARISTIC","INDUSTRIAL","TRADE"}
+    local names={"Все типы","Научные","Культурные","Религиозные","Военные","Промышленные","Торговые"}
+    local orders={"По названию","Послы ↓","Послы ↑"}
+    local bonus,kind,order,owner=false,1,1,nil
+    local offsets,labels={},{}
+    local function remember()
+        local scroll=bonus and bar.Items or ui.CityStateScroll
+        offsets[bonus]=scroll:GetScrollValue()
     end
+    local function redraw(reset)
+        local id=Game.GetLocalPlayer()
+        if not api.rows or id<0 or api.owner~=id then return end
+        if id~=owner then
+            owner,bonus,kind,order,offsets=id,false,1,1,{}
+            bar.Find:SetText("")
+        end
+        -- Reserve space before processing any row. CQUI restores the split
+        -- view on every envoy refresh, even after the tabs are mounted.
+        bar.CitiesLabel:SetText("Города")
+        bar.BenefitsLabel:SetText("Бонусы")
+        bar.Cities:SetDisabled(not bonus)
+        bar.Benefits:SetDisabled(bonus)
+        bar.SortByLabel:SetText(orders[order])
+        bar.KindLabel:SetText(names[kind])
+        ui.BonusArea:SetHide(true)
+        ui.CityStateScroll:SetHide(bonus)
+        bar.Items:SetHide(not bonus)
+        local scroll=bonus and bar.Items or ui.CityStateScroll
+        local stack=bonus and bar.Lines or ui.CityStateStack
+        if not bonus then scroll:SetOffsetVal(12,232) end
+        scroll:SetSizeY(math.max(60,panel:GetSizeY()-232-(ui.ConfirmFrame:IsHidden() and 16 or 80)))
+        local fav=localSettings(id).fav
+        local query=Locale.ToLower(bar.Find:GetText() or "")
+        local visible,index={},{}
+        for _,entry in ipairs(api.rows) do
+            local d,row=entry.data,entry.ui
+            local key=d.iPlayer
+            local match=(kind==1 or kinds[kind]==d.Type) and Locale.ToLower(entry.name):find(query,1,true)
+            row.CityStateBase:SetHide(not match)
+            if match then visible[#visible+1]=entry end
+            -- Mark a one-token gap using the same publicly displayed threshold as GS.
+            local near=d.isAlive and d.CanReceiveTokensFrom and not d.isAtWar
+                and not d.isBonusSuzerain and d.SuzerainTokensNeeded==d.Tokens+1
+            local prefix=(fav[key] and "[COLOR_Yellow]★[ENDCOLOR] " or "")..
+                (near and "[COLOR_Green]+1[ENDCOLOR] " or "")
+            local title=Locale.ToUpper(entry.name)
+            if not d.isAlive then title=title.." ("..Locale.Lookup("LOC_CITY_STATES_DESTROYED")..")" end
+            -- The standalone BBC context does not inherit CQUI's SupportFunctions.
+            row.NameLabel:SetTruncateWidth(row.NameButton:GetSizeX()-12)
+            row.NameLabel:SetText(prefix..title)
+            row.NameButton:SetToolTipString(title.."[NEWLINE]ПКМ — "..(fav[key] and "открепить" or "закрепить вверху")..
+                (near and "[NEWLINE]+1 до порога сюзеренства по текущим данным" or ""))
+            row.NameButton:RegisterCallback(Mouse.eRClick,function()
+                fav[key]=not fav[key]
+                redraw(true)
+            end)
+        end
+        table.sort(visible,function(a,b)
+            local x,y=a.data,b.data
+            local fa,fb=not not fav[x.iPlayer],not not fav[y.iPlayer]
+            if fa~=fb then return fa end
+            if order~=1 and x.Tokens~=y.Tokens then
+                if order==2 then return x.Tokens>y.Tokens end
+                return x.Tokens<y.Tokens
+            end
+            if a.name~=b.name then return a.name<b.name end
+            return x.iPlayer<y.iPlayer
+        end)
+        for i,e in ipairs(visible) do index[tostring(e.ui.CityStateBase)]=i end
+        ui.CityStateStack:SortChildren(function(a,b)
+            return (index[tostring(a)] or 999)<(index[tostring(b)] or 999)
+        end)
+        -- Reuse earned bonus descriptions even on turns with no spare envoy.
+        local count=0
+        if bonus then
+            for _,e in ipairs(visible) do
+                local d=e.data
+                local lines={}
+                for _,tier in ipairs({1,3,6,"Suzerain"}) do
+                    local detail=d.Bonuses[tier]
+                    if d["isBonus"..tier] and detail then
+                        lines[#lines+1]=(detail.Title or "").."  "..(detail.Details or "")
+                    end
+                end
+                if #lines>0 then
+                    count=count+1
+                    local label=labels[count] or build("BBC_SideBenefit",bar.Lines).Description
+                    labels[count]=label
+                    label:SetHide(false)
+                    label:SetText("[COLOR_Yellow]"..e.name.."[ENDCOLOR][NEWLINE]"..table.concat(lines,"[NEWLINE]"))
+                end
+            end
+        end
+        for i=count+1,#labels do labels[i]:SetHide(true) end
+        bar.CitiesLabel:SetText("Города ("..#visible..")")
+        bar.EmptyList:SetText(bonus and "Нет полученных бонусов" or "Города не найдены")
+        bar.EmptyList:SetHide((bonus and count or #visible)>0 or #api.rows==0)
+        stack:CalculateSize()
+        scroll:CalculateSize()
+        scroll:CalculateInternalSize()
+        if reset then offsets={} end
+        scroll:SetScrollValue(offsets[bonus] or 0)
+    end
+    local function flip()
+        remember()
+        bonus=not bonus
+        redraw()
+    end
+    click(bar.Cities,flip)
+    click(bar.Benefits,flip)
+    click(bar.SortBy,function() order=order%#orders+1 redraw(true) end)
+    click(bar.Kind,function() kind=kind%#kinds+1 redraw(true) end)
+    bar.Kind:RegisterCallback(Mouse.eRClick,function() kind=(kind-2)%#kinds+1 redraw(true) end)
+    bar.FindLabel:SetText("Поиск")
+    bar.ClearLabel:SetText("Сброс")
+    bar.Cities:SetToolTipString("ПКМ по названию закрепляет город. +1 — до сюзеренства один посол.")
+    bar.Find:RegisterStringChangedCallback(function() redraw(true) end)
+    click(bar.Clear,function() kind,order=1,1 bar.Find:SetText("") redraw(true) end)
+    api.renderList=function() remember() redraw() end
+    if api.rows then redraw() end
+end
+local launcher={}
+local function mount()
     dirty=0.5
+    if launcher.Hook then
+        if not side then attachList(ExposedMembers.BBC_CityPanel,launcher.panel) end
+        return
+    end
+    local panel=ContextPtr:LookUpControl("/InGame/CityStates/ListOfCityStates")
+    if not panel then return end
+    local screens=ContextPtr:LookUpControl("/InGame/Screens")
+    if screens then ContextPtr:ChangeParent(screens) end
+    ContextPtr:BuildInstanceForControl("BBC_CSLauncher",launcher,panel)
+    launcher.panel=panel
+    click(launcher.Hook,open)
+    attachList(ExposedMembers.BBC_CityPanel,panel)
 end
 -- Batch simultaneous envoy changes. No map scans on idle frames.
 local function schedule() dirty=0.35 end
-local function beginTurn() resetLocal() schedule() end
+local function beginTurn() resetLocal() mount() schedule() end
 local subscriptions={
     {Events.LoadGameViewStateDone,mount},{Events.LocalPlayerTurnBegin,beginTurn},
     {Events.LocalPlayerTurnEnd,resetLocal},{Events.InfluenceChanged,schedule},
@@ -374,13 +532,15 @@ ContextPtr:SetInputHandler(function(e)
     if shown and e:GetMessageType()==KeyEvents.KeyUp and e:GetKey()==Keys.VK_ESCAPE then close() return true end
     return false
 end,true)
--- BBC 2.11 opens this view without simulating a click or toggling it closed.
-local function fromRelations()
+-- Other BBC panels open this view without simulating a click or toggling it closed.
+local function fromPanel()
     if not shown then open() end
 end
-ExposedMembers.BBC_OpenCities=fromRelations
+ExposedMembers.BBC_OpenCities=fromPanel
 ContextPtr:SetShutdown(function()
-    if ExposedMembers.BBC_OpenCities==fromRelations then ExposedMembers.BBC_OpenCities=nil end
+    local api=ExposedMembers.BBC_CityPanel
+    if side and api then api.renderList=nil end
+    if ExposedMembers.BBC_OpenCities==fromPanel then ExposedMembers.BBC_OpenCities=nil end
     for _,pair in ipairs(subscriptions) do pair[1].Remove(pair[2]) end
     resetLocal()
 end)

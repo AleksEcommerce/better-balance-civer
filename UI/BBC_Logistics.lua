@@ -337,13 +337,13 @@ ContextPtr:SetInputHandler(function(e)
     if (shown or painted) and e:GetMessageType()==KeyEvents.KeyUp and e:GetKey()==Keys.VK_ESCAPE then close() return true end
     return false
 end,true)
--- BBC 2.11 opens this view without simulating a click or toggling it closed.
-local function fromRelations()
+-- Other BBC panels open this view without simulating a click or toggling it closed.
+local function fromPanel()
     if not shown then open() end
 end
-ExposedMembers.BBC_OpenLogistics=fromRelations
+ExposedMembers.BBC_OpenLogistics=fromPanel
 ContextPtr:SetShutdown(function()
-    if ExposedMembers.BBC_OpenLogistics==fromRelations then ExposedMembers.BBC_OpenLogistics=nil end
+    if ExposedMembers.BBC_OpenLogistics==fromPanel then ExposedMembers.BBC_OpenLogistics=nil end
     for _,e in ipairs(subscriptions) do e[1].Remove(e[2]) end
     reset()
 end)

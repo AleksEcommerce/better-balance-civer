@@ -1,0 +1,106 @@
+<Context Name="BBC_People">
+    <GridButton ID="Launch" Offset="12,384" Size="146,30" Style="ButtonControl"><Label ID="LaunchText" Anchor="C,C" Style="FontNormal16" TruncateWidth="136" String="LOC_BBC_UI_GREAT_PEOPLE"/></GridButton>
+  <GridButton ID="Alert" Anchor="C,T" Offset="0,338" Size="685,34" Style="ButtonControl" Hidden="1">
+    <Label ID="News" Anchor="C,C" Style="FontNormal16" TruncateWidth="662"/>
+  </GridButton>
+  <Container ID="Window" Anchor="C,C" Size="1020,650" ConsumeMouse="1" Hidden="1">
+    <Box Size="parent,parent" Color="10,25,40,255"/>
+    <Grid Offset="-8,-8" Size="parent+16,parent+16" Style="ScreenFrame"/>
+    <Label ID="Heading" Offset="20,13" Style="FontNormal22" TruncateWidth="598"/>
+    <GridButton ID="Culture" Hidden="1" Offset="626,10" Size="125,30" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="LOC_BBC_UI_CULTURE"/></GridButton>
+    <GridButton ID="Update" Offset="758,10" Size="120,30" Style="ButtonControl"><Label ID="UpdateText" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="LOC_BBC_UI_REFRESH"/></GridButton>
+    <GridButton ID="Close" Offset="882,10" Size="120,30" Style="ButtonControl"><Label ID="CloseText" Anchor="C,C" Style="FontNormal16" TruncateWidth="110" String="LOC_BBC_UI_CLOSE"/></GridButton>
+
+    <GridButton ID="Tab1" Offset="18,49" Size="137,30" Style="ButtonControl"><Label ID="Tab1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_NOW"/></GridButton>
+    <GridButton ID="Tab2" Offset="159,49" Size="137,30" Style="ButtonControl"><Label ID="Tab2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_RACE"/></GridButton>
+    <GridButton ID="Tab3" Offset="300,49" Size="137,30" Style="ButtonControl"><Label ID="Tab3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_PLAN"/></GridButton>
+    <GridButton ID="Tab4" Offset="441,49" Size="137,30" Style="ButtonControl"><Label ID="Tab4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_FAVORITES"/></GridButton>
+    <GridButton ID="Tab5" Offset="582,49" Size="137,30" Style="ButtonControl"><Label ID="Tab5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_CITIES"/></GridButton>
+    <GridButton ID="Tab6" Offset="723,49" Size="137,30" Style="ButtonControl"><Label ID="Tab6Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_HISTORY"/></GridButton>
+    <GridButton ID="Tab7" Offset="864,49" Size="137,30" Style="ButtonControl"><Label ID="Tab7Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="127" String="LOC_BBC_UI_PRIORITIES"/></GridButton>
+
+    <GridButton ID="Class" Offset="18,86" Size="228,30" Style="ButtonControl"><Label ID="ClassText" Anchor="C,C" Style="FontNormal16" TruncateWidth="218" String=""/></GridButton>
+    <GridButton ID="Era" Offset="250,86" Size="198,30" Style="ButtonControl"><Label ID="EraText" Anchor="C,C" Style="FontNormal16" TruncateWidth="188" String=""/></GridButton>
+    <GridButton ID="Player" Offset="452,86" Size="204,30" Style="ButtonControl"><Label ID="PlayerText" Anchor="C,C" Style="FontNormal16" TruncateWidth="194" String=""/></GridButton>
+    <GridButton ID="Clear" Offset="660,86" Size="92,30" Style="ButtonControl"><Label ID="ClearText" Anchor="C,C" Style="FontNormal16" TruncateWidth="82" String="LOC_BBC_UI_RESET"/></GridButton>
+
+    <EditBox ID="Search" Offset="760,88" Size="240,25" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="48" KeepFocus="1" ToolTip="LOC_BBC_UI_SEARCH_BY_NAME_OR_CITY"/>
+    <Label ID="Hint" Offset="20,124" Style="FontNormal16" TruncateWidth="980"/>
+
+    <GridButton ID="Row1" Offset="18,153" Size="692,34" Style="ButtonControl"><Label ID="Row1Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row2" Offset="18,189" Size="692,34" Style="ButtonControl"><Label ID="Row2Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row3" Offset="18,225" Size="692,34" Style="ButtonControl"><Label ID="Row3Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row4" Offset="18,261" Size="692,34" Style="ButtonControl"><Label ID="Row4Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row5" Offset="18,297" Size="692,34" Style="ButtonControl"><Label ID="Row5Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row6" Offset="18,333" Size="692,34" Style="ButtonControl"><Label ID="Row6Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row7" Offset="18,369" Size="692,34" Style="ButtonControl"><Label ID="Row7Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row8" Offset="18,405" Size="692,34" Style="ButtonControl"><Label ID="Row8Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+    <GridButton ID="Row9" Offset="18,441" Size="692,34" Style="ButtonControl"><Label ID="Row9Text" Anchor="C,C" Style="FontNormal16" TruncateWidth="682" String=""/></GridButton>
+
+    <Image ID="Portrait" Offset="783,154" Size="160,160" Texture="GreatPeople160"/>
+    <Label ID="Name" Offset="729,321" Style="FontNormal18" TruncateWidth="270"/>
+    <Label ID="Info" Offset="729,348" Style="FontNormal16" TruncateWidth="270"/>
+    <Label ID="Cost" Offset="729,374" Style="FontNormal16" TruncateWidth="270"/>
+
+    <GridButton ID="Star" Offset="729,402" Size="270,30" Style="ButtonControl"><Label ID="StarText" Anchor="C,C" Style="FontNormal16" TruncateWidth="260" String=""/></GridButton>
+    <GridButton ID="Pedia" Offset="729,439" Size="270,30" Style="ButtonControl"><Label ID="PediaText" Anchor="C,C" Style="FontNormal16" TruncateWidth="260" String="LOC_BBC_UI_CIVILOPEDIA"/></GridButton>
+
+    <GridButton ID="Prev" Offset="18,484" Size="114,30" Style="ButtonControl"><Label ID="PrevText" Anchor="C,C" Style="FontNormal16" TruncateWidth="104" String="LOC_BBC_UI_BACK"/></GridButton>
+    <Label ID="Page" Offset="149,490" Style="FontNormal16" TruncateWidth="114"/>
+    <GridButton ID="Next" Offset="274,484" Size="112,30" Style="ButtonControl"><Label ID="NextText" Anchor="C,C" Style="FontNormal16" TruncateWidth="102" String="LOC_BBC_UI_NEXT"/></GridButton>
+    <GridButton ID="Pick" Offset="391,484" Size="319,30" Style="ButtonControl"><Label ID="PickText" Anchor="C,C" Style="FontNormal16" TruncateWidth="309" String=""/></GridButton>
+
+    <GridButton ID="Notify" Offset="729,484" Size="270,30" Style="ButtonControl"><Label ID="NotifyText" Anchor="C,C" Style="FontNormal16" TruncateWidth="260" String=""/></GridButton>
+
+    <Label ID="Summary" Offset="20,525" Style="FontNormal16" TruncateWidth="978"/>
+    <Label ID="Sub" Offset="20,552" Style="FontNormal16" TruncateWidth="978"/>
+
+    <GridButton ID="Native" Offset="18,596" Size="196,30" Style="ButtonControl"><Label ID="NativeText" Anchor="C,C" Style="FontNormal16" TruncateWidth="186" String="LOC_BBC_UI_RECRUITMENT"/></GridButton>
+    <GridButton ID="Race" Offset="218,596" Size="139,30" Style="ButtonControl"><Label ID="RaceText" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="LOC_BBC_UI_GO_TO_RACE"/></GridButton>
+    <GridButton ID="Cities" Offset="361,596" Size="139,30" Style="ButtonControl"><Label ID="CitiesText" Anchor="C,C" Style="FontNormal16" TruncateWidth="129" String="LOC_BBC_UI_GO_TO_CITIES"/></GridButton>
+    <GridButton ID="Governor" Offset="504,596" Size="157,30" Style="ButtonControl"><Label ID="GovernorText" Anchor="C,C" Style="FontNormal16" TruncateWidth="147" String="LOC_BBC_UI_GOVERNORS"/></GridButton>
+    <GridButton ID="Ranking" Offset="665,596" Size="155,30" Style="ButtonControl"><Label ID="RankingText" Anchor="C,C" Style="FontNormal16" TruncateWidth="145" String="LOC_BBC_UI_RANKINGS"/></GridButton>
+    <GridButton ID="Totals" Offset="824,596" Size="176,30" Style="ButtonControl"><Label ID="TotalsText" Anchor="C,C" Style="FontNormal16" TruncateWidth="166" String="LOC_BBC_UI_COUNTRY_TOTALS"/></GridButton>
+
+  </Container>
+  <!-- Built in PopupContainer by the native wildcard extension. Unique IDs
+       keep these instances independent of the standalone BBC advisor. -->
+  <Instance Name="BBC_GPRoster">
+    <Container ID="GPBody" Anchor="C,T" Offset="0,88" Size="1000,parent-100" ConsumeMouse="1" Hidden="1">
+      <Box Size="parent,parent" Color="12,29,42,255"/>
+      <Box Offset="663,10" Size="1,parent-20" Color="153,128,80,200"/>
+      <Label ID="GPHeading" Offset="14,10" Style="FontNormal18" String="LOC_BBC_UI_ALL_PEOPLE"/>
+      <Label ID="GPCount" Anchor="L,T" Offset="477,13" Style="FontNormal16"/>
+      <GridButton ID="GPClass" Offset="12,42" Size="199,31" Style="ButtonControl"><Label ID="GPClassText" Anchor="C,C" Style="FontNormal16" TruncateWidth="187"/></GridButton>
+      <GridButton ID="GPEra" Offset="215,42" Size="189,31" Style="ButtonControl"><Label ID="GPEraText" Anchor="C,C" Style="FontNormal16" TruncateWidth="177"/></GridButton>
+      <GridButton ID="GPState" Offset="408,42" Size="157,31" Style="ButtonControl"><Label ID="GPStateText" Anchor="C,C" Style="FontNormal16" TruncateWidth="148"/></GridButton>
+      <GridButton ID="GPClear" Offset="569,42" Size="82,31" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="LOC_BBC_UI_RESET"/></GridButton>
+      <Label Offset="15,85" Style="FontNormal16" String="LOC_BBC_UI_SEARCH"/>
+      <Grid Offset="73,79" Size="239,30" Style="SubContainer4"><EditBox ID="GPQuery" Offset="5,3" Size="228,24" Style="EditTextArea" EditMode="0" CallOnChar="1" MaxLength="54" KeepFocus="1"/></Grid>
+      <Label ID="GPHelp" Offset="321,85" Style="FontNormal14" TruncateWidth="330"/>
+      <Stack ID="GPList" Offset="12,118" StackGrowth="Bottom" StackPadding="2"/>
+      <Label ID="GPEmpty" Offset="18,141" Style="FontNormal16" TruncateWidth="614"/>
+      <GridButton ID="GPPrev" Anchor="L,B" Offset="12,10" Size="99,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="LOC_BBC_UI_BACK"/></GridButton>
+      <Label ID="GPPage" Anchor="L,B" Offset="126,16" Style="FontNormal16"/>
+      <Label ID="GPNote" Anchor="L,B" Offset="208,17" Style="FontNormal14" TruncateWidth="332"/>
+      <GridButton ID="GPNext" Anchor="L,B" Offset="552,10" Size="99,32" Style="ButtonControl"><Label Anchor="C,C" Style="FontNormal16" String="LOC_BBC_UI_NEXT"/></GridButton>
+      <Container ID="GPDetail" Offset="672,0" Size="320,parent">
+        <Label ID="GPName" Anchor="C,T" Offset="0,9" Style="FontNormal18" TruncateWidth="306"/>
+        <Label ID="GPClassEra" Anchor="C,T" Offset="0,36" Style="FontNormal14" TruncateWidth="306"/>
+        <Image ID="GPArt" Anchor="C,T" Offset="0,62" Size="160,160" Texture="GreatPeople160"/>
+        <Label ID="GPStatus" Anchor="C,T" Offset="0,231" Style="FontNormal16" TruncateWidth="308"/>
+        <ScrollPanel ID="GPScroll" Offset="8,260" Size="306,parent-314" Vertical="1" AutoScrollBar="1">
+          <Label ID="GPBio" Style="FontNormal16" WrapWidth="284"/>
+        </ScrollPanel>
+        <GridButton ID="GPStar" Anchor="C,B" Offset="0,10" Size="265,32" Style="ButtonControl"><Label ID="GPStarText" Anchor="C,C" Style="FontNormal16"/></GridButton>
+      </Container>
+    </Container>
+  </Instance>
+  <Instance Name="BBC_GPRosterRow">
+    <GridButton ID="GPButton" Size="639,34" Style="ButtonControl">
+      <Label ID="GPWho" Anchor="L,C" Offset="8,0" Style="FontNormal16" TruncateWidth="232"/>
+      <Label ID="GPWhen" Anchor="L,C" Offset="247,0" Style="FontNormal14" TruncateWidth="143"/>
+      <Label ID="GPResult" Anchor="L,C" Offset="397,0" Style="FontNormal16" TruncateWidth="235"/>
+    </GridButton>
+  </Instance>
+</Context>

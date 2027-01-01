@@ -126,12 +126,24 @@ assert(BBC_TemplateConfirm())
 checkDraw(0)
 local beira=table.remove(cities,24)
 assert(not BBC_TemplateConfirm())
+assert(count==8 and minors==12 and PlayerConfigurations[13].SlotStatus==0)
+assert(PlayerConfigurations[41].SlotStatus==0 and #excluded==1)
 table.insert(cities,24,beira)
 assert(BBC_TemplateConfirm())
 map="other"
 BBC_TemplateRefresh()
 for id=17,61 do assert(PlayerConfigurations[id].SlotStatus==0) end
 assert(#excluded==1 and excluded[1]=="CIVILIZATION_AUCKLAND")
+assert(count==8 and minors==12 and PlayerConfigurations[13].SlotStatus==SlotStatus.SS_CLOSED)
+assert(PlayerConfigurations[0].SlotStatus==SlotStatus.SS_TAKEN)
+-- Do not overwrite the next map's own counts.
+map="BBC_Template1.lua"
+BBC_TemplateRefresh()
+count,minors,map=10,16,"other"
+BBC_TemplateRefresh()
+assert(count==10 and minors==16)
+count,minors=8,12
+for i=1,16 do PlayerConfigurations[i].SlotStatus=0 end
 assert(PlayerConfigurations[2].LeaderTypeName==nil and PlayerConfigurations[2].LeaderRandomPoolID==1)
 -- Return from a network game while the configuration database is reloading.
 session=true
@@ -151,6 +163,7 @@ popup=false
 BBC_TemplateRefresh()
 assert(not popup)
 assert(not BBC_TemplateConfirm() and popup)
+assert(count==8 and minors==12 and PlayerConfigurations[41].SlotStatus==0)
 CachedQuery=query
 popup=false
 assert(BBC_TemplateConfirm() and not popup and count==17 and minors==24 and #excluded==24)

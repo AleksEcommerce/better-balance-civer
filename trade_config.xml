@@ -1,8 +1,0 @@
-<GameInfo>
-  <InputActions>
-    <InsertOrIgnore ActionId="BBC_OpenTrade" Name="BBC — Торговля с ИИ" Description="Открыть или закрыть окно международной торговли" CategoryId="UI" ContextId="World"/>
-  </InputActions>
-  <InputActionDefaultGestures>
-    <InsertOrIgnore ActionId="BBC_OpenTrade" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_D"/>
-  </InputActionDefaultGestures>
-</GameInfo>

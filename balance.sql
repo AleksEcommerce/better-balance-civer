@@ -22,10 +22,6 @@ UPDATE Units SET Range = Range + 1 WHERE Domain = 'DOMAIN_AIR';
 UPDATE Units SET BuildCharges = BuildCharges + 1
 WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
 
--- УЛУЧШЕНИЯ: -25% к базовой цене, производственной части и минимальной цене.
-UPDATE GlobalParameters SET Value = CAST(Value AS REAL) * 0.75
-WHERE Name IN ('UPGRADE_BASE_COST', 'UPGRADE_NET_PRODUCTION_PERCENT_COST', 'UPGRADE_MINIMUM_COST');
-
 -- ИИ: повышенная оценка морских боевых юнитов.
 UPDATE AiFavoredItems SET Value = Value + 2
 WHERE Item = 'PSEUDOYIELD_UNIT_NAVAL_COMBAT';

@@ -23,6 +23,9 @@ function A.check(id, u, target, turn)
     local p, r = Players[id], Players[target]
     if not p or not p:IsAlive() or not p:IsMajor() or not u or u:GetOwner() ~= id
         or not r or not r:IsAlive() or id == target or not (r:IsMajor() or r:IsMinor()) then return "INVALID" end
+    -- All peers validate the sender, never their own local player. The global
+    -- turn number does not change when one human ends a simultaneous turn.
+    if not p.IsTurnActive or not p:IsTurnActive() then return "INVALID" end
     local plot = Map.GetPlot(u:GetX(),u:GetY())
     if not plot or plot:GetOwner() ~= target or not p:GetDiplomacy():HasMet(target) then return "INVALID" end
     local row = GameInfo.Units[u:GetType()]

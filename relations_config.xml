@@ -1,5 +1,0 @@
-<GameInfo>
-  <InputActions>
-    <InsertOrIgnore ActionId="BBC_OpenRelations" Name="BBC — Международные отношения" Description="Открыть или закрыть дипломатическую схему BBC" CategoryId="UI" ContextId="World"/>
-  </InputActions>
-</GameInfo>

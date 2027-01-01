@@ -46,7 +46,7 @@
 - [Policy Pack: Maritime](https://steamcommunity.com/sharedfiles/filedetails/?id=3130103214)
 - [Policy Pack: Recon and Siege](https://steamcommunity.com/sharedfiles/filedetails/?id=3402626554)
 - [Port Lime - Bridge Districts MP Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3129209693)
-- [Quick Deals](https://steamcommunity.com/sharedfiles/filedetails/?id=2460661464)
+- [Quick Deals (Multiplayer Edition)](https://steamcommunity.com/sharedfiles/filedetails/?id=3804472481)
 - [Radial Measuring Tool Unleashed](https://steamcommunity.com/sharedfiles/filedetails/?id=1640065372)
 - [Raubak Natural Gas](https://steamcommunity.com/sharedfiles/filedetails/?id=2557418900)
 - [Raubak Realistic Strategic Resource Rebalance](https://steamcommunity.com/sharedfiles/filedetails/?id=2523366224)

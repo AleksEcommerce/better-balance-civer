@@ -15,7 +15,7 @@ UnitManager=obj{GetUnitMaintenance=val(4),CanStartCommand=function(u,c)
 end}
 CityManager={GetCityAt=val(nil)}
 Map={GetPlot=val(nil)}
-ExposedMembers={BBC_TradeStock=function() return 13,-3,10 end}
+ExposedMembers={}
 local d={UnitType="UNIT_SHU_ICEBREAKER",Domain="DOMAIN_SEA",FormationClass="FORMATION_CLASS_SUPPORT",Name="Ship"}
 local res={ResourceClassType="RESOURCECLASS_STRATEGIC",ResourceType="OIL",Name="Oil"}
 GameInfo={Units={d},Units_XP2={UNIT_SHU_ICEBREAKER={ResourceMaintenanceType="OIL",ResourceMaintenanceAmount=1}},
@@ -28,7 +28,7 @@ for i=1,13 do
         GetUpgradeCost=val(51),GetUpgradeResourceCost=val(-1),GetAirSlots=val(2),GetAirUnits=function() return true,{1} end,
         GetProperty=function(_,k) if k=="BBC_AID_READY" then return 13 end end}
 end
-Players={[0]={GetStats=val(obj()),GetTreasury=val(obj()),GetResources=val(obj()),IsTurnActive=val(true),
+Players={[0]={GetStats=val(obj()),GetTreasury=val(obj()),GetResources=val(obj{GetResourceAmount=val(13),GetUnitResourceDemandPerTurn=val(3)}),IsTurnActive=val(true),
     GetUnits=val({Members=function() return ipairs(units) end,FindID=function(_,i) return units[i] end})}}
 dofile("UI/BBC_MilitaryModel.lua")
 local s=BBCMilitary.read(0)
@@ -55,6 +55,18 @@ Modding={IsModActive=val(true)}
 UI={GetHeadSelectedUnit=val(nil)}
 include=function() end
 dofile("UI/BBC_Military.lua")
+-- Click the actual compact launcher with a modded unit and no empire stats.
+local stats,ability=Players[0].GetStats,units[1].GetAbility
+Players[0].GetStats=function() error("unexpected empire stats") end
+units[1].GetAbility=function() error("missing optional ability") end
+Controls.Quick[1]()
+assert(not Controls.QWindow.hidden and Controls.QPage.text=="1 / 2")
+assert(Controls.QTitle.text:find("13"))
+Controls.QNext[1]()
+assert(Controls.QPage.text=="2 / 2")
+Controls.Quick[1]()
+assert(Controls.QWindow.hidden)
+Players[0].GetStats,units[1].GetAbility=stats,ability
 Controls.Launch[1]()
 assert(#buttons==8 and Controls.FPage.text=="1 / 2")
 Controls.FNext[1]()

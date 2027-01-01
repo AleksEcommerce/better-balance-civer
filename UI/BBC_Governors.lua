@@ -141,9 +141,9 @@ local function entries()
                 local effect=M.effect(g,v,nil,all)[k]
                 push({name,v.pop,v.science,v.culture,v.prod,v.gold,v.faith,effect},tip,pick,v==r)
             elseif tab==3 then
-                local verdict=v.loss and "Риск при уходе" or v.mine and "Мы сюзерен" or v.gain and "Получим контроль"
+                local verdict=v.partial and "Неполные данные" or v.loss and "Риск при уходе" or v.mine and "Мы сюзерен" or v.gain and "Получим контроль"
                     or v.deny and "Возможна ничья" or not v.can[g.id] and "Недоступно" or "Нужны послы"
-                push({name,v.tokens,v.high,v.base,v.after,v.need,v.without-v.need,verdict},tip,pick,v==r)
+                push({name,v.tokens,v.high,v.base,v.after,v.partial and "—" or v.need,v.partial and "—" or v.without-v.need,verdict},tip,pick,v==r)
             elseif tab==4 then
                 push({name,v.faith,v.pressure,v.districts,v.DISTRICT_HOLY_SITE and "Да" or "Нет",v.apostle and "Да" or "Нет",v.near,v.convert},tip,pick,v==r)
             elseif tab==5 then
@@ -244,7 +244,7 @@ local function ask()
         if src.goods~="" then table.insert(lines,"Под риском • "..src.goods) end
     end
     if r.kind=="minor" and g.role=="AMBASSADOR" then
-        table.insert(lines,"Влияние после прибытия ≈ "..r.after.." • лучший соперник "..r.high)
+        table.insert(lines,"Влияние после прибытия ≈ "..r.after.." • среди знакомых "..r.high)
     elseif r.kind=="home" then
         table.insert(lines,"Лояльность в новом городе ≈ "..sign(r.bare+g.pressure).."/ход")
     end
@@ -377,7 +377,14 @@ ContextPtr:SetInputHandler(function(e)
     end
     return false
 end,true)
+-- BBC 2.14 opens this report only if its own compatibility criteria passed.
+local function fromPeople()
+    if not shown then open() end
+    if shown and s.roles.EDUCATOR then g=s.roles.EDUCATOR r=s.by[g.source] choose(2) end
+end
+ExposedMembers.BBC_PeopleGov=fromPeople
 ContextPtr:SetShutdown(function()
+    if ExposedMembers.BBC_PeopleGov==fromPeople then ExposedMembers.BBC_PeopleGov=nil end
     for _,e in ipairs(events) do if e[1] then e[1].Remove(e[2]) end end
     reset()
 end)

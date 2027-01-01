@@ -37,36 +37,29 @@ local function restoreRivers()
     end
 end
 
--- Reserve named starts first. A replacement leader of the same civilization
--- keeps its site. Unlisted nations may use only unclaimed slots of their class.
-local function place(ids,roster)
-    local names,assigned,used={},{},{}
-    for n,row in ipairs(roster) do names[row[1]]=n end
-    if roster==data.minors and #ids~=#roster then print("BBC template 3 ERROR: starting minor count",#ids) end
+-- Template 3 has named starts. Check both groups before writing terrain
+-- or starting plots. Reserved clan slots are not living city-states.
+local function rosterPlan(ids,roster,label)
+    assert(#ids==#roster,"BBC template 3: "..label.." expected "..#roster..", got "..#ids)
+    local names,plan={},{}
+    for _,row in ipairs(roster) do names[row[1]]=row end
     table.sort(ids)
     for _,id in ipairs(ids) do
         local civ=PlayerConfigurations[id]:GetCivilizationTypeName()
-        local n=names[civ]
-        if roster==data.minors and not n then print("BBC template 3 ERROR: unexpected city-state",civ) end
-        if n and not used[n] then assigned[id],used[n]=n,true end
+        local row=names[civ]
+        assert(row,"BBC template 3: unexpected or duplicate "..label.." "..tostring(civ))
+        names[civ]=nil
+        plan[#plan+1]={id=id,row=row}
     end
-    local nextFree=1
-    for _,id in ipairs(ids) do
-        if not assigned[id] then
-            while used[nextFree] do nextFree=nextFree+1 end
-            assigned[id],used[nextFree]=nextFree,true
-        end
-        local row=assert(roster[assigned[id]],"BBC template 3: too many players for available starts")
-        local p=Map.GetPlot(row[2],row[3])
-        assert(p and not p:IsWater() and not p:IsImpassable(),"BBC template 3: invalid start "..row[1])
-        Players[id]:SetStartingPlot(p)
-        print("BBC template 3 start",PlayerConfigurations[id]:GetCivilizationTypeName(),row[2],row[3])
-    end
+    return plan
 end
 
 function GenerateMap()
     local w,h=Map.GetGridSize()
     assert(w==W and h==H,"BBC template 3 requires 140 x 74")
+    local starts=rosterPlan(PlayerManager.GetAliveMajorIDs(),data.majors,"major")
+    local minors=rosterPlan(PlayerManager.GetAliveMinorIDs(),data.minors,"city-state")
+    for _,entry in ipairs(minors) do starts[#starts+1]=entry end
     local plots,terrain={},{}
     eachLayer(data.terrain,GameInfo.Terrains,function(entry,list,name)
         local kind=g_PLOT_TYPE_LAND
@@ -103,8 +96,19 @@ function GenerateMap()
     print("BBC template 3 luxury variant",variant,seed)
     eachLayer(data.resources,GameInfo.Resources,deposit)
     eachLayer(data.luxuryVariants[variant],GameInfo.Resources,deposit)
-    place(PlayerManager.GetAliveMajorIDs(),data.majors)
-    place(PlayerManager.GetAliveMinorIDs(),data.minors)
+    local used={}
+    for _,entry in ipairs(starts) do
+        local row=entry.row
+        local p=Map.GetPlot(row[2],row[3])
+        local key=row[3]*W+row[2]
+        assert(p and not used[key] and not p:IsWater() and not p:IsImpassable(),"BBC template 3: invalid start "..row[1])
+        used[key]=true
+        entry.plot=p
+    end
+    for _,entry in ipairs(starts) do
+        Players[entry.id]:SetStartingPlot(entry.plot)
+        print("BBC template 3 start",entry.row[1],entry.row[2],entry.row[3])
+    end
     if not GameConfiguration.GetValue("GAME_NO_GOODY_HUTS") then
         eachLayer(data.improvements,GameInfo.Improvements,function(entry,list)
             for _,i in ipairs(list) do ImprovementBuilder.SetImprovementType(Map.GetPlotByIndex(i),entry.Index,-1) end

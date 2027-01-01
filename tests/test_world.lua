@@ -41,6 +41,8 @@ for i=0,16 do
     table.insert(majors,Players[i])
 end
 local s=M.read(0,true)
+assert(s.by[0][10]==1 and not s.by[2][10] and not s.by[2].own and not s.by[2].left)
+assert(s.by[1].own)
 assert(#s.rows==17 and s.by[0].need==37 and s.by[1].converted==17)
 assert(s.by[1].mod==25 and s.by[1].next==1 and s.by[1].eta==9 and s.by[1].trading)
 assert(s.by[1][20]==1 and s.by[2][11]==nil and s.by[2][21]==nil)
@@ -68,8 +70,8 @@ assert(news:find("+50%",1,true) and news:find("обошла",1,true))
 assert(M.capture(s,h)=="" and M.delta(h,s.by[1],4,t,10)==150)
 assert(not M.delta(h,s.by[1],4,t,25))
 local function control()
-    return setmetatable({SetHide=function(self,b) self.hidden=b end,RegisterCallback=function(self,k,f) self[k]=f end,
-        SetText=function(self,x) self.text=x end},{__index=function() return noop end})
+    return setmetatable({SetOffsetVal=function(self,x,y) self.y=y end,SetHide=function(self,b) self.hidden=b end,RegisterCallback=function(self,k,f) self[k]=f end,
+        SetColor=function(self,x) self.tint=x end, SetText=function(self,x) self.text=x end},{__index=function() return noop end})
 end
 Controls=setmetatable({},{__index=function(t,k) assert(not xmlids or xmlids[k],k) t[k]=control() return t[k] end})
 Mouse={eLClick=1,eRClick=2}
@@ -81,7 +83,7 @@ ContextPtr={SetUpdate=function(_,f) update=f end,SetInputHandler=noop,SetShutdow
         for _,id in ipairs({"Cell","Segment","Line","Text","Key","Root","One","Two","Stack"}) do a[id]=control() end
     end}
 Events=setmetatable({},{__index=function(t,k) t[k]={Add=function(f) t[k].fire=f end,Remove=noop} return t[k] end})
-UI={GetColorValue=noop}
+UI={GetColorValue=function(r,g,b) return {r,g,b} end}
 ExposedMembers={}
 include=noop
 dofile("UI/BBC_World.lua")
@@ -100,24 +102,45 @@ for i=1,7 do
     if i==6 then for j=1,6 do Controls.Metric[1]() end end
 end
 local a={PlayerData={[0]={FirstTiebreakScore=20,SecondTiebreakScore=40}},PlayerCount=1}
-PopulateOverallInstance=function(inst,k) PopulateOverallPlayerIconInstance(inst,k,a,48) end
+local others={}
+PopulateOverallInstance=function(inst,k)
+    PopulateOverallPlayerIconInstance(inst,k,a,48)
+    for i=1,16 do
+        others[i]=others[i] or {CivIconBackingFaded=control()}
+        PopulateOverallPlayerIconInstance(others[i],k,a,36)
+    end
+end
 PopulateOverallTeamIconInstance=noop
 PopulateOverallPlayerIconInstance=noop
 dofile("UI/BBC_WorldBridge.lua")
-local inst={TopPlayer=control(),ButtonBG=control(),PlayerStack={SetHide=noop}}
-local build=ExposedMembers.BBC_WorldUI.stack
-ExposedMembers.BBC_WorldUI.stack=function(parent) local obj=build(parent) obj.GetSizeY=val(50) return obj end
+local native=control()
+native.GetSizeY=val(72)
+local inst={TopPlayer=control(),ButtonBG=control(),PlayerStack=native}
 PopulateOverallInstance(inst,"VICTORY_TECHNOLOGY","")
+assert(inst.PlayerStack==native and native.hidden==false and others[16].BBCValues)
+assert(others[8].BBCValues.Root.y==-34 and others[9].BBCValues.Root.y==39)
 assert(inst.BBCValues.One.text=="20" and inst.BBCValues.Two.text=="40")
+local blue=inst.BBCValues.Two.tint
+assert(blue[3]>blue[2] and blue[2]>blue[1] and native.y==117)
+assert(others[16].BBCValues.Two.tint==blue and inst.BBCValues.One.tint~=blue)
+PopulateOverallInstance(inst,"VICTORY_CONQUEST","")
+local red=others[1].BBCValues.Two.tint
+assert(red[1]>red[2] and red[1]>red[3])
+GlobalParameters=GlobalParameters or {}
+PopulateOverallInstance(inst,"VICTORY_DIPLOMATIC","")
+local green=inst.BBCValues.One.tint
+assert(green[2]>green[1] and green[2]>green[3])
 a.PlayerCount=2
 a.PlayerData[1]={}
 a.FirstTeamTiebreakScore=15
 a.SecondTeamTiebreakScore=25
 PopulateOverallInstance(inst,"VICTORY_CULTURE","")
 assert(inst.BBCValues.One.text=="15")
+local purple=others[16].BBCValues.Two.tint
+assert(purple[3]>purple[1] and purple[1]>purple[2])
 anon=true
 PopulateOverallInstance(inst,"VICTORY_CULTURE","")
-assert(inst.BBCValues.Root.hidden)
+assert(inst.BBCValues.Root.hidden and others[16].BBCValues.Root.hidden)
 me=1
 update(1)
 assert(Controls.Window.hidden)

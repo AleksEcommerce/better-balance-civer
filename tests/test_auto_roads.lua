@@ -1,6 +1,6 @@
 -- Run with Lua 5.4. Exercises the actual gameplay script with engine mocks.
 local callbacks = {}
-local function event(name) return {Add=function(fn) callbacks[name]=fn end} end
+local function event(name) return {Add=function(fn) callbacks[name]=fn end,Remove=function(fn) assert(callbacks[name]==fn) callbacks[name]=nil end} end
 Events={LoadGameViewStateDone=event('load'),UnitMoved=event('moved')}
 GameEvents={BBC_AutoRoadsTarget=event('target'),BBC_AutoRoadsStep=event('step')}
 local turn=1
@@ -30,7 +30,14 @@ local resources={GetResourceAmount=function(_,id)return stock[id] end,ChangeReso
 local collection={FindID=function(_,id)return units[id] end}
 local player={GetUnits=function()return collection end,GetEra=function()return 0 end,GetTechs=function()return {HasTech=function()return tech end} end,GetTreasury=function()return treasury end,GetResources=function()return resources end}
 Players={[0]=player}
-UnitManager={ChangeMovesRemaining=function(u,n)u.moves=u.moves+n end}
+-- Model the movement floor explicitly. Still verify the raw debit so
+-- the floor cannot mask a controller spending more than one whole step.
+local debit
+UnitManager={ChangeMovesRemaining=function(u,n)
+ assert(n==-math.ceil(u.moves) and n<0)
+ debit=n
+ u.moves=math.max(0,u.moves+n)
+end}
 local builds=0
 RouteBuilder={SetRouteType=function(p,id)p.route=id;builds=builds+1 end,SetRoutePillaged=function(p,b)p.pillaged=b end}
 local function unit(id,kind)
@@ -57,7 +64,7 @@ end
 load()
 local u=unit(1,1);plots[0].route=0;target(u,3)
 prepare(u,1);assert(u:GetProperty('BBC_ROAD_PENDING')==1);arrive(u,1)
-assert(plots[1].route==0 and plots[2].route==-1 and u.moves==0 and gold==18)
+assert(plots[1].route==0 and plots[2].route==-1 and u.moves==0 and gold==18 and debit==-3)
 -- Duplicate/late event and re-target on same turn cannot build a second tile.
 callbacks.moved(0,u.id,2,0);prepare(u,2);assert(plots[2].route==-1 and builds==1)
 target(u,4);prepare(u,2);assert(builds==1)
@@ -124,7 +131,8 @@ local function control(name)
  ChangeParent=function()end,RegisterCallback=function(_,key,fn)uiCallbacks[name..key]=fn end}
 end
 Controls={BuildRouteGrid=control('grid'),BuildRouteButton=control('button'),RoadTargetCapture=control('pick'),RoadTargetHint=control('hint')}
-ContextPtr={SetHide=function()end,LookUpControl=function()return {}end,SetInputHandler=function(_,fn)uiCallbacks.input=fn end,SetUpdate=function(_,fn)uiCallbacks.update=fn end}
+local shutdown
+ContextPtr={SetShutdown=function(_,fn) shutdown=fn end,SetHide=function()end,LookUpControl=function()return {}end,SetInputHandler=function(_,fn)uiCallbacks.input=fn end,SetUpdate=function(_,fn)uiCallbacks.update=fn end}
 Events.UnitSelectionChanged=event('selected');Events.PlayerTurnDeactivated=event('deactivated')
 dofile('Integrated/AutoRoads/BBC_AutoRoads.lua');callbacks.load()
 turn=9;uiCallbacks.button1();assert(modal,'target picker must block world input');
@@ -145,4 +153,6 @@ selected=unit(7,1);uiCallbacks.button1();assert(modal)
 local consumed=uiCallbacks.input({GetMessageType=function()return KeyEvents.KeyUp end,GetKey=function()return Keys.VK_ESCAPE end})
 assert(consumed and not modal and selected:GetProperty('BBC_IS_BUILD_ROUTE')==nil)
 assert(uiCallbacks.input({GetMessageType=function()return MouseEvents.RButtonUp end})==false)
+shutdown()
+assert(not callbacks.load and not callbacks.selected and not callbacks.deactivated)
 print('PASS: modal input capture, right-click target, Escape cancel, normal input restored.')

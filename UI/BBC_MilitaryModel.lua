@@ -157,18 +157,41 @@ local function unit(u,p,me,turn)
     return r
 end
 
-function M.read(me)
+-- Keep unusual mod units selectable when an optional detail is unavailable.
+local function basic(u)
+    local d=GameInfo.Units[u:GetType()]
+    local name=loc(d.Name)
+    return {id=u:GetID(),kind=d.UnitType,branch=M.branch(d),name=name,base=name,
+        hp=100-math.ceil(100*u:GetDamage()/math.max(1,u:GetMaxDamage())),
+        moves=u:GetMovesRemaining(),max=u:GetMaxMoves(),level=1,xp=0,wait=0,
+        strength=0,fee=0,tags="",partial=true,notes={name,"Подробные данные недоступны"}}
+end
+function M.read(me,quick)
     local p=Players[me]
-    local s={rows={},resources={},counts={},fees={},total=0,cost=0,weapons={},power=p:GetStats():GetMilitaryStrengthWithoutTreasury()}
+    local s={rows={},resources={},counts={},fees={},total=0,cost=0,weapons={},power=0}
     local turn=Game.GetCurrentGameTurn()
     for _,u in p:GetUnits():Members() do
-        local r=unit(u,p,me,turn)
+        local r
+        if quick and pcall then
+            local ok,result=pcall(unit,u,p,me,turn)
+            if ok then r=result else
+                print("BBC military unit "..u:GetID()..": "..tostring(result))
+                r=basic(u)
+            end
+        elseif quick then
+            r=basic(u)
+        else
+            r=unit(u,p,me,turn)
+        end
         table.insert(s.rows,r)
         s.counts[r.kind]=(s.counts[r.kind] or 0)+1
         s.fees[r.branch]=(s.fees[r.branch] or 0)+r.fee
         s.total=s.total+r.fee
         if r.up then s.cost=s.cost+(r.cost or 0) end
     end
+    -- The compact list needs no global statistics, weapons or trade stock.
+    if quick then return s end
+    s.power=p:GetStats():GetMilitaryStrengthWithoutTreasury()
     for d in GameInfo.WMDs() do
         table.insert(s.weapons,loc(d.Name).." "..p:GetWMDs():GetWeaponCount(d.Index))
     end
@@ -176,14 +199,10 @@ function M.read(me)
     for d in GameInfo.Resources() do
         if d.ResourceClassType=="RESOURCECLASS_STRATEGIC" then
             local k=d.ResourceType
-            local n,net,limit
-            if ExposedMembers.BBC_TradeStock then n,net,limit=ExposedMembers.BBC_TradeStock(d.Index)
-            else
-                n=stock:GetResourceAmount(k)
-                net=stock:GetResourceAccumulationPerTurn(k)+stock:GetResourceImportPerTurn(k)
-                    +stock:GetBonusResourcePerTurn(k)-stock:GetUnitResourceDemandPerTurn(k)-stock:GetPowerResourceDemandPerTurn(k)
-            end
-            table.insert(s.resources,{key=k,name=loc(d.Name),stock=n,net=net,reserve=limit,
+            local n=stock:GetResourceAmount(k)
+            local net=stock:GetResourceAccumulationPerTurn(k)+stock:GetResourceImportPerTurn(k)
+                +stock:GetBonusResourcePerTurn(k)-stock:GetUnitResourceDemandPerTurn(k)-stock:GetPowerResourceDemandPerTurn(k)
+            table.insert(s.resources,{key=k,name=loc(d.Name),stock=n,net=net,
                 demand=stock:GetUnitResourceDemandPerTurn(k),days=net<0 and math.ceil(n/-net) or nil})
         end
     end

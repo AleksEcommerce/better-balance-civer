@@ -7,7 +7,7 @@ INSERT OR REPLACE INTO MapSizes
 (Domain, MapSizeType, Name, Description, MinPlayers, MaxPlayers, DefaultPlayers,
  MinCityStates, MaxCityStates, DefaultCityStates, SortIndex)
 VALUES ('BBC_Template3.lua', 'MAPSIZE_ENORMOUS21', 'LOC_BBC_TEMPLATE3_SIZE',
-        'LOC_BBC_TEMPLATE3_DESC', 2, 17, 17, 0, 24, 24, 10);
+        'LOC_BBC_TEMPLATE3_DESC', 17, 17, 17, 24, 24, 24, 10);
 
 -- This table has no unique key. Reapplying configuration must not duplicate it.
 DELETE FROM MapDomainOverrides

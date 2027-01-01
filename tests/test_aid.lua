@@ -20,6 +20,7 @@ local function obj(t) return setmetatable(t,{__index=common}) end
 for i=0,5 do
     local p=obj({id=i,army={},wars={},mods={}})
     Players[i],PlayerConfigurations[i]=p,p
+    function p:IsTurnActive() return self.active~=false end
     function p:IsAlive() return true end
     function p:IsMajor() return i~=5 end
     function p:IsMinor() return i==5 end
@@ -80,6 +81,11 @@ local function give(u)
     send(u.owner,{unit=u.id,target=target,turn=turn,x=3,y=2})
 end
 local u=make(0,"TANK")
+-- Late delivery after Ready must not create even a temporary recipient.
+Players[0].active=false
+give(u)
+assert(not u.dead and not created and BBC_Aid.count(Players[0],turn)==0)
+Players[0].active=true
 u.d=11 give(u) assert(not u.dead)
 u.d=10 u.LEVY_TURN=turn u.LEVY_DURATION=3 give(u) assert(not u.dead)
 u.LEVY_TURN=nil
@@ -127,25 +133,31 @@ local control={ChangeParent=idle,CalculateSize=idle,ReprocessAnchoring=idle,SetI
     SetHide=idle,SetAlpha=idle,SetDisabled=idle,SetToolTipString=idle,
     RegisterCallback=function(_,_,cb) click=cb end}
 Controls={AidStack=control,AidIcon=control,AidButton=control}
-ContextPtr={LookUpControl=function() return control end}
+local shutdown
+ContextPtr={SetShutdown=function(_,fn) shutdown=fn end,LookUpControl=function() return control end}
 Mouse={eLClick=1}
 Game.GetLocalPlayer=function() return 0 end
 PlayerOperations={EXECUTE_SCRIPT=1}
 UI={GetHeadSelectedUnit=function() return selected end,
     RequestPlayerOperation=function(id,k,args) assert(id==0 and k==1) operation=args end}
 local function bind(f) f() end
+Events.LocalPlayerTurnEnd={Add=function(f) Events.LocalPlayerTurnEnd.fn=f end,Remove=function() end}
 for _,k in ipairs({"LoadGameViewStateDone","UnitSelectionChanged","UnitMoveComplete","LocalPlayerTurnBegin","UnitDamageChanged"}) do
-    Events[k]={Add=bind}
+    Events[k]={Add=bind,Remove=function() end}
 end
 function include(name) if name~="PopupDialog" then dofile(name..".lua") end end
 PopupDialogInGame={new=function() return {ShowYesNoDialog=function(_,_,y,n) yes,no=y,n end} end}
 GameInfo.Units.TANK.Name="tank"
 GameInfo.Units_XP2={}
 dofile("UI/BBC_Aid.lua")
+click() Players[0].active=false yes() assert(not operation)
+Players[0].active=true
+click() Events.LocalPlayerTurnEnd.fn() yes() assert(not operation)
 click() no() assert(not operation)
 click() target=3 yes() assert(not operation)
 target=1 click() yes()
 assert(operation and operation.OnStart=="BBC_SendAid" and operation.target==1 and operation.unit==selected.id)
 send(0,operation)
 assert(selected.dead)
+shutdown()
 print("BBC aid UI OK")

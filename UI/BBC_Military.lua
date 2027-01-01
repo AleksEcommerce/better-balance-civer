@@ -147,9 +147,10 @@ local function unitLine(i,w,r,selected)
         ..(r.level>1 and " ур."..r.level or "")
     local name=(selected==r.id and "[COLOR_Yellow]› "..r.name.."[ENDCOLOR]" or r.name)
     local v={name,r.hp.."%",r.xp.."/"..(r.next or "—"),r.moves.."/"..r.max,status}
+    if r.partial then v[3],v[5]="—","Нет данных" end
     local tip=table.concat(r.notes,"[NEWLINE]")
     if q=="F" then
-        v[6],v[7],v[8]=r.strength,r.fee,r.tags
+        v[6],v[7],v[8]=r.partial and "—" or r.strength,r.partial and "—" or r.fee,r.tags
         if tab==3 or tab==4 then v[6],v[7],v[8]=r.range,r.cargo,r.position
         elseif tab==5 then v[6],v[7],v[8]=r.cost,r.short and "Дефицит" or r.poor and "Золото" or r.up and "Можно",r.target
         elseif tab==7 then v[6],v[7],v[8]=r.wait,r.give and "Да" or "—",r.origin end
@@ -171,8 +172,8 @@ render=function()
     local w=full and {207,70,88,68,125,75,84,253} or {202,65,84,65,146}
     local h={"Юнит","ОЗ","Опыт","ОД","Статус","Сила","≈ зол.","Способности"}
     if economy then
-        w={230,115,130,150,145,200}
-        h={"Ресурс","Запас","За ход","На войска","Резерв BBC","До исчерпания"}
+        w={270,135,150,180,235}
+        h={"Ресурс","Запас","За ход","На войска","До исчерпания"}
         for _,r in ipairs(s.resources) do
             if Locale.ToLower(r.name):find(query,1,true) then table.insert(list,r) end
         end
@@ -194,7 +195,7 @@ render=function()
     for i=1,n do
         local r=list[(page-1)*n+i]
         if r and economy then
-            line(i,w,{"[ICON_"..r.key.."] "..r.name,r.stock,r.net,r.demand,r.reserve,r.days and r.days.." х." or "—"},
+            line(i,w,{"[ICON_"..r.key.."] "..r.name,r.stock,r.net,r.demand,r.days and r.days.." х." or "—"},
                 "Показать юниты с базовым содержанием в этом ресурсе. Прогноз при постоянном балансе.",
                 function() change(1) resource=r.key render() end)
         elseif r then unitLine(i,w,r,id)
@@ -240,7 +241,7 @@ refresh=function()
     if not q then return end
     if me~=Game.GetLocalPlayer() or not Players[me] or not Players[me]:IsTurnActive() then close() return end
     dirty=nil
-    s=M.read(me)
+    s=M.read(me,q=="Q")
     render()
 end
 open=function(k)
@@ -249,8 +250,11 @@ open=function(k)
     me=Game.GetLocalPlayer()
     if me<0 or not Players[me] then return end
     q,tab,page,filter,sort,group,resource=k,1,1,1,prefs[me] or 1,false,nil
+    -- Keep the window above the HUD and give feedback before inspecting units.
+    C[k.."Title"]:SetText("Юниты")
+    C[k.."Hint"]:SetText("Загрузка списка…")
+    C[k.."Window"]:SetHide(false)
     refresh()
-    if q then C[k.."Window"]:SetHide(false) end
 end
 local function bind(k)
     local function step(delta)
@@ -282,10 +286,15 @@ bind("Q")
 click(C.Launch,function() open("F") end)
 click(C.Quick,function() open("Q") end)
 local function mount()
+    local screens=ContextPtr:LookUpControl("/InGame/Screens")
+    if screens then ContextPtr:ChangeParent(screens) end
+    C.QuickIcon:SetIcon("ICON_UNITCOMMAND_FORM_ARMY",38)
+    C.Quick:SetToolTipString("Список юнитов")
     local stack=ContextPtr:LookUpControl("/InGame/UnitPanel/SecondaryActionsStack")
     if stack then
         C.Quick:ChangeParent(stack)
         C.Quick:SetOffsetVal(0,0)
+        click(C.Quick,function() open("Q") end)
         stack:CalculateSize()
         stack:ReprocessAnchoring()
     end
@@ -307,13 +316,13 @@ ContextPtr:SetInputHandler(function(e)
     if q and e:GetMessageType()==KeyEvents.KeyUp and e:GetKey()==Keys.VK_ESCAPE then close() return true end
     return false
 end,true)
--- BBC 2.11 opens this view without simulating a click or toggling it closed.
-local function fromRelations()
+-- Other BBC panels open this view without simulating a click or toggling it closed.
+local function fromPanel()
     if not q then open("F") end
 end
-ExposedMembers.BBC_OpenMilitary=fromRelations
+ExposedMembers.BBC_OpenMilitary=fromPanel
 ContextPtr:SetShutdown(function()
-    if ExposedMembers.BBC_OpenMilitary==fromRelations then ExposedMembers.BBC_OpenMilitary=nil end
+    if ExposedMembers.BBC_OpenMilitary==fromPanel then ExposedMembers.BBC_OpenMilitary=nil end
     for _,pair in ipairs(events) do if pair[1] then pair[1].Remove(pair[2]) end end
     close()
 end)
